@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "healthcare-etl"
+version = "0.1.0"
+description = "PySpark runtime foundation for the EHRP2BIIS healthcare data exchanges (migrated from Informatica PowerCenter / KornShell)."
+readme = "README.md"
+requires-python = "==3.11.*"
+license = { text = "Unlicense" }
+authors = [{ name = "BIIS Integration Team" }]
+
+dependencies = [
+    "pyspark==3.5.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.3",
+    "ruff==0.6.9",
+]
+sftp = [
+    "paramiko==3.5.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra -q --import-mode=importlib"
+markers = [
+    "spark: tests that require a local SparkSession (slower)",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+ignore = ["E501"]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "W",   # pycodestyle warnings
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["healthcare_etl"]
