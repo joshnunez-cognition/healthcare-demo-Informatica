@@ -9332,7 +9332,2390 @@ _EXTRACTED = {'CPM_SOURCE_LAYOUT': ({'name': 'PP_END_YEAR',
                                               {'transformation': 'exp_Convert',
                                                'field': 'o_RESTOR_DEFAULT_SIGN',
                                                'port_type': 'OUTPUT',
-                                               'expression': "'+'"})},
+                                               'expression': "'+'"}),
+                              'target_bindings': {'PCA_MAX_PAY_SIGN': {'source_field': 'PCA_MAX_PAY_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'PCA_BIWEEK_AMT': {'source_field': 'PCA_BIWEEK_AMT',
+                                                                     'expression': 'ABS(PCA_BIWEEK_AMT)\r\n'
+                                                                                   '\r\n'
+                                                                                   '--LPAD(REPLACECHR(0, '
+                                                                                   'TO_CHAR(TO_DECIMAL(ABS(PCA_BIWEEK_AMT), '
+                                                                                   "2)), '.', "
+                                                                                   'NULL), 7, '
+                                                                                   "'0')"},
+                                                  'PCA_BIWEEK_AMT_SIGN': {'source_field': 'PCA_BIWEEK_AMT_SIGN',
+                                                                          'expression': 'IIF(SIGN(PCA_BIWEEK_AMT)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'PCA_CONTR_TO_DATE_SIGN': {'source_field': 'PCA_CONTR_TO_DATE_SIGN',
+                                                                             'expression': "'+'"},
+                                                  'REEMP_ANN_CDE': {'source_field': 'REEMP_ANN_CDE',
+                                                                    'expression': 'REEMP_ANN_CDE'},
+                                                  'REEMP_ANU_HR_RTE': {'source_field': 'REEMP_ANU_HR_RTE',
+                                                                       'expression': 'ABS(REEMP_ANU_HR_RTE)\r\n'
+                                                                                     '--0\r\n'
+                                                                                     "--'00000'"},
+                                                  'REEMP_ANU_HR_RTE_SIGN': {'source_field': 'REEMP_ANU_HR_RTE_SIGN',
+                                                                            'expression': 'IIF(SIGN(REEMP_ANU_HR_RTE)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')\r\n"},
+                                                  'FLSA_CDE': {'source_field': 'FLSA_CDE',
+                                                               'expression': 'FLSA_CDE'},
+                                                  'RPT_CDE': {'source_field': 'RPT_CDE',
+                                                              'expression': 'LPAD(REPLACECHR(0, '
+                                                                            'TO_CHAR(TO_DECIMAL(ABS(RPT_CDE), '
+                                                                            "0)), '.', NULL), 1, "
+                                                                            "'0')"},
+                                                  'RET_BAL_FWD_OLD_SIGN': {'source_field': 'RET_BAL_FWD_OLD_SIGN',
+                                                                           'expression': "'+'"},
+                                                  'CPP_NO': {'source_field': 'CPP_NO',
+                                                             'expression': 'LPAD(REPLACECHR(0, '
+                                                                           'TO_CHAR(TO_DECIMAL(CPP_NO, '
+                                                                           "0)), '.', NULL), 2, "
+                                                                           "'0')"},
+                                                  'CPP_BASE_PAY': {'source_field': 'CPP_BASE_PAY',
+                                                                   'expression': 'ABS(CPP_BASE_PAY)\r\n'
+                                                                                 '\r\n'
+                                                                                 '--LPAD(REPLACECHR(0, '
+                                                                                 'TO_CHAR(TO_DECIMAL(ABS(CPP_BASE_PAY), '
+                                                                                 "2)), '.', NULL), "
+                                                                                 "9, '0')"},
+                                                  'CPP_BASE_PAY_SIGN': {'source_field': 'CPP_BASE_PAY_SIGN',
+                                                                        'expression': 'IIF(SIGN(CPP_BASE_PAY)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'CPP_OT_PAY': {'source_field': 'CPP_OT_PAY',
+                                                                 'expression': 'ABS(CPP_OT_PAY)\r\n'
+                                                                               '--LPAD(REPLACECHR(0, '
+                                                                               'TO_CHAR(TO_DECIMAL(ABS(CPP_OT_PAY), '
+                                                                               "2)), '.', NULL), "
+                                                                               "7, '0')"},
+                                                  'CPP_OT_PAY_SIGN': {'source_field': 'CPP_OT_PAY_SIGN',
+                                                                      'expression': 'IIF(SIGN(CPP_OT_PAY)  '
+                                                                                    '= -1,\r\n'
+                                                                                    '             '
+                                                                                    "'-', \r\n"
+                                                                                    '             '
+                                                                                    "'+')"},
+                                                  'CPP_ND_PAY': {'source_field': 'CPP_ND_PAY',
+                                                                 'expression': 'ABS(CPP_ND_PAY)\r\n'
+                                                                               '\r\n'
+                                                                               '--LPAD(REPLACECHR(0, '
+                                                                               'TO_CHAR(TO_DECIMAL(ABS(CPP_ND_PAY), '
+                                                                               "2)), '.', NULL), "
+                                                                               "7, '0')"},
+                                                  'CPP_ND_PAY_SIGN': {'source_field': 'CPP_ND_PAY_SIGN',
+                                                                      'expression': 'IIF(SIGN(CPP_ND_PAY)  '
+                                                                                    '= -1,\r\n'
+                                                                                    '             '
+                                                                                    "'-', \r\n"
+                                                                                    '             '
+                                                                                    "'+')"},
+                                                  'CPP_SD_PAY': {'source_field': 'CPP_SD_PAY',
+                                                                 'expression': 'ABS(CPP_SD_PAY)\r\n'
+                                                                               '\r\n'
+                                                                               '--LPAD(REPLACECHR(0, '
+                                                                               'TO_CHAR(TO_DECIMAL(ABS(CPP_SD_PAY), '
+                                                                               "2)), '.', NULL), "
+                                                                               "7, '0')"},
+                                                  'CPP_SD_PAY_SIGN': {'source_field': 'CPP_SD_PAY_SIGN',
+                                                                      'expression': 'IIF(SIGN(CPP_SD_PAY)  '
+                                                                                    '= -1,\r\n'
+                                                                                    '             '
+                                                                                    "'-', \r\n"
+                                                                                    '             '
+                                                                                    "'+')"},
+                                                  'CPP_HOL_PAY': {'source_field': 'CPP_HOL_PAY',
+                                                                  'expression': 'ABS(CPP_HOL_PAY)\r\n'
+                                                                                '\r\n'
+                                                                                '--LPAD(REPLACECHR(0, '
+                                                                                'TO_CHAR(TO_DECIMAL(ABS(CPP_HOL_PAY), '
+                                                                                "2)), '.', NULL), "
+                                                                                "7, '0')"},
+                                                  'CPP_HOL_PAY_SIGN': {'source_field': 'CPP_HOL_PAY_SIGN',
+                                                                       'expression': 'IIF(SIGN(CPP_HOL_PAY)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'CPP_COLA_PAY_SIGN': {'source_field': 'CPP_COLA_PAY_SIGN',
+                                                                        'expression': 'IIF(SIGN(CPP_COLA_PAY)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'CPP_PD_PAY': {'source_field': 'CPP_PD_PAY',
+                                                                 'expression': 'ABS(CPP_PD_PAY)\r\n'
+                                                                               '\r\n'
+                                                                               '--LPAD(REPLACECHR(0, '
+                                                                               'TO_CHAR(TO_DECIMAL(ABS(CPP_PD_PAY), '
+                                                                               "2)), '.', NULL), "
+                                                                               "7, '0')"},
+                                                  'CPP_PD_PAY_SIGN': {'source_field': 'CPP_PD_PAY_SIGN',
+                                                                      'expression': 'IIF(SIGN(CPP_PD_PAY)  '
+                                                                                    '= -1,\r\n'
+                                                                                    '             '
+                                                                                    "'-', \r\n"
+                                                                                    '             '
+                                                                                    "'+')"},
+                                                  'CPP_COLA_PAY': {'source_field': 'CPP_COLA_PAY',
+                                                                   'expression': 'ABS(CPP_COLA_PAY)\r\n'
+                                                                                 '\r\n'
+                                                                                 '--LPAD(REPLACECHR(0, '
+                                                                                 'TO_CHAR(TO_DECIMAL(ABS(CPP_COLA_PAY), '
+                                                                                 "2)), '.', NULL), "
+                                                                                 "7, '0')"},
+                                                  'CPP_UNIF_ALLOW': {'source_field': 'CPP_UNIF_ALLOW',
+                                                                     'expression': 'ABS(CPP_UNIF_ALLOW)\r\n'
+                                                                                   '\r\n'
+                                                                                   '--LPAD(REPLACECHR(0, '
+                                                                                   'TO_CHAR(TO_DECIMAL(ABS(CPP_UNIF_ALLOW), '
+                                                                                   "2)), '.', "
+                                                                                   'NULL), 7, '
+                                                                                   "'0')"},
+                                                  'CPP_UNIF_ALLOW_SIGN': {'source_field': 'CPP_UNIF_ALLOW_SIGN',
+                                                                          'expression': 'IIF(SIGN(CPP_UNIF_ALLOW)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'CPP_SEV_PAY': {'source_field': 'CPP_SEV_PAY',
+                                                                  'expression': 'ABS(CPP_SEV_PAY)'},
+                                                  'YTD_NET_PAY': {'source_field': 'YTD_NET_PAY',
+                                                                  'expression': 'ABS(YTD_NET_PAY)\r\n'
+                                                                                '\r\n'
+                                                                                '--LPAD(REPLACECHR(0, '
+                                                                                'TO_CHAR(TO_DECIMAL(ABS(YTD_NET_PAY), '
+                                                                                "2)), '.', NULL), "
+                                                                                "9, '0')"},
+                                                  'CPP_TSPG_EADIST': {'source_field': 'CPP_TSPG_EADIST',
+                                                                      'expression': 'ABS(CPP_TSPG_EADIST)'},
+                                                  'CPP_TSPG_EADIST_SIGN': {'source_field': 'CPP_TSPG_EADIST_SIGN',
+                                                                           'expression': 'IIF(SIGN(CPP_TSPG_EADIST)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'CPP_TSPG_GMADIST': {'source_field': 'CPP_TSPG_GMADIST',
+                                                                       'expression': 'ABS(CPP_TSPG_GMADIST)'},
+                                                  'REFUND_AMT_SIGN': {'source_field': 'REFUND_AMT_SIGN',
+                                                                      'expression': "'+'"},
+                                                  'SEV_PAY_AMT_SIGN': {'source_field': 'SEV_PAY_AMT_SIGN',
+                                                                       'expression': 'IIF(SIGN(SEV_PAY_AMT)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'SEV_EFF_DAT_SIGN': {'source_field': 'SEV_EFF_DAT_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'MP_HRLY_RATE_SIGN': {'source_field': 'MP_HRLY_RATE_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'REFUND_TOTAL_SIGN': {'source_field': 'REFUND_TOTAL_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'REFUND_CURRENT_BAL_SIGN': {'source_field': 'REFUND_CURRENT_BAL_SIGN',
+                                                                              'expression': "'+'"},
+                                                  'YTD_TSPC_EADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                           'expression': "'+'"},
+                                                  'YTD_TSPC_GMADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                            'expression': "'+'"},
+                                                  'YTD_TSPC_PRADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                            'expression': "'+'"},
+                                                  'ADJ_NO': {'source_field': 'ADJ_NO',
+                                                             'expression': 'LPAD(REPLACECHR(0, '
+                                                                           'TO_CHAR(TO_DECIMAL(ABS(ADJ_NO), '
+                                                                           "0)), '.', NULL), 2, "
+                                                                           "'0')"},
+                                                  'AN_LV_CR_RED': {'source_field': 'AN_LV_CR_RED',
+                                                                   'expression': 'ABS(AN_LV_CR_RED)\r\n'
+                                                                                 '\r\n'
+                                                                                 '--LPAD(REPLACECHR(0, '
+                                                                                 'TO_CHAR(TO_DECIMAL(ABS(AN_LV_CR_RED), '
+                                                                                 "2)), '.', NULL), "
+                                                                                 "5, '0')"},
+                                                  'SICK_LV_CR_RED': {'source_field': 'SICK_LV_CR_RED',
+                                                                     'expression': 'ABS(SICK_LV_CR_RED)\r\n'
+                                                                                   '\r\n'
+                                                                                   '--LPAD(REPLACECHR(0, '
+                                                                                   'TO_CHAR(TO_DECIMAL(ABS(SICK_LV_CR_RED), '
+                                                                                   "2)), '.', "
+                                                                                   'NULL), 5, '
+                                                                                   "'0')"},
+                                                  'LV_CAT_CDE': {'source_field': 'LV_CAT_CDE',
+                                                                 'expression': 'LPAD(REPLACECHR(0, '
+                                                                               'TO_CHAR(TO_DECIMAL(ABS(LV_CAT_CDE), '
+                                                                               "0)), '.', NULL), "
+                                                                               "1, '0')"},
+                                                  'T_IN_SICK_HRS_SIGN': {'source_field': 'T_IN_SICK_HRS_SIGN',
+                                                                         'expression': "'+'"},
+                                                  'ANN_UNIF_ALLOW_SIGN': {'source_field': 'ANN_UNIF_ALLOW_SIGN',
+                                                                          'expression': "'+'"},
+                                                  'CEILING_EN_CDE': {'source_field': 'CEILING_EN_CDE',
+                                                                     'expression': 'CEILING_EN_CDE'},
+                                                  'FUNC_CDE': {'source_field': 'FUNC_CDE',
+                                                               'expression': 'FUNC_CDE'},
+                                                  'SUPV_CDE': {'source_field': 'SUPV_CDE',
+                                                               'expression': 'LPAD(REPLACECHR(0, '
+                                                                             'TO_CHAR(TO_DECIMAL(SUPV_CDE, '
+                                                                             "0)), '.', NULL), 1, "
+                                                                             "'0')"},
+                                                  'PAY_BASIS': {'source_field': 'PAY_BASIS',
+                                                                'expression': 'PAY_BASIS'},
+                                                  'POS_SEN_CDE': {'source_field': 'POS_SEN_CDE',
+                                                                  'expression': 'POS_SEN_CDE\r\n'
+                                                                                '--LPAD(REPLACECHR(0, '
+                                                                                'TO_CHAR(TO_DECIMAL(POS_SEN_CDE, '
+                                                                                "0)), '.', NULL), "
+                                                                                "1, '0')"},
+                                                  'CAR_SERV_DTE': {'source_field': 'CAR_SERV_DTE',
+                                                                   'expression': 'v_CAR_SERV_DTE\r\n'
+                                                                                 '--LPAD(REPLACECHR(0, '
+                                                                                 'TO_CHAR(TO_DECIMAL(v_CAR_SERV_DTE, '
+                                                                                 "0)), '.', NULL) "
+                                                                                 ",13,  '0')"},
+                                                  'PROB_DTE': {'source_field': 'PROB_DTE',
+                                                               'expression': 'v_PROB_DTE\r\n'
+                                                                             '--LPAD(REPLACECHR(0, '
+                                                                             'TO_CHAR(TO_DECIMAL(v_PROB_DTE, '
+                                                                             "0)), '.', NULL) ,6,  "
+                                                                             "'0')"},
+                                                  'SPO_TERM_ID': {'source_field': 'SPO_TERM_ID',
+                                                                  'expression': 'SPO_TERM_ID'},
+                                                  'PAY_PLAN': {'source_field': 'PAY_PLAN',
+                                                               'expression': 'POSITION_1 || '
+                                                                             'POSITION_2'},
+                                                  'GRADE': {'source_field': 'GRADE',
+                                                            'expression': 'GRADE'},
+                                                  'STEP': {'source_field': 'STEP',
+                                                           'expression': 'STEP'},
+                                                  'ABNOR_RATE_CDE': {'source_field': 'ABNOR_RATE_CDE',
+                                                                     'expression': 'ABNOR_RATE_CDE'},
+                                                  'APPT_LIM_HRS_SIGN': {'source_field': 'APPT_LIM_HRS_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'APPT_LIM_PAY_SIGN': {'source_field': 'APPT_LIM_PAY_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'CPP_MEDC_EMPLR_SIGN': {'source_field': 'CPP_MEDC_EMPLR_SIGN',
+                                                                          'expression': 'IIF(SIGN(CPP_MEDC_EMPLR)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')\r\n"
+                                                                                        '\r\n'},
+                                                  'CPP_PAY_S_MEDC': {'source_field': 'CPP_PAY_S_MEDC',
+                                                                     'expression': 'ABS(CPP_PAY_S_MEDC)\r\n'
+                                                                                   '--LPAD(REPLACECHR(0, '
+                                                                                   'TO_CHAR(TO_DECIMAL(ABS(CPP_PAY_S_MEDC), '
+                                                                                   "2)), '.', "
+                                                                                   'NULL), 9, '
+                                                                                   "'0')"},
+                                                  'CPP_PAY_S_MEDC_SIGN': {'source_field': 'CPP_PAY_S_MEDC_SIGN',
+                                                                          'expression': 'IIF(SIGN(CPP_PAY_S_MEDC)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'FED_RETIRE_1': {'source_field': 'FED_RETIRE_1',
+                                                                   'expression': 'SUBSTR(FED_RETIRE_CDE, '
+                                                                                 '1, 1)'},
+                                                  'FED_RETIRE_2': {'source_field': 'FED_RETIRE_2',
+                                                                   'expression': 'SUBSTR(FED_RETIRE_CDE, '
+                                                                                 '2, 1)'},
+                                                  'CPP_QUARTERS_DED_SIGN': {'source_field': 'CPP_QUARTERS_DED_SIGN',
+                                                                            'expression': 'IIF(SIGN(CPP_QUARTERS_DED)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'CPP_SUBSIST_DED': {'source_field': 'CPP_SUBSIST_DED',
+                                                                      'expression': 'ABS(CPP_SUBSIST_DED)'},
+                                                  'CPP_SUBSIST_DED_SIGN': {'source_field': 'CPP_SUBSIST_DED_SIGN',
+                                                                           'expression': 'IIF(SIGN(CPP_SUBSIST_DED)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'CPP_LAUNDRY_DED_SIGN': {'source_field': 'CPP_LAUNDRY_DED_SIGN',
+                                                                           'expression': "'+'"},
+                                                  'CPP_NET_PAY': {'source_field': 'CPP_NET_PAY',
+                                                                  'expression': 'ABS(CPP_NET_PAY)\r\n'
+                                                                                '\r\n'
+                                                                                '--LPAD(REPLACECHR(0, '
+                                                                                'TO_CHAR(TO_DECIMAL(ABS(CPP_NET_PAY), '
+                                                                                "2)), '.', NULL), "
+                                                                                "9, '0')"},
+                                                  'CPP_NET_PAY_SIGN': {'source_field': 'CPP_NET_PAY_SIGN',
+                                                                       'expression': 'IIF(SIGN(CPP_NET_PAY)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'CPP_CSA_DED': {'source_field': 'CPP_CSA_DED',
+                                                                  'expression': 'ABS(CPP_CSA_DED)'},
+                                                  'CPP_CSA_DED_SIGN': {'source_field': 'CPP_CSA_DED_SIGN',
+                                                                       'expression': 'IIF(SIGN(CPP_CSA_DED)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'EIC_CPP_PAY': {'source_field': 'EIC_CPP_PAY',
+                                                                  'expression': 'ABS(EIC_CPP_PAY)'},
+                                                  'EIC_CPP_PAY_SIGN': {'source_field': 'EIC_CPP_PAY_SIGN',
+                                                                       'expression': 'IIF(SIGN(EIC_CPP_PAY)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'PCA_CPP_PAY': {'source_field': 'PCA_CPP_PAY',
+                                                                  'expression': 'ABS(PCA_CPP_PAY)'},
+                                                  'PCA_CPP_PAY_SIGN': {'source_field': 'PCA_CPP_PAY_SIGN',
+                                                                       'expression': 'IIF(SIGN(PCA_CPP_PAY)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'CPP_TSPA_PAY_SUB': {'source_field': 'CPP_TSPA_PAY_SUB',
+                                                                       'expression': 'ABS(CPP_TSPA_PAY_SUB)\r\n'
+                                                                                     '\r\n'
+                                                                                     '--LPAD(REPLACECHR(0, '
+                                                                                     'TO_CHAR(TO_DECIMAL(ABS(CPP_TSPA_PAY_SUB), '
+                                                                                     "2)), '.', "
+                                                                                     'NULL), 9, '
+                                                                                     "'0')"},
+                                                  'CPP_TSPA_PAY_SUB_SIGN': {'source_field': 'CPP_TSPA_PAY_SUB_SIGN',
+                                                                            'expression': 'IIF(SIGN(CPP_TSPA_PAY_SUB)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'LWOP_LR_SIGN': {'source_field': 'LWOP_LR_SIGN',
+                                                                   'expression': "'+'"},
+                                                  'OTHER_LV_CPP_SIGN': {'source_field': 'OTHER_LV_CPP_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'OTHER_LV_YTD_SIGN': {'source_field': 'OTHER_LV_YTD_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'LWOP_AWOP_LSPSI_SIGN': {'source_field': 'LWOP_AWOP_LSPSI_SIGN',
+                                                                           'expression': "'+'"},
+                                                  'COMP_TIME_FOR_CPP_SIGN': {'source_field': 'COMP_TIME_FOR_CPP_SIGN',
+                                                                             'expression': "'+'"},
+                                                  'REG_HRS_CPP': {'source_field': 'REG_HRS_CPP',
+                                                                  'expression': 'ABS(REG_HRS_CPP)'},
+                                                  'REG_HRS_CPP_SIGN': {'source_field': 'REG_HRS_CPP_SIGN',
+                                                                       'expression': 'IIF(SIGN(REG_HRS_CPP)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'REG_HRS_YTD_SIGN': {'source_field': 'REG_HRS_YTD_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'HRS_OT_1': {'source_field': 'HRS_OT_1',
+                                                               'expression': 'ABS(HRS_OT_1)'},
+                                                  'HRS_OT_1_SIGN': {'source_field': 'HRS_OT_1_SIGN',
+                                                                    'expression': 'IIF(SIGN(HRS_OT_1)  '
+                                                                                  '= -1,\r\n'
+                                                                                  '             '
+                                                                                  "'-', \r\n"
+                                                                                  '             '
+                                                                                  "'+')"},
+                                                  'HRS_OT_2_SIGN': {'source_field': 'HRS_OT_2_SIGN',
+                                                                    'expression': "'+'"},
+                                                  'HRS_OT_3_SIGN': {'source_field': 'HRS_OT_3_SIGN',
+                                                                    'expression': "'+'"},
+                                                  'HRS_OT_YTD_SIGN': {'source_field': 'HRS_OT_YTD_SIGN',
+                                                                      'expression': "'+'"},
+                                                  'HRS_ND_1': {'source_field': 'HRS_ND_1',
+                                                               'expression': 'ABS(HRS_ND_1)'},
+                                                  'CPP_BOND_DED_SIGN': {'source_field': 'CPP_BOND_DED_SIGN',
+                                                                        'expression': 'IIF(SIGN(CPP_BOND_DED)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'CPP_LI_REG_DED': {'source_field': 'CPP_LI_REG_DED',
+                                                                     'expression': 'ABS(CPP_LI_REG_DED)'},
+                                                  'CPP_LI_REG_DED_SIGN': {'source_field': 'CPP_LI_REG_DED_SIGN',
+                                                                          'expression': 'IIF(SIGN(CPP_LI_REG_DED)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'CPP_LI_EMPLR': {'source_field': 'CPP_LI_EMPLR',
+                                                                   'expression': 'ABS(CPP_LI_EMPLR)'},
+                                                  'CPP_LI_EMPLR_SIGN': {'source_field': 'CPP_LI_EMPLR_SIGN',
+                                                                        'expression': 'IIF(SIGN(CPP_LI_EMPLR)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'RESTOR_AL_BALANCE': {'source_field': 'RESTOR_AL_BALANCE',
+                                                                        'expression': 'ABS(RESTOR_AL_BALANCE)'},
+                                                  'RESTOR_AL_BALANCE_SIGN': {'source_field': 'RESTOR_AL_BALANCE_SIGN',
+                                                                             'expression': 'IIF(SIGN(RESTOR_AL_BALANCE)  '
+                                                                                           '= '
+                                                                                           '-1,\r\n'
+                                                                                           '             '
+                                                                                           "'-', \r\n"
+                                                                                           '             '
+                                                                                           "'+')"},
+                                                  'RESTOR_AL_BAL_1': {'source_field': 'RESTOR_AL_BAL_1',
+                                                                      'expression': 'ABS(RESTOR_AL_BAL_1)'},
+                                                  'RESTOR_AL_BAL_1_SIGN': {'source_field': 'RESTOR_AL_BAL_1_SIGN',
+                                                                           'expression': 'IIF(SIGN(RESTOR_AL_BAL_1)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'RESTOR_AL_BAL_2': {'source_field': 'RESTOR_AL_BAL_2',
+                                                                      'expression': 'ABS(RESTOR_AL_BAL_2)'},
+                                                  'RESTOR_AL_BAL_2_SIGN': {'source_field': 'RESTOR_AL_BAL_2_SIGN',
+                                                                           'expression': 'IIF(SIGN(RESTOR_AL_BAL_2)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'RESTOR_AL_BAL_3': {'source_field': 'RESTOR_AL_BAL_3',
+                                                                      'expression': 'ABS(RESTOR_AL_BAL_3)'},
+                                                  'RESTOR_AL_BAL_3_SIGN': {'source_field': 'RESTOR_AL_BAL_3_SIGN',
+                                                                           'expression': 'IIF(SIGN(RESTOR_AL_BAL_3)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'ANNUAL_SAL': {'source_field': 'ANNUAL_SAL',
+                                                                 'expression': 'ABS(ANNUAL_SAL)\r\n'
+                                                                               '\r\n'
+                                                                               '--LPAD(REPLACECHR(0, '
+                                                                               'TO_CHAR(TO_DECIMAL(ANNUAL_SAL, '
+                                                                               "0)), '.', NULL), "
+                                                                               "7, '0')"},
+                                                  'HRLY_RATE': {'source_field': 'HRLY_RATE',
+                                                                'expression': 'ABS(HRLY_RATE)\r\n'
+                                                                              '\r\n'
+                                                                              '--LPAD(REPLACECHR(0, '
+                                                                              'TO_CHAR(TO_DECIMAL(HRLY_RATE, '
+                                                                              "2)), '.', NULL), 5, "
+                                                                              "'0')"},
+                                                  'OT_RATE': {'source_field': 'OT_RATE',
+                                                              'expression': 'ABS(OT_RATE)\r\n'
+                                                                            '\r\n'
+                                                                            '--LPAD(REPLACECHR(0, '
+                                                                            'TO_CHAR(TO_DECIMAL(OT_RATE, '
+                                                                            "2)), '.', NULL), 5, "
+                                                                            "'0')"},
+                                                  'OTHER_TAX_PAY_AMT_SIGN': {'source_field': 'OTHER_TAX_PAY_AMT_SIGN',
+                                                                             'expression': "'+'"},
+                                                  'OTH_N_TAX_PAY_AMT_SIGN': {'source_field': 'OTH_N_TAX_PAY_AMT_SIGN',
+                                                                             'expression': "'+'"},
+                                                  'SEV_PAY_TOT_SIGN': {'source_field': 'SEV_PAY_TOT_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'SEV_PAY_AMT': {'source_field': 'SEV_PAY_AMT',
+                                                                  'expression': 'ABS(SEV_PAY_AMT)\r\n'
+                                                                                '\r\n'
+                                                                                '--LPAD(REPLACECHR(0, '
+                                                                                'TO_CHAR(TO_DECIMAL(ABS(SEV_PAY_AMT), '
+                                                                                "2)), '.', NULL), "
+                                                                                "7, '0')"},
+                                                  'T_IN_ANN_HRS_SIGN': {'source_field': 'T_IN_ANN_HRS_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'ANN_LV_VALUE_OLD_SIGN': {'source_field': 'ANN_LV_VALUE_OLD_SIGN',
+                                                                            'expression': "'+'"},
+                                                  'SICK_LV_VALUE_OLD_SIGN': {'source_field': 'SICK_LV_VALUE_OLD_SIGN',
+                                                                             'expression': "'+'"},
+                                                  'COMP_LV_VALUE_SIGN': {'source_field': 'COMP_LV_VALUE_SIGN',
+                                                                         'expression': "'+'"},
+                                                  'AN_LV_EARNED_CPP': {'source_field': 'AN_LV_EARNED_CPP',
+                                                                       'expression': 'ABS(AN_LV_EARNED_CPP)\r\n'
+                                                                                     '\r\n'
+                                                                                     '--LPAD(REPLACECHR(0, '
+                                                                                     'TO_CHAR(TO_DECIMAL(ABS(AN_LV_EARNED_CPP), '
+                                                                                     "0)), '.', "
+                                                                                     'NULL), 3, '
+                                                                                     "'0')"},
+                                                  'AN_LV_EARNED_CPP_SIGN': {'source_field': 'AN_LV_EARNED_CPP_SIGN',
+                                                                            'expression': 'IIF(SIGN(AN_LV_EARNED_CPP)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'AN_LV_USED_CPP': {'source_field': 'AN_LV_USED_CPP',
+                                                                     'expression': 'ABS(AN_LV_USED_CPP)'},
+                                                  'YTD_FICA_PAY_SIGN': {'source_field': 'YTD_FICA_PAY_SIGN',
+                                                                        'expression': 'IIF(SIGN(YTD_FICA_PAY)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'YTD_MEDC_DED': {'source_field': 'YTD_MEDC_DED',
+                                                                   'expression': 'ABS(YTD_MEDC_DED)'},
+                                                  'YTD_MEDC_DED_SIGN': {'source_field': 'YTD_MEDC_DED_SIGN',
+                                                                        'expression': 'IIF(SIGN(YTD_MEDC_DED)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'YTD_MEDC_EMPLR': {'source_field': 'YTD_MEDC_EMPLR',
+                                                                     'expression': 'ABS(YTD_MEDC_EMPLR)'},
+                                                  'YTD_MEDC_EMPLR_SIGN': {'source_field': 'YTD_MEDC_EMPLR_SIGN',
+                                                                          'expression': 'IIF(SIGN(YTD_MEDC_EMPLR)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'PHY_HNDCP': {'source_field': 'PHY_HNDCP',
+                                                                'expression': 'LPAD(REPLACECHR(0, '
+                                                                              'TO_CHAR(TO_DECIMAL(PHY_HNDCP, '
+                                                                              "0)), '.', NULL), 2, "
+                                                                              "'0')"},
+                                                  'BASE_HRS': {'source_field': 'BASE_HRS',
+                                                               'expression': 'ABS(BASE_HRS)\r\n'
+                                                                             '--LPAD(REPLACECHR(0, '
+                                                                             'TO_CHAR(TO_DECIMAL(BASE_HRS, '
+                                                                             "0)), '.', NULL), 3, "
+                                                                             "'0')"},
+                                                  'CPP_ALT_1_DED': {'source_field': 'CPP_ALT_1_DED',
+                                                                    'expression': 'ABS(CPP_ALT_1_DED)'},
+                                                  'CPP_ALT_2_DED': {'source_field': 'CPP_ALT_2_DED',
+                                                                    'expression': 'ABS(CPP_ALT_2_DED)'},
+                                                  'ALT_1_EE_ACCT_NO': {'source_field': 'ALT_1_EE_ACCT_NO',
+                                                                       'expression': 'ALT_1_EE_ACCT_NO'},
+                                                  'PCA_YTD_PAY': {'source_field': 'PCA_YTD_PAY',
+                                                                  'expression': 'ABS(PCA_YTD_PAY)'},
+                                                  'ALT_1_ACCT_TYPE': {'source_field': 'ALT_1_ACCT_TYPE',
+                                                                      'expression': 'ALT_1_ACCT_TYPE'},
+                                                  'ALT_1_DED_SIGN': {'source_field': 'ALT_1_DED_SIGN',
+                                                                     'expression': "'+'"},
+                                                  'ALT_2_DED_SIGN': {'source_field': 'ALT_2_DED_SIGN',
+                                                                     'expression': "'+'"},
+                                                  'EIC_YTD_PAY': {'source_field': 'EIC_YTD_PAY',
+                                                                  'expression': 'ABS(EIC_YTD_PAY)'},
+                                                  'YTD_CSA_DED': {'source_field': 'YTD_CSA_DED',
+                                                                  'expression': 'ABS(YTD_CSA_DED)'},
+                                                  'CPP_TSPG_GMADIST_SIGN': {'source_field': 'CPP_TSPG_GMADIST_SIGN',
+                                                                            'expression': 'IIF(SIGN(CPP_TSPG_GMADIST)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'CPP_TSPG_PRADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                            'expression': "'+'"},
+                                                  'CPP_TSPF_GBADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                            'expression': "'+'"},
+                                                  'CPP_TSPF_EADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                           'expression': "'+'"},
+                                                  'CPP_GROSS_PAY_SIGN': {'source_field': 'CPP_GROSS_PAY_SIGN',
+                                                                         'expression': 'IIF(SIGN(CPP_GROSS_PAY)  '
+                                                                                       '= -1,\r\n'
+                                                                                       '             '
+                                                                                       "'-', \r\n"
+                                                                                       '             '
+                                                                                       "'+')"},
+                                                  'SICK_LV_CUR_BAL': {'source_field': 'SICK_LV_CUR_BAL',
+                                                                      'expression': 'ABS(SICK_LV_CUR_BAL)'},
+                                                  'CPP_FED_WITH_DED_SIGN': {'source_field': 'CPP_FED_WITH_DED_SIGN',
+                                                                            'expression': 'IIF(SIGN(CPP_FED_WITH_DED)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'CPP_PAY_S_FEDTX': {'source_field': 'CPP_PAY_S_FEDTX',
+                                                                      'expression': 'ABS(CPP_PAY_S_FEDTX)\r\n'
+                                                                                    '\r\n'
+                                                                                    '--LPAD(REPLACECHR(0, '
+                                                                                    'TO_CHAR(TO_DECIMAL(ABS(CPP_PAY_S_FEDTX), '
+                                                                                    "2)), '.', "
+                                                                                    'NULL), 9, '
+                                                                                    "'0')"},
+                                                  'CPP_PAY_S_FEDTX_SIGN': {'source_field': 'CPP_PAY_S_FEDTX_SIGN',
+                                                                           'expression': 'IIF(SIGN(CPP_PAY_S_FEDTX)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'CPP_CSR_DED': {'source_field': 'CPP_CSR_DED',
+                                                                  'expression': 'ABS(CPP_CSR_DED)'},
+                                                  'CPP_CSR_DED_SIGN': {'source_field': 'CPP_CSR_DED_SIGN',
+                                                                       'expression': 'IIF(SIGN(CPP_CSR_DED)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'CPP_CSR_EMPLR': {'source_field': 'CPP_CSR_EMPLR',
+                                                                    'expression': 'ABS(CPP_CSR_EMPLR)'},
+                                                  'CPP_CSR_EMPLR_SIGN': {'source_field': 'CPP_CSR_EMPLR_SIGN',
+                                                                         'expression': 'IIF(SIGN(CPP_CSR_EMPLR)  '
+                                                                                       '= -1,\r\n'
+                                                                                       '             '
+                                                                                       "'-', \r\n"
+                                                                                       '             '
+                                                                                       "'+')"},
+                                                  'CPP_PAY_S_CSR': {'source_field': 'CPP_PAY_S_CSR',
+                                                                    'expression': 'ABS(CPP_PAY_S_CSR)\r\n'
+                                                                                  '--LPAD(REPLACECHR(0, '
+                                                                                  'TO_CHAR(TO_DECIMAL(ABS(CPP_PAY_S_CSR), '
+                                                                                  "2)), '.', "
+                                                                                  "NULL), 9, '0')"},
+                                                  'CPP_PAY_S_CSR_SIGN': {'source_field': 'CPP_PAY_S_CSR_SIGN',
+                                                                         'expression': 'IIF(SIGN(CPP_PAY_S_CSR)  '
+                                                                                       '= -1,\r\n'
+                                                                                       '             '
+                                                                                       "'-', \r\n"
+                                                                                       '             '
+                                                                                       "'+')"},
+                                                  'CPP_FICA_DED': {'source_field': 'CPP_FICA_DED',
+                                                                   'expression': 'ABS(CPP_FICA_DED)'},
+                                                  'CPP_FICA_DED_SIGN': {'source_field': 'CPP_FICA_DED_SIGN',
+                                                                        'expression': 'IIF(SIGN(CPP_FICA_DED)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'CPP_FICA_EMPLR': {'source_field': 'CPP_FICA_EMPLR',
+                                                                     'expression': 'ABS(CPP_FICA_EMPLR)'},
+                                                  'CPP_FICA_EMPLR_SIGN': {'source_field': 'CPP_FICA_EMPLR_SIGN',
+                                                                          'expression': 'IIF(SIGN(CPP_FICA_EMPLR)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'CPP_PAY_S_FICA': {'source_field': 'CPP_PAY_S_FICA',
+                                                                     'expression': 'ABS(CPP_PAY_S_FICA)\r\n'
+                                                                                   '--LPAD(REPLACECHR(0, '
+                                                                                   'TO_CHAR(TO_DECIMAL(ABS(CPP_PAY_S_FICA), '
+                                                                                   "2)), '.', "
+                                                                                   'NULL), 9, '
+                                                                                   "'0')"},
+                                                  'CPP_PAY_S_FICA_SIGN': {'source_field': 'CPP_PAY_S_FICA_SIGN',
+                                                                          'expression': 'IIF(SIGN(CPP_PAY_S_FICA)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'CPP_MEDC_DED': {'source_field': 'CPP_MEDC_DED',
+                                                                   'expression': 'ABS(CPP_MEDC_DED)'},
+                                                  'CPP_MEDC_DED_SIGN': {'source_field': 'CPP_MEDC_DED_SIGN',
+                                                                        'expression': 'IIF(SIGN(CPP_MEDC_DED)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'CPP_MEDC_EMPLR': {'source_field': 'CPP_MEDC_EMPLR',
+                                                                     'expression': 'ABS(CPP_MEDC_EMPLR)'},
+                                                  'AN_LV_USED_CPP_SIGN': {'source_field': 'AN_LV_USED_CPP_SIGN',
+                                                                          'expression': 'IIF(SIGN(AN_LV_USED_CPP)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'AN_LV_PRYR_BAL_SIGN': {'source_field': 'AN_LV_PRYR_BAL_SIGN',
+                                                                          'expression': "'+'"},
+                                                  'AN_LV_ERND_YTD': {'source_field': 'AN_LV_ERND_YTD',
+                                                                     'expression': 'ABS(AN_LV_ERND_YTD)'},
+                                                  'AN_LV_ERND_YTD_SIGN': {'source_field': 'AN_LV_ERND_YTD_SIGN',
+                                                                          'expression': 'IIF(SIGN(AN_LV_ERND_YTD)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'AN_LV_ADV_CPP_SIGN': {'source_field': 'AN_LV_ADV_CPP_SIGN',
+                                                                         'expression': "'+'"},
+                                                  'AN_LV_ADV_CBAL': {'source_field': 'AN_LV_ADV_CBAL',
+                                                                     'expression': 'ABS(AN_LV_ADV_CBAL)'},
+                                                  'AN_LV_ADV_CBAL_SIGN': {'source_field': 'AN_LV_ADV_CBAL_SIGN',
+                                                                          'expression': 'IIF(SIGN(AN_LV_ADV_CBAL)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'AN_LV_USED_YTD': {'source_field': 'AN_LV_USED_YTD',
+                                                                     'expression': 'ABS(AN_LV_USED_YTD)'},
+                                                  'AN_LV_USED_YTD_SIGN': {'source_field': 'AN_LV_USED_YTD_SIGN',
+                                                                          'expression': 'IIF(SIGN(AN_LV_USED_YTD)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'AN_LV_CUR_BAL': {'source_field': 'AN_LV_CUR_BAL',
+                                                                    'expression': 'ABS(AN_LV_CUR_BAL)'},
+                                                  'AN_LV_CUR_BAL_SIGN': {'source_field': 'AN_LV_CUR_BAL_SIGN',
+                                                                         'expression': 'IIF(SIGN(AN_LV_CUR_BAL)  '
+                                                                                       '= -1,\r\n'
+                                                                                       '             '
+                                                                                       "'-', \r\n"
+                                                                                       '             '
+                                                                                       "'+')"},
+                                                  'AN_LV_MAX_COVER': {'source_field': 'AN_LV_MAX_COVER',
+                                                                      'expression': 'ABS(AN_LV_MAX_COVER)\r\n'
+                                                                                    '\r\n'},
+                                                  'AN_LV_MAX_COVER_SIGN': {'source_field': 'AN_LV_MAX_COVER_SIGN',
+                                                                           'expression': 'IIF(SIGN(AN_LV_MAX_COVER)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'AN_LV_USE_LOSE': {'source_field': 'AN_LV_USE_LOSE',
+                                                                     'expression': 'ABS(AN_LV_USE_LOSE)'},
+                                                  'AN_LV_USE_LOSE_SIGN': {'source_field': 'AN_LV_USE_LOSE_SIGN',
+                                                                          'expression': 'IIF(SIGN(AN_LV_USE_LOSE)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'AN_LV_PTHRS_WK_SIGN': {'source_field': 'AN_LV_PTHRS_WK_SIGN',
+                                                                          'expression': "'+'"},
+                                                  'SICK_LV_ERN_CPP': {'source_field': 'SICK_LV_ERN_CPP',
+                                                                      'expression': 'ABS(SICK_LV_ERN_CPP)'},
+                                                  'SICK_LV_ERN_CPP_SIGN': {'source_field': 'SICK_LV_ERN_CPP_SIGN',
+                                                                           'expression': 'IIF(SIGN(SICK_LV_ERN_CPP)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'SICK_LV_USD_CPP': {'source_field': 'SICK_LV_USD_CPP',
+                                                                      'expression': 'ABS(SICK_LV_USD_CPP)'},
+                                                  'SICK_LV_USD_CPP_SIGN': {'source_field': 'SICK_LV_USD_CPP_SIGN',
+                                                                           'expression': 'IIF(SIGN(SICK_LV_USD_CPP)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'SICK_LV_PRYR_BL_SIGN': {'source_field': 'SICK_LV_PRYR_BL_SIGN',
+                                                                           'expression': "'+'"},
+                                                  'SICK_LV_ERN_YTD': {'source_field': 'SICK_LV_ERN_YTD',
+                                                                      'expression': 'ABS(SICK_LV_ERN_YTD)'},
+                                                  'SICK_LV_ERN_YTD_SIGN': {'source_field': 'SICK_LV_ERN_YTD_SIGN',
+                                                                           'expression': 'IIF(SIGN(SICK_LV_ERN_YTD)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'SICK_LV_ADV_CPP_SIGN': {'source_field': 'SICK_LV_ADV_CPP_SIGN',
+                                                                           'expression': "'+'"},
+                                                  'SICK_LV_AD_CBAL': {'source_field': 'SICK_LV_AD_CBAL',
+                                                                      'expression': 'ABS(SICK_LV_AD_CBAL)'},
+                                                  'SICK_LV_AD_CBAL_SIGN': {'source_field': 'SICK_LV_AD_CBAL_SIGN',
+                                                                           'expression': 'IIF(SIGN(SICK_LV_AD_CBAL)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'SICK_LV_USD_YTD': {'source_field': 'SICK_LV_USD_YTD',
+                                                                      'expression': 'ABS(SICK_LV_USD_YTD)\r\n'
+                                                                                    '--LPAD(REPLACECHR(0, '
+                                                                                    'TO_CHAR(TO_DECIMAL(ABS(SICK_LV_USD_YTD), '
+                                                                                    "2)), '.', "
+                                                                                    'NULL), 7, '
+                                                                                    "'0')"},
+                                                  'SICK_LV_USD_YTD_SIGN': {'source_field': 'SICK_LV_USD_YTD_SIGN',
+                                                                           'expression': 'IIF(SIGN(SICK_LV_USD_YTD)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'SICK_LV_CUR_BAL_SIGN': {'source_field': 'SICK_LV_CUR_BAL_SIGN',
+                                                                           'expression': 'IIF(SIGN(SICK_LV_CUR_BAL)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'SICK_LV_PTHR_WK_SIGN': {'source_field': 'SICK_LV_PTHR_WK_SIGN',
+                                                                           'expression': "'+'"},
+                                                  'COMP_LV_ERN_CPP': {'source_field': 'COMP_LV_ERN_CPP',
+                                                                      'expression': 'ABS(COMP_LV_ERN_CPP)'},
+                                                  'COMP_LV_ERN_CPP_SIGN': {'source_field': 'COMP_LV_ERN_CPP_SIGN',
+                                                                           'expression': 'IIF(SIGN(COMP_LV_ERN_CPP)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'COMP_LV_USD_CPP': {'source_field': 'COMP_LV_USD_CPP',
+                                                                      'expression': 'ABS(COMP_LV_USD_CPP)'},
+                                                  'COMP_LV_USD_CPP_SIGN': {'source_field': 'COMP_LV_USD_CPP_SIGN',
+                                                                           'expression': 'IIF(SIGN(COMP_LV_USD_CPP)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'COMP_LV_1_SIGN': {'source_field': 'COMP_LV_1_SIGN',
+                                                                     'expression': "'+'"},
+                                                  'COMP_LV_2_SIGN': {'source_field': 'COMP_LV_2_SIGN',
+                                                                     'expression': "'+'"},
+                                                  'TSPG_ERDIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'TSPG_PRDIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'TSPG_GRDIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'TSPG_INIT_1_PCT_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                           'expression': "'+'"},
+                                                  'TSPG_1_PCT_ADJ_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                          'expression': "'+'"},
+                                                  'TSPG_1_PCT_ADJ_CUM_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                              'expression': "'+'"},
+                                                  'TSPF_ERDIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'TSPF_PRDIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'TSPF_GRDIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'TSPC_ERDIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'TSPC_PRDIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'TSPC_GRDIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'EFT_EMPL_ACCT_NUMBER': {'source_field': 'EFT_EMPL_ACCT_NUMBER',
+                                                                           'expression': 'EFT_EMPL_ACCT_NUMBER'},
+                                                  'EFT_EMPL_ACCT_TYPE': {'source_field': 'EFT_EMPL_ACCT_TYPE',
+                                                                         'expression': 'EFT_EMPL_ACCT_TYPE'},
+                                                  'CSA_PERCENT_DED_SIGN': {'source_field': 'CSA_PERCENT_DED_SIGN',
+                                                                           'expression': "'+'"},
+                                                  'YTD_ST_TX_4_CDE': {'source_field': 'YTD_ST_TX_4_CDE',
+                                                                      'expression': 'LPAD(REPLACECHR(0, '
+                                                                                    'TO_CHAR(TO_DECIMAL(ABS(YTD_ST_TX_4_CDE), '
+                                                                                    "0)), '.', "
+                                                                                    'NULL), 2, '
+                                                                                    "'0')"},
+                                                  'YTD_ST_TX_4_DED': {'source_field': 'YTD_ST_TX_4_DED',
+                                                                      'expression': 'ABS(YTD_ST_TX_4_DED)'},
+                                                  'YTD_ST_TX_4_DED_SIGN': {'source_field': 'YTD_ST_TX_4_DED_SIGN',
+                                                                           'expression': 'IIF(SIGN(YTD_ST_TX_4_DED)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'YTD_ST_TX_4_GRS': {'source_field': 'YTD_ST_TX_4_GRS',
+                                                                      'expression': 'ABS(YTD_ST_TX_4_GRS)\r\n'
+                                                                                    '\r\n'
+                                                                                    '--LPAD(REPLACECHR(0, '
+                                                                                    'TO_CHAR(TO_DECIMAL(ABS(YTD_ST_TX_4_GRS), '
+                                                                                    "2)), '.', "
+                                                                                    'NULL), 9, '
+                                                                                    "'0')"},
+                                                  'YTD_ST_TX_4_GRS_SIGN': {'source_field': 'YTD_ST_TX_4_GRS_SIGN',
+                                                                           'expression': 'IIF(SIGN(YTD_ST_TX_4_GRS)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'CPP_LI_OPT_DED_SIGN': {'source_field': 'CPP_LI_OPT_DED_SIGN',
+                                                                          'expression': 'IIF(SIGN(CPP_LI_OPT_DED)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'CPP_FEGLI_OPTB': {'source_field': 'CPP_FEGLI_OPTB',
+                                                                     'expression': 'ABS(CPP_FEGLI_OPTB)'},
+                                                  'CPP_FEGLI_OPTB_SIGN': {'source_field': 'CPP_FEGLI_OPTB_SIGN',
+                                                                          'expression': 'IIF(SIGN(CPP_FEGLI_OPTB)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'CPP_FEGLI_OPTC': {'source_field': 'CPP_FEGLI_OPTC',
+                                                                     'expression': 'ABS(CPP_FEGLI_OPTC)'},
+                                                  'CPP_FEGLI_OPTC_SIGN': {'source_field': 'CPP_FEGLI_OPTC_SIGN',
+                                                                          'expression': 'IIF(SIGN(CPP_FEGLI_OPTC)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'CPP_CHAR_DED': {'source_field': 'CPP_CHAR_DED',
+                                                                   'expression': 'ABS(CPP_CHAR_DED)'},
+                                                  'CPP_CHAR_DED_SIGN': {'source_field': 'CPP_CHAR_DED_SIGN',
+                                                                        'expression': 'IIF(SIGN(CPP_CHAR_DED)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'CPP_UNION_1_DED': {'source_field': 'CPP_UNION_1_DED',
+                                                                      'expression': 'ABS(CPP_UNION_1_DED)'},
+                                                  'CPP_UNION_1_DED_SIGN': {'source_field': 'CPP_UNION_1_DED_SIGN',
+                                                                           'expression': 'IIF(SIGN(CPP_UNION_1_DED)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'CPP_ALT_2_DED_SIGN': {'source_field': 'CPP_ALT_2_DED_SIGN',
+                                                                         'expression': 'IIF(SIGN(CPP_ALT_2_DED)  '
+                                                                                       '= -1,\r\n'
+                                                                                       '             '
+                                                                                       "'-', \r\n"
+                                                                                       '             '
+                                                                                       "'+')\r\n"
+                                                                                       '\r\n'
+                                                                                       "--'+'"},
+                                                  'CPP_NET_ALT_DED_SIGN': {'source_field': 'CPP_NET_ALT_DED_SIGN',
+                                                                           'expression': 'IIF(SIGN(CPP_NET_ALT_DED)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'CPP_REF_DED_CDE': {'source_field': 'CPP_REF_DED_CDE',
+                                                                      'expression': 'CPP_REF_DED_CDE'},
+                                                  'CPP_REF_DED_AMT': {'source_field': 'CPP_REF_DED_AMT',
+                                                                      'expression': 'ABS(CPP_REF_DED_AMT)'},
+                                                  'CPP_REF_DED_AMT_SIGN': {'source_field': 'CPP_REF_DED_AMT_SIGN',
+                                                                           'expression': 'IIF(SIGN(CPP_REF_DED_AMT)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'CPP_QUARTERS_DED': {'source_field': 'CPP_QUARTERS_DED',
+                                                                       'expression': 'ABS(CPP_QUARTERS_DED)'},
+                                                  'HRS_OT_SPEC_SIGN': {'source_field': 'HRS_OT_SPEC_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'BOND_NOTE_TOT_PUR_PR_SIGN': {'source_field': 'BOND_NOTE_TOT_PUR_PR_SIGN',
+                                                                                'expression': "'+'"},
+                                                  'BOND_NOTE_TOT_DED_SIGN': {'source_field': 'BOND_NOTE_TOT_DED_SIGN',
+                                                                             'expression': "'+'"},
+                                                  'BOND_NOTE_BAL_SIGN': {'source_field': 'BOND_NOTE_BAL_SIGN',
+                                                                         'expression': "'+'"},
+                                                  'REL_COMP_ERND_CPP': {'source_field': 'REL_COMP_ERND_CPP',
+                                                                        'expression': 'ABS(REL_COMP_ERND_CPP)'},
+                                                  'REL_COMP_ERND_CPP_SIGN': {'source_field': 'REL_COMP_ERND_CPP_SIGN',
+                                                                             'expression': 'IIF(SIGN(REL_COMP_ERND_CPP)  '
+                                                                                           '= '
+                                                                                           '-1,\r\n'
+                                                                                           '             '
+                                                                                           "'-', \r\n"
+                                                                                           '             '
+                                                                                           "'+')"},
+                                                  'REL_COMP_USED_CPP': {'source_field': 'REL_COMP_USED_CPP',
+                                                                        'expression': 'ABS(REL_COMP_USED_CPP)'},
+                                                  'REL_COMP_USED_CPP_SIGN': {'source_field': 'REL_COMP_USED_CPP_SIGN',
+                                                                             'expression': 'IIF(SIGN(REL_COMP_USED_CPP)  '
+                                                                                           '= '
+                                                                                           '-1,\r\n'
+                                                                                           '             '
+                                                                                           "'-', \r\n"
+                                                                                           '             '
+                                                                                           "'+')"},
+                                                  'REL_COMP_CURR_BAL': {'source_field': 'REL_COMP_CURR_BAL',
+                                                                        'expression': 'ABS(REL_COMP_CURR_BAL)'},
+                                                  'REL_COMP_CURR_BAL_SIGN': {'source_field': 'REL_COMP_CURR_BAL_SIGN',
+                                                                             'expression': 'IIF(SIGN(REL_COMP_CURR_BAL)  '
+                                                                                           '= '
+                                                                                           '-1,\r\n'
+                                                                                           '             '
+                                                                                           "'-', \r\n"
+                                                                                           '             '
+                                                                                           "'+')"},
+                                                  'CR_HRS_ERND_CPP': {'source_field': 'CR_HRS_ERND_CPP',
+                                                                      'expression': 'ABS(CR_HRS_ERND_CPP)'},
+                                                  'CR_HRS_ERND_CPP_SIGN': {'source_field': 'CR_HRS_ERND_CPP_SIGN',
+                                                                           'expression': 'IIF(SIGN(CR_HRS_ERND_CPP)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'CR_HRS_USED_CPP': {'source_field': 'CR_HRS_USED_CPP',
+                                                                      'expression': 'ABS(CR_HRS_USED_CPP)'},
+                                                  'CR_HRS_USED_CPP_SIGN': {'source_field': 'CR_HRS_USED_CPP_SIGN',
+                                                                           'expression': 'IIF(SIGN(CR_HRS_USED_CPP)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'CR_HRS_CUR_BAL': {'source_field': 'CR_HRS_CUR_BAL',
+                                                                     'expression': 'ABS(CR_HRS_CUR_BAL)'},
+                                                  'CR_HRS_CUR_BAL_SIGN': {'source_field': 'CR_HRS_CUR_BAL_SIGN',
+                                                                          'expression': 'IIF(SIGN(CR_HRS_CUR_BAL)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'HOME_LV_CPP_SIGN': {'source_field': 'HOME_LV_CPP_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'HOME_LV_YTD_SIGN': {'source_field': 'HOME_LV_YTD_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'RESTOR_AL_USED_CPP_SIGN': {'source_field': 'RESTOR_AL_USED_CPP_SIGN',
+                                                                              'expression': "'+'"},
+                                                  'RESTOR_AL_USED_YTD': {'source_field': 'RESTOR_AL_USED_YTD',
+                                                                         'expression': 'ABS(RESTOR_AL_USED_YTD)'},
+                                                  'YTD_TSPG_EADIST_SIGN': {'source_field': 'YTD_TSPG_EADIST_SIGN',
+                                                                           'expression': 'IIF(SIGN(YTD_TSPG_EADIST)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'YTD_TSPF_EADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                           'expression': "'+'"},
+                                                  'YTD_TSPG_GMADIST_SIGN': {'source_field': 'YTD_TSPG_GMADIST_SIGN',
+                                                                            'expression': 'IIF(SIGN(YTD_TSPG_GMADIST)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'YTD_TSPG_PRADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                            'expression': "'+'"},
+                                                  'YTD_TSPF_GBADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                            'expression': "'+'"},
+                                                  'YTD_TSPF_GMADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                            'expression': "'+'"},
+                                                  'YTD_TSPC_GBADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                            'expression': "'+'"},
+                                                  'YTD_FERS_AGY_DED': {'source_field': 'YTD_FERS_AGY_DED',
+                                                                       'expression': 'ABS(YTD_FERS_AGY_DED)'},
+                                                  'CPP_LI_OPT_DED': {'source_field': 'CPP_LI_OPT_DED',
+                                                                     'expression': 'ABS(CPP_LI_OPT_DED)'},
+                                                  'YTD_FERS_EMP_DED': {'source_field': 'YTD_FERS_EMP_DED',
+                                                                       'expression': 'ABS(YTD_FERS_EMP_DED)\r\n'
+                                                                                     '\r\n'
+                                                                                     '--LPAD(REPLACECHR(0, '
+                                                                                     'TO_CHAR(TO_DECIMAL(ABS(YTD_FERS_EMP_DED), '
+                                                                                     "2)), '.', "
+                                                                                     'NULL), 15, '
+                                                                                     "'0')"},
+                                                  'YTD_FERS_EMP_DED_SIGN': {'source_field': 'YTD_FERS_EMP_DED_SIGN',
+                                                                            'expression': 'IIF(SIGN(YTD_FERS_EMP_DED)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'YTD_FERS_AGY_DED_SIGN': {'source_field': 'YTD_FERS_AGY_DED_SIGN',
+                                                                            'expression': 'IIF(SIGN(YTD_FERS_AGY_DED)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'YTD_FERS_PAY_SUB': {'source_field': 'YTD_FERS_PAY_SUB',
+                                                                       'expression': 'ABS(YTD_FERS_PAY_SUB)\r\n'
+                                                                                     '\r\n'
+                                                                                     '--LPAD(REPLACECHR(0, '
+                                                                                     'TO_CHAR(TO_DECIMAL(ABS(YTD_FERS_PAY_SUB), '
+                                                                                     "2)), '.', "
+                                                                                     'NULL), 9, '
+                                                                                     "'0')"},
+                                                  'YTD_FERS_PAY_SUB_SIGN': {'source_field': 'YTD_FERS_PAY_SUB_SIGN',
+                                                                            'expression': 'IIF(SIGN(YTD_FERS_PAY_SUB)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'YTD_LEVY_DED_SIGN': {'source_field': 'YTD_LEVY_DED_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'YTD_ST_TX_1_CDE': {'source_field': 'YTD_ST_TX_1_CDE',
+                                                                      'expression': 'LPAD(REPLACECHR(0, '
+                                                                                    'TO_CHAR(TO_DECIMAL(ABS(YTD_ST_TX_1_CDE), '
+                                                                                    "0)), '.', "
+                                                                                    'NULL), 2, '
+                                                                                    "'0')"},
+                                                  'YTD_ST_TX_1_DED': {'source_field': 'YTD_ST_TX_1_DED',
+                                                                      'expression': 'ABS(YTD_ST_TX_1_DED)'},
+                                                  'YTD_ST_TX_1_DED_SIGN': {'source_field': 'YTD_ST_TX_1_DED_SIGN',
+                                                                           'expression': 'IIF(SIGN(YTD_ST_TX_1_DED)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'YTD_ST_TX_1_GRS': {'source_field': 'YTD_ST_TX_1_GRS',
+                                                                      'expression': 'ABS(YTD_ST_TX_1_GRS)\r\n'
+                                                                                    '\r\n'
+                                                                                    '--LPAD(REPLACECHR(0, '
+                                                                                    'TO_CHAR(TO_DECIMAL(ABS(YTD_ST_TX_1_GRS), '
+                                                                                    "2)), '.', "
+                                                                                    'NULL), 9, '
+                                                                                    "'0')"},
+                                                  'YTD_ST_TX_1_GRS_SIGN': {'source_field': 'YTD_ST_TX_1_GRS_SIGN',
+                                                                           'expression': 'IIF(SIGN(YTD_ST_TX_1_GRS)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'YTD_ST_TX_2_CDE': {'source_field': 'YTD_ST_TX_2_CDE',
+                                                                      'expression': 'LPAD(REPLACECHR(0, '
+                                                                                    'TO_CHAR(TO_DECIMAL(ABS(YTD_ST_TX_2_CDE), '
+                                                                                    "0)), '.', "
+                                                                                    'NULL), 2, '
+                                                                                    "'0')"},
+                                                  'ADMIN_LV_CPP': {'source_field': 'ADMIN_LV_CPP',
+                                                                   'expression': 'ABS(ADMIN_LV_CPP)'},
+                                                  'HRS_ND_1_SIGN': {'source_field': 'HRS_ND_1_SIGN',
+                                                                    'expression': 'IIF(SIGN(HRS_ND_1)  '
+                                                                                  '= -1,\r\n'
+                                                                                  '             '
+                                                                                  "'-', \r\n"
+                                                                                  '             '
+                                                                                  "'+')"},
+                                                  'HRS_ND_2': {'source_field': 'HRS_ND_2',
+                                                               'expression': 'ABS(HRS_ND_2)'},
+                                                  'HRS_ND_2_SIGN': {'source_field': 'HRS_ND_2_SIGN',
+                                                                    'expression': 'IIF(SIGN(HRS_ND_2)  '
+                                                                                  '= -1,\r\n'
+                                                                                  '             '
+                                                                                  "'-', \r\n"
+                                                                                  '             '
+                                                                                  "'+')"},
+                                                  'HRS_ND_3': {'source_field': 'HRS_ND_3',
+                                                               'expression': 'ABS(HRS_ND_3)'},
+                                                  'HRS_ND_3_SIGN': {'source_field': 'HRS_ND_3_SIGN',
+                                                                    'expression': 'IIF(SIGN(HRS_ND_3)  '
+                                                                                  '= -1,\r\n'
+                                                                                  '             '
+                                                                                  "'-', \r\n"
+                                                                                  '             '
+                                                                                  "'+')"},
+                                                  'HRS_ND_YTD_SIGN': {'source_field': 'HRS_ND_YTD_SIGN',
+                                                                      'expression': "'+'"},
+                                                  'HRS_SD_1': {'source_field': 'HRS_SD_1',
+                                                               'expression': 'ABS(HRS_SD_1)'},
+                                                  'HRS_SD_1_SIGN': {'source_field': 'HRS_SD_1_SIGN',
+                                                                    'expression': 'IIF(SIGN(HRS_SD_1)  '
+                                                                                  '= -1,\r\n'
+                                                                                  '             '
+                                                                                  "'-', \r\n"
+                                                                                  '             '
+                                                                                  "'+')"},
+                                                  'HRS_SD_2_SIGN': {'source_field': 'HRS_SD_2_SIGN',
+                                                                    'expression': "'+'"},
+                                                  'HRS_SD_3_SIGN': {'source_field': 'HRS_SD_3_SIGN',
+                                                                    'expression': "'+'"},
+                                                  'HRS_SD_YTD_SIGN': {'source_field': 'HRS_SD_YTD_SIGN',
+                                                                      'expression': "'+'"},
+                                                  'HRS_HOL_1': {'source_field': 'HRS_HOL_1',
+                                                                'expression': 'ABS(HRS_HOL_1)'},
+                                                  'CPP_TSPF_GMADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                            'expression': "'+'"},
+                                                  'YTD_ST_TX_2_DED': {'source_field': 'YTD_ST_TX_2_DED',
+                                                                      'expression': 'ABS(YTD_ST_TX_2_DED)'},
+                                                  'YTD_ST_TX_2_DED_SIGN': {'source_field': 'YTD_ST_TX_2_DED_SIGN',
+                                                                           'expression': 'IIF(SIGN(YTD_ST_TX_2_DED)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'YTD_ST_TX_2_GRS': {'source_field': 'YTD_ST_TX_2_GRS',
+                                                                      'expression': 'ABS(YTD_ST_TX_2_GRS)\r\n'
+                                                                                    '\r\n'
+                                                                                    '--LPAD(REPLACECHR(0, '
+                                                                                    'TO_CHAR(TO_DECIMAL(ABS(YTD_ST_TX_2_GRS), '
+                                                                                    "2)), '.', "
+                                                                                    'NULL), 9, '
+                                                                                    "'0')"},
+                                                  'YTD_ST_TX_2_GRS_SIGN': {'source_field': 'YTD_ST_TX_2_GRS_SIGN',
+                                                                           'expression': 'IIF(SIGN(YTD_ST_TX_2_GRS)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'YTD_ST_TX_3_CDE': {'source_field': 'YTD_ST_TX_3_CDE',
+                                                                      'expression': 'LPAD(REPLACECHR(0, '
+                                                                                    'TO_CHAR(TO_DECIMAL(ABS(YTD_ST_TX_3_CDE), '
+                                                                                    "0)), '.', "
+                                                                                    'NULL), 2, '
+                                                                                    "'0')"},
+                                                  'YTD_ST_TX_3_DED': {'source_field': 'YTD_ST_TX_3_DED',
+                                                                      'expression': 'ABS(YTD_ST_TX_3_DED)'},
+                                                  'YTD_ST_TX_3_DED_SIGN': {'source_field': 'YTD_ST_TX_3_DED_SIGN',
+                                                                           'expression': 'IIF(SIGN(YTD_ST_TX_3_DED)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'YTD_ST_TX_3_GRS': {'source_field': 'YTD_ST_TX_3_GRS',
+                                                                      'expression': 'ABS(YTD_ST_TX_3_GRS)\r\n'
+                                                                                    '\r\n'
+                                                                                    '--LPAD(REPLACECHR(0, '
+                                                                                    'TO_CHAR(TO_DECIMAL(ABS(YTD_ST_TX_3_GRS), '
+                                                                                    "2)), '.', "
+                                                                                    'NULL), 9, '
+                                                                                    "'0')"},
+                                                  'YTD_ST_TX_3_GRS_SIGN': {'source_field': 'YTD_ST_TX_3_GRS_SIGN',
+                                                                           'expression': 'IIF(SIGN(YTD_ST_TX_3_GRS)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'ALT_2_INST_ACCT_NO': {'source_field': 'ALT_2_INST_ACCT_NO',
+                                                                         'expression': 'LPAD(REPLACECHR(0, '
+                                                                                       'TO_CHAR(TO_DECIMAL(ALT_2_ROUTE_ID, '
+                                                                                       "0)), '.', "
+                                                                                       'NULL), 8, '
+                                                                                       "'0')\r\n"
+                                                                                       '\r\n'
+                                                                                       '||\r\n'
+                                                                                       '\r\n'
+                                                                                       'LPAD(REPLACECHR(0, '
+                                                                                       'TO_CHAR(TO_DECIMAL(ALT_2_ROUTE_DIGIT, '
+                                                                                       "0)), '.', "
+                                                                                       'NULL), 1, '
+                                                                                       "'0')"},
+                                                  'CPP_TSPG_GBADIST': {'source_field': 'CPP_TSPG_GBADIST',
+                                                                       'expression': 'ABS(CPP_TSPG_GBADIST)'},
+                                                  'ALT_2_EE_ACCT_NO': {'source_field': 'ALT_2_EE_ACCT_NO',
+                                                                       'expression': 'ALT_2_EE_ACCT_NO'},
+                                                  'ALT_2_ACCT_TYPE': {'source_field': 'ALT_2_ACCT_TYPE',
+                                                                      'expression': 'ALT_2_ACCT_TYPE'},
+                                                  'ALT_1_INST_AC_NO': {'source_field': 'ALT_1_INST_AC_NO',
+                                                                       'expression': 'LPAD(REPLACECHR(0, '
+                                                                                     'TO_CHAR(TO_DECIMAL(ALT_1_ROUTE_ID, '
+                                                                                     "0)), '.', "
+                                                                                     'NULL), 8, '
+                                                                                     "'0')\r\n"
+                                                                                     '\r\n'
+                                                                                     '||\r\n'
+                                                                                     '\r\n'
+                                                                                     'LPAD(REPLACECHR(0, '
+                                                                                     'TO_CHAR(TO_DECIMAL(ALT_1_ROUTE_DIGIT, '
+                                                                                     "0)), '.', "
+                                                                                     'NULL), 1, '
+                                                                                     "'0')"},
+                                                  'CPP_SEV_PAY_SIGN': {'source_field': 'CPP_SEV_PAY_SIGN',
+                                                                       'expression': 'IIF(SIGN(CPP_SEV_PAY)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'CPP_TSPF_PRADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                            'expression': "'+'"},
+                                                  'CPP_TSPC_GBADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                            'expression': "'+'"},
+                                                  'CPP_TSPC_EADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                           'expression': "'+'"},
+                                                  'CPP_TSPC_GMADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                            'expression': "'+'"},
+                                                  'CPP_TSPC_PRADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                            'expression': "'+'"},
+                                                  'YTD_BASE_PAY': {'source_field': 'YTD_BASE_PAY',
+                                                                   'expression': 'ABS(YTD_BASE_PAY)\r\n'
+                                                                                 '\r\n'
+                                                                                 '--LPAD(REPLACECHR(0, '
+                                                                                 'TO_CHAR(TO_DECIMAL(ABS(YTD_BASE_PAY), '
+                                                                                 "2)), '.', NULL), "
+                                                                                 "9, '0')"},
+                                                  'YTD_BASE_PAY_SIGN': {'source_field': 'YTD_BASE_PAY_SIGN',
+                                                                        'expression': 'IIF(SIGN(YTD_BASE_PAY)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'YTD_OT_PAY': {'source_field': 'YTD_OT_PAY',
+                                                                 'expression': 'ABS(YTD_OT_PAY)'},
+                                                  'YTD_OT_PAY_SIGN': {'source_field': 'YTD_OT_PAY_SIGN',
+                                                                      'expression': 'IIF(SIGN(YTD_OT_PAY)  '
+                                                                                    '= -1,\r\n'
+                                                                                    '             '
+                                                                                    "'-', \r\n"
+                                                                                    '             '
+                                                                                    "'+')"},
+                                                  'YTD_ND_PAY': {'source_field': 'YTD_ND_PAY',
+                                                                 'expression': 'ABS(YTD_ND_PAY)'},
+                                                  'YTD_TSPA_PAY_SUB': {'source_field': 'YTD_TSPA_PAY_SUB',
+                                                                       'expression': 'ABS(YTD_TSPA_PAY_SUB)\r\n'
+                                                                                     '\r\n'
+                                                                                     '--LPAD(REPLACECHR(0, '
+                                                                                     'TO_CHAR(TO_DECIMAL(ABS(YTD_TSPA_PAY_SUB), '
+                                                                                     "2)), '.', "
+                                                                                     'NULL), 9, '
+                                                                                     "'0')"},
+                                                  'YTD_TSPG_GBADIST': {'source_field': 'YTD_TSPG_GBADIST',
+                                                                       'expression': 'ABS(YTD_TSPG_GBADIST)'},
+                                                  'YTD_TSPG_EADIST': {'source_field': 'YTD_TSPG_EADIST',
+                                                                      'expression': 'ABS(YTD_TSPG_EADIST)'},
+                                                  'YTD_TSPG_GMADIST': {'source_field': 'YTD_TSPG_GMADIST',
+                                                                       'expression': 'ABS(YTD_TSPG_GMADIST)'},
+                                                  'YTD_FICA_DED_SIGN': {'source_field': 'YTD_FICA_DED_SIGN',
+                                                                        'expression': 'IIF(SIGN(YTD_FICA_DED)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'CPP_CASH_AWARD': {'source_field': 'CPP_CASH_AWARD',
+                                                                     'expression': 'ABS(CPP_CASH_AWARD)'},
+                                                  'CPP_CASH_AWARD_SIGN': {'source_field': 'CPP_CASH_AWARD_SIGN',
+                                                                          'expression': 'IIF(SIGN(CPP_CASH_AWARD)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'CPP_MP_CASH_AWARD_SIGN': {'source_field': 'CPP_MP_CASH_AWARD_SIGN',
+                                                                             'expression': "'+'"},
+                                                  'CPP_LUMPSUM_LVPY': {'source_field': 'CPP_LUMPSUM_LVPY',
+                                                                       'expression': 'IIF(NOT '
+                                                                                     'ISNULL(CPP_LUMPSUM_LVPY),\r\n'
+                                                                                     '\t\t'
+                                                                                     'IIF(v_CPP_LUMPSUM_LVPY_EXCEEDS_LIMIT_FLAG '
+                                                                                     '= TRUE,\r\n'
+                                                                                     '\t\t\t        '
+                                                                                     'TO_DECIMAL( '
+                                                                                     'v_CPP_LUMPSUM_LVPY_BEFORE_DEC '
+                                                                                     "|| '.'  || "
+                                                                                     'v_CPP_LUMPSUM_LVPY_AFTER_DEC, '
+                                                                                     '2),\r\n'
+                                                                                     '        \t\t'
+                                                                                     'ABS(CPP_LUMPSUM_LVPY)),\r\n'
+                                                                                     '       0)'},
+                                                  'CPP_LUMPSUM_LVPY_SIGN': {'source_field': 'CPP_LUMPSUM_LVPY_SIGN',
+                                                                            'expression': 'IIF(SIGN(CPP_LUMPSUM_LVPY)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'CPP_OTHER_PAY': {'source_field': 'CPP_OTHER_PAY',
+                                                                    'expression': 'ABS(CPP_OTHER_PAY)\r\n'
+                                                                                  '\r\n'
+                                                                                  '--LPAD(REPLACECHR(0, '
+                                                                                  'TO_CHAR(TO_DECIMAL(ABS(CPP_OTHER_PAY), '
+                                                                                  "2)), '.', "
+                                                                                  "NULL), 9, '0')"},
+                                                  'CPP_OTHER_PAY_SIGN': {'source_field': 'CPP_OTHER_PAY_SIGN',
+                                                                         'expression': 'IIF(SIGN(CPP_OTHER_PAY)  '
+                                                                                       '= -1,\r\n'
+                                                                                       '             '
+                                                                                       "'-', \r\n"
+                                                                                       '             '
+                                                                                       "'+')"},
+                                                  'CPP_GROSS_PAY': {'source_field': 'CPP_GROSS_PAY',
+                                                                    'expression': 'ABS(CPP_GROSS_PAY)\r\n'
+                                                                                  '\r\n'
+                                                                                  '--LPAD(REPLACECHR(0, '
+                                                                                  'TO_CHAR(TO_DECIMAL(ABS(CPP_GROSS_PAY), '
+                                                                                  "2)), '.', "
+                                                                                  "NULL), 9, '0')"},
+                                                  'CPP_PAY_NS_FWIT': {'source_field': 'CPP_PAY_NS_FWIT',
+                                                                      'expression': 'ABS(CPP_PAY_NS_FWIT)\r\n'
+                                                                                    '\r\n'
+                                                                                    '--LPAD(REPLACECHR(0, '
+                                                                                    'TO_CHAR(TO_DECIMAL(ABS(CPP_PAY_NS_FWIT), '
+                                                                                    "2)), '.', "
+                                                                                    'NULL), 9, '
+                                                                                    "'0')"},
+                                                  'CPP_PAY_NS_FWIT_SIGN': {'source_field': 'CPP_PAY_NS_FWIT_SIGN',
+                                                                           'expression': 'IIF(SIGN(CPP_PAY_NS_FWIT)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'CPP_FED_WITH_DED': {'source_field': 'CPP_FED_WITH_DED',
+                                                                       'expression': 'ABS(CPP_FED_WITH_DED)'},
+                                                  'YTD_CITY_TAX1_GROSS_SIGN': {'source_field': 'YTD_CITY_TAX1_GROSS_SIGN',
+                                                                               'expression': "'+'"},
+                                                  'YTD_CITY_TAX2_GROSS_SIGN': {'source_field': 'YTD_CITY_TAX2_GROSS_SIGN',
+                                                                               'expression': "'+'"},
+                                                  'YTD_CITY_TX_2_DED_SIGN': {'source_field': 'YTD_CITY_TX_2_DED_SIGN',
+                                                                             'expression': "'+'"},
+                                                  'YTD_SUM_CITY_SIGN': {'source_field': 'YTD_SUM_CITY_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'YTD_HLTH_DED': {'source_field': 'YTD_HLTH_DED',
+                                                                   'expression': 'ABS(YTD_HLTH_DED)'},
+                                                  'YTD_HLTH_DED_SIGN': {'source_field': 'YTD_HLTH_DED_SIGN',
+                                                                        'expression': 'IIF(SIGN(YTD_HLTH_DED)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'YTD_HLTH_EMPLR': {'source_field': 'YTD_HLTH_EMPLR',
+                                                                     'expression': 'ABS(YTD_HLTH_EMPLR)'},
+                                                  'YTD_HLTH_EMPLR_SIGN': {'source_field': 'YTD_HLTH_EMPLR_SIGN',
+                                                                          'expression': 'IIF(SIGN(YTD_HLTH_EMPLR)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'YTD_BOND_DED': {'source_field': 'YTD_BOND_DED',
+                                                                   'expression': 'ABS(YTD_BOND_DED)'},
+                                                  'YTD_BOND_DED_SIGN': {'source_field': 'YTD_BOND_DED_SIGN',
+                                                                        'expression': 'IIF(SIGN(YTD_BOND_DED)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'YTD_LI_REG_DED': {'source_field': 'YTD_LI_REG_DED',
+                                                                     'expression': 'ABS(YTD_LI_REG_DED)'},
+                                                  'HRS_HOL_1_SIGN': {'source_field': 'HRS_HOL_1_SIGN',
+                                                                     'expression': 'IIF(SIGN(HRS_HOL_1)  '
+                                                                                   '= -1,\r\n'
+                                                                                   '             '
+                                                                                   "'-', \r\n"
+                                                                                   '             '
+                                                                                   "'+')"},
+                                                  'HRS_HOL_2_SIGN': {'source_field': 'HRS_HOL_2_SIGN',
+                                                                     'expression': "'+'"},
+                                                  'HRS_HOL_3_SIGN': {'source_field': 'HRS_HOL_3_SIGN',
+                                                                     'expression': "'+'"},
+                                                  'HRS_HOL_YTD_SIGN': {'source_field': 'HRS_HOL_YTD_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'HRS_OTHER_CPP_SIGN': {'source_field': 'HRS_OTHER_CPP_SIGN',
+                                                                         'expression': "'+'"},
+                                                  'HRS_OTHER_YTD_SIGN': {'source_field': 'HRS_OTHER_YTD_SIGN',
+                                                                         'expression': "'+'"},
+                                                  'DAYS_INTER_CPP': {'source_field': 'DAYS_INTER_CPP',
+                                                                     'expression': "'00'"},
+                                                  'DAYS_INTER_YTD': {'source_field': 'DAYS_INTER_YTD',
+                                                                     'expression': "'000'"},
+                                                  'DAYS_INTER_CBAL': {'source_field': 'DAYS_INTER_CBAL',
+                                                                      'expression': "'000'"},
+                                                  'SPEC_REG_HRS_SIGN': {'source_field': 'SPEC_REG_HRS_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'HRS_OT_PL': {'source_field': 'HRS_OT_PL',
+                                                                'expression': 'ABS(HRS_OT_PL)'},
+                                                  'HRS_OT_PL_SIGN': {'source_field': 'HRS_OT_PL_SIGN',
+                                                                     'expression': 'IIF(SIGN(HRS_OT_PL)  '
+                                                                                   '= -1,\r\n'
+                                                                                   '             '
+                                                                                   "'-', \r\n"
+                                                                                   '             '
+                                                                                   "'+')"},
+                                                  'YTD_FICA_EMPLR': {'source_field': 'YTD_FICA_EMPLR',
+                                                                     'expression': 'ABS(YTD_FICA_EMPLR)'},
+                                                  'YTD_FICA_EMPLR_SIGN': {'source_field': 'YTD_FICA_EMPLR_SIGN',
+                                                                          'expression': 'IIF(SIGN(YTD_FICA_EMPLR)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'YTD_FICA_PAY': {'source_field': 'YTD_FICA_PAY',
+                                                                   'expression': 'ABS(YTD_FICA_PAY)\r\n'
+                                                                                 '\r\n'
+                                                                                 '--LPAD(REPLACECHR(0, '
+                                                                                 'TO_CHAR(TO_DECIMAL(ABS(YTD_FICA_PAY), '
+                                                                                 "2)), '.', NULL), "
+                                                                                 "9, '0')"},
+                                                  'TSPA_EAMT_DED_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                         'expression': "'+'"},
+                                                  'TSPA_PRBAL_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                      'expression': "'+'"},
+                                                  'TSPA_PRAMT_DED_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                          'expression': "'+'"},
+                                                  'PERS_LEGAL_AUTH': {'source_field': 'PERS_LEGAL_AUTH',
+                                                                      'expression': "'00'"},
+                                                  'APPRTN_POS_CDE': {'source_field': 'APPRTN_POS_CDE',
+                                                                     'expression': "'0'"},
+                                                  'ADDL_FED_TAX_EXEM': {'source_field': 'ADDL_FED_TAX_EXEM',
+                                                                        'expression': "'00'"},
+                                                  'FED_W4A_CDE': {'source_field': 'FED_W4A_CDE',
+                                                                  'expression': "'0'"},
+                                                  'ST_NON_RES_CDE': {'source_field': 'ST_NON_RES_CDE',
+                                                                     'expression': "'1'"},
+                                                  'CITY_RES_CDE': {'source_field': 'CITY_RES_CDE',
+                                                                   'expression': "'0'"},
+                                                  'EIC_STATUS_CODE': {'source_field': 'EIC_STATUS_CODE',
+                                                                      'expression': "'0'"},
+                                                  'YTD_PAY_S_MEDC': {'source_field': 'YTD_PAY_S_MEDC',
+                                                                     'expression': 'ABS(YTD_PAY_S_MEDC)\r\n'
+                                                                                   '\r\n'
+                                                                                   '--LPAD(REPLACECHR(0, '
+                                                                                   'TO_CHAR(TO_DECIMAL(ABS(YTD_PAY_S_MEDC), '
+                                                                                   "2)), '.', "
+                                                                                   'NULL), 9, '
+                                                                                   "'0')"},
+                                                  'YTD_PAY_S_MEDC_SIGN': {'source_field': 'YTD_PAY_S_MEDC_SIGN',
+                                                                          'expression': 'IIF(SIGN(YTD_PAY_S_MEDC)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'CPP_FERS_PAY_SUB': {'source_field': 'CPP_FERS_PAY_SUB',
+                                                                       'expression': 'ABS(CPP_FERS_PAY_SUB)\r\n'
+                                                                                     '--LPAD(REPLACECHR(0, '
+                                                                                     'TO_CHAR(TO_DECIMAL(ABS(CPP_FERS_PAY_SUB), '
+                                                                                     "2)), '.', "
+                                                                                     'NULL), 9, '
+                                                                                     "'0')"},
+                                                  'CPP_FERS_PAY_SUB_SIGN': {'source_field': 'CPP_FERS_PAY_SUB_SIGN',
+                                                                            'expression': 'IIF(SIGN(CPP_FERS_PAY_SUB)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'CPP_LEVY_DED_SIGN': {'source_field': 'CPP_LEVY_DED_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'CPP_ST_TAX_DED': {'source_field': 'CPP_ST_TAX_DED',
+                                                                     'expression': 'ABS(CPP_ST_TAX_DED)'},
+                                                  'CPP_ST_TAX_DED_SIGN': {'source_field': 'CPP_ST_TAX_DED_SIGN',
+                                                                          'expression': 'IIF(SIGN(CPP_ST_TAX_DED)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'CPP_CITY_DED': {'source_field': 'CPP_CITY_DED',
+                                                                   'expression': 'ABS(CPP_CITY_DED)'},
+                                                  'CPP_CITY_DED_SIGN': {'source_field': 'CPP_CITY_DED_SIGN',
+                                                                        'expression': 'IIF(SIGN(CPP_CITY_DED)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'CPP_HLTH_DED': {'source_field': 'CPP_HLTH_DED',
+                                                                   'expression': 'ABS(CPP_HLTH_DED)'},
+                                                  'CPP_HLTH_DED_SIGN': {'source_field': 'CPP_HLTH_DED_SIGN',
+                                                                        'expression': 'IIF(SIGN(CPP_HLTH_DED)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'CPP_HLTH_EMPLR': {'source_field': 'CPP_HLTH_EMPLR',
+                                                                     'expression': 'ABS(CPP_HLTH_EMPLR)'},
+                                                  'CPP_HLTH_EMPLR_SIGN': {'source_field': 'CPP_HLTH_EMPLR_SIGN',
+                                                                          'expression': 'IIF(SIGN(CPP_HLTH_EMPLR)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'CPP_BOND_DED': {'source_field': 'CPP_BOND_DED',
+                                                                   'expression': 'ABS(CPP_BOND_DED)'},
+                                                  'RESTOR_AL_USED_YTD_SIGN': {'source_field': 'RESTOR_AL_USED_YTD_SIGN',
+                                                                              'expression': 'IIF(SIGN(RESTOR_AL_USED_YTD)  '
+                                                                                            '= '
+                                                                                            '-1,\r\n'
+                                                                                            '             '
+                                                                                            "'-', \r\n"
+                                                                                            '             '
+                                                                                            "'+')"},
+                                                  'CPP_NET_ALT_DED': {'source_field': 'CPP_NET_ALT_DED',
+                                                                      'expression': 'ABS(CPP_NET_ALT_DED)\r\n'
+                                                                                    '\r\n'
+                                                                                    '--LPAD(REPLACECHR(0, '
+                                                                                    'TO_CHAR(TO_DECIMAL(ABS(CPP_NET_ALT_DED), '
+                                                                                    "2)), '.', "
+                                                                                    'NULL), 9, '
+                                                                                    "'0')"},
+                                                  'YTD_ND_PAY_SIGN': {'source_field': 'YTD_ND_PAY_SIGN',
+                                                                      'expression': 'IIF(SIGN(YTD_ND_PAY)  '
+                                                                                    '= -1,\r\n'
+                                                                                    '             '
+                                                                                    "'-', \r\n"
+                                                                                    '             '
+                                                                                    "'+')"},
+                                                  'YTD_SD_PAY': {'source_field': 'YTD_SD_PAY',
+                                                                 'expression': 'ABS(YTD_SD_PAY)'},
+                                                  'YTD_SD_PAY_SIGN': {'source_field': 'YTD_SD_PAY_SIGN',
+                                                                      'expression': 'IIF(SIGN(YTD_SD_PAY)  '
+                                                                                    '= -1,\r\n'
+                                                                                    '             '
+                                                                                    "'-', \r\n"
+                                                                                    '             '
+                                                                                    "'+')"},
+                                                  'YTD_HOL_PAY': {'source_field': 'YTD_HOL_PAY',
+                                                                  'expression': 'ABS(YTD_HOL_PAY)'},
+                                                  'YTD_HOL_PAY_SIGN': {'source_field': 'YTD_HOL_PAY_SIGN',
+                                                                       'expression': 'IIF(SIGN(YTD_HOL_PAY)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'YTD_PD_PAY': {'source_field': 'YTD_PD_PAY',
+                                                                 'expression': 'ABS(YTD_PD_PAY)'},
+                                                  'YTD_PD_PAY_SIGN': {'source_field': 'YTD_PD_PAY_SIGN',
+                                                                      'expression': 'IIF(SIGN(YTD_PD_PAY)  '
+                                                                                    '= -1,\r\n'
+                                                                                    '             '
+                                                                                    "'-', \r\n"
+                                                                                    '             '
+                                                                                    "'+')"},
+                                                  'YTD_COLA_PAY': {'source_field': 'YTD_COLA_PAY',
+                                                                   'expression': 'ABS(YTD_COLA_PAY)'},
+                                                  'YTD_COLA_PAY_SIGN': {'source_field': 'YTD_COLA_PAY_SIGN',
+                                                                        'expression': 'IIF(SIGN(YTD_COLA_PAY)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'YTD_UNIF_ALLOW': {'source_field': 'YTD_UNIF_ALLOW',
+                                                                     'expression': 'ABS(YTD_UNIF_ALLOW)'},
+                                                  'YTD_UNIF_ALLOW_SIGN': {'source_field': 'YTD_UNIF_ALLOW_SIGN',
+                                                                          'expression': 'IIF(SIGN(YTD_UNIF_ALLOW)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')\r\n"},
+                                                  'YTD_SEV_PAY': {'source_field': 'YTD_SEV_PAY',
+                                                                  'expression': 'ABS(YTD_SEV_PAY)\r\n'
+                                                                                '\r\n'
+                                                                                '--LPAD(REPLACECHR(0, '
+                                                                                'TO_CHAR(TO_DECIMAL(ABS(YTD_SEV_PAY), '
+                                                                                "2)), '.', NULL), "
+                                                                                "9, '0')"},
+                                                  'YTD_SEV_PAY_SIGN': {'source_field': 'YTD_SEV_PAY_SIGN',
+                                                                       'expression': 'IIF(SIGN(YTD_SEV_PAY)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'YTD_CASH_AWARDS': {'source_field': 'YTD_CASH_AWARDS',
+                                                                      'expression': 'ABS(YTD_CASH_AWARDS)'},
+                                                  'YTD_CASH_AWARDS_SIGN': {'source_field': 'YTD_CASH_AWARDS_SIGN',
+                                                                           'expression': 'IIF(SIGN(YTD_CASH_AWARDS)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'YTD_MP_CASH_AWARD_SIGN': {'source_field': 'YTD_MP_CASH_AWARD_SIGN',
+                                                                             'expression': "'+'"},
+                                                  'YTD_LSL_PAY': {'source_field': 'YTD_LSL_PAY',
+                                                                  'expression': 'IIF(NOT '
+                                                                                'ISNULL(YTD_LSL_PAY),\r\n'
+                                                                                '\t\t'
+                                                                                'IIF(v_YTD_LSL_PAY_EXCEEDS_LIMIT_FLAG '
+                                                                                '= TRUE,\r\n'
+                                                                                '\t\t       '
+                                                                                'v_YTD_LSL_LV_PAY_SIGN '
+                                                                                '*\r\n'
+                                                                                '\t\t\t        '
+                                                                                'TO_DECIMAL( '
+                                                                                'v_YTD_LSL_LV_PAY_BEFORE_DEC '
+                                                                                "|| '.'  || "
+                                                                                'v_YTD_LSL_LV_PAY_AFTER_DEC '
+                                                                                ',2),\r\n'
+                                                                                '        \t\t'
+                                                                                'ABS(YTD_LSL_PAY)),\r\n'
+                                                                                '       0)'},
+                                                  'YTD_LSL_PAY_SIGN': {'source_field': 'YTD_LSL_PAY_SIGN',
+                                                                       'expression': 'IIF(SIGN(YTD_LSL_PAY)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')\r\n"},
+                                                  'YTD_MISC_OTH_PAY': {'source_field': 'YTD_MISC_OTH_PAY',
+                                                                       'expression': 'ABS(YTD_MISC_OTH_PAY)\r\n'
+                                                                                     '\r\n'
+                                                                                     '--LPAD(REPLACECHR(0, '
+                                                                                     'TO_CHAR(TO_DECIMAL(ABS(YTD_MISC_OTH_PAY), '
+                                                                                     "2)), '.', "
+                                                                                     'NULL), 9, '
+                                                                                     "'0')"},
+                                                  'YTD_MISC_OTH_PAY_SIGN': {'source_field': 'YTD_MISC_OTH_PAY_SIGN',
+                                                                            'expression': 'IIF(SIGN(YTD_MISC_OTH_PAY)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'YTD_GROSS_PAY': {'source_field': 'YTD_GROSS_PAY',
+                                                                    'expression': 'ABS(YTD_GROSS_PAY)\r\n'
+                                                                                  '\r\n'
+                                                                                  '--LPAD(REPLACECHR(0, '
+                                                                                  'TO_CHAR(TO_DECIMAL(ABS(YTD_GROSS_PAY), '
+                                                                                  "2)), '.', "
+                                                                                  "NULL), 9, '0')"},
+                                                  'YTD_GROSS_PAY_SIGN': {'source_field': 'YTD_GROSS_PAY_SIGN',
+                                                                         'expression': 'IIF(SIGN(YTD_GROSS_PAY)  '
+                                                                                       '= -1,\r\n'
+                                                                                       '             '
+                                                                                       "'-', \r\n"
+                                                                                       '             '
+                                                                                       "'+')"},
+                                                  'YTD_NON_TAX_PAY_SIGN': {'source_field': 'YTD_NON_TAX_PAY_SIGN',
+                                                                           'expression': "'+'\r\n"
+                                                                                         '\r\n'
+                                                                                         '--IIF(SIGN(YTD_NON_TAX_PAY)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '--             '
+                                                                                         "'-', \r\n"
+                                                                                         '--             '
+                                                                                         "'+')\r\n"},
+                                                  'YTD_FED_TAX_DED': {'source_field': 'YTD_FED_TAX_DED',
+                                                                      'expression': 'ABS(YTD_FED_TAX_DED)'},
+                                                  'YTD_FED_TAX_DED_SIGN': {'source_field': 'YTD_FED_TAX_DED_SIGN',
+                                                                           'expression': 'IIF(SIGN(YTD_FED_TAX_DED)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'YTD_TAXABLE_PAY': {'source_field': 'YTD_TAXABLE_PAY',
+                                                                      'expression': 'ABS(YTD_TAXABLE_PAY)\r\n'
+                                                                                    '\r\n'
+                                                                                    '--LPAD(REPLACECHR(0, '
+                                                                                    'TO_CHAR(TO_DECIMAL(ABS(YTD_TAXABLE_PAY), '
+                                                                                    "2)), '.', "
+                                                                                    'NULL), 9, '
+                                                                                    "'0')"},
+                                                  'YTD_TAXABLE_PAY_SIGN': {'source_field': 'YTD_TAXABLE_PAY_SIGN',
+                                                                           'expression': 'IIF(SIGN(YTD_TAXABLE_PAY)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'YTD_CSR_DED': {'source_field': 'YTD_CSR_DED',
+                                                                  'expression': 'ABS(YTD_CSR_DED)'},
+                                                  'YTD_CSR_DED_SIGN': {'source_field': 'YTD_CSR_DED_SIGN',
+                                                                       'expression': 'IIF(SIGN(YTD_CSR_DED)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'YTD_CSR_EMPLR': {'source_field': 'YTD_CSR_EMPLR',
+                                                                    'expression': 'ABS(YTD_CSR_EMPLR)'},
+                                                  'YTD_CSR_EMPLR_SIGN': {'source_field': 'YTD_CSR_EMPLR_SIGN',
+                                                                         'expression': 'IIF(SIGN(YTD_CSR_EMPLR)  '
+                                                                                       '= -1,\r\n'
+                                                                                       '             '
+                                                                                       "'-', \r\n"
+                                                                                       '             '
+                                                                                       "'+')"},
+                                                  'YTD_CSR_PAY': {'source_field': 'YTD_CSR_PAY',
+                                                                  'expression': 'ABS(YTD_CSR_PAY)\r\n'
+                                                                                '\r\n'
+                                                                                '--LPAD(REPLACECHR(0, '
+                                                                                'TO_CHAR(TO_DECIMAL(ABS(YTD_CSR_PAY), '
+                                                                                "2)), '.', NULL), "
+                                                                                "9, '0')"},
+                                                  'YTD_CSR_PAY_SIGN': {'source_field': 'YTD_CSR_PAY_SIGN',
+                                                                       'expression': 'IIF(SIGN(YTD_CSR_PAY)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'YTD_FICA_DED': {'source_field': 'YTD_FICA_DED',
+                                                                   'expression': 'ABS(YTD_FICA_DED)'},
+                                                  'FED_RETIRE_CDE_OLD': {'source_field': 'FED_RETIRE_CDE_OLD',
+                                                                         'expression': 'FED_RETIRE_CDE_OLD'},
+                                                  'CPP_FERS_EMP_DED': {'source_field': 'CPP_FERS_EMP_DED',
+                                                                       'expression': 'ABS(CPP_FERS_EMP_DED)'},
+                                                  'CPP_FERS_EMP_DED_SIGN': {'source_field': 'CPP_FERS_EMP_DED_SIGN',
+                                                                            'expression': 'IIF(SIGN(CPP_FERS_EMP_DED)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'CPP_FERS_AGY_DED': {'source_field': 'CPP_FERS_AGY_DED',
+                                                                       'expression': 'ABS(CPP_FERS_AGY_DED)'},
+                                                  'CPP_FERS_AGY_DED_SIGN': {'source_field': 'CPP_FERS_AGY_DED_SIGN',
+                                                                            'expression': 'IIF(SIGN(CPP_FERS_AGY_DED)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'COMP_LV_3_SIGN': {'source_field': 'COMP_LV_3_SIGN',
+                                                                     'expression': "'+'"},
+                                                  'COMP_LV_4_SIGN': {'source_field': 'COMP_LV_4_SIGN',
+                                                                     'expression': "'+'"},
+                                                  'COMP_LV_5_SIGN': {'source_field': 'COMP_LV_5_SIGN',
+                                                                     'expression': "'+'"},
+                                                  'COMP_LV_6_SIGN': {'source_field': 'COMP_LV_6_SIGN',
+                                                                     'expression': "'+'"},
+                                                  'COMP_LV_7_SIGN': {'source_field': 'COMP_LV_7_SIGN',
+                                                                     'expression': "'+'"},
+                                                  'COMP_LV_8_SIGN': {'source_field': 'COMP_LV_8_SIGN',
+                                                                     'expression': "'+'"},
+                                                  'CPP_ALT_1_DED_SIGN': {'source_field': 'CPP_ALT_1_DED_SIGN',
+                                                                         'expression': 'IIF(SIGN(CPP_ALT_1_DED)  '
+                                                                                       '= -1,\r\n'
+                                                                                       '             '
+                                                                                       "'-', \r\n"
+                                                                                       '             '
+                                                                                       "'+')\r\n"
+                                                                                       '\r\n'
+                                                                                       "--'+'"},
+                                                  'YTD_TSPG_GBADIST_SIGN': {'source_field': 'YTD_TSPG_GBADIST_SIGN',
+                                                                            'expression': 'IIF(SIGN(YTD_TSPG_GBADIST)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'YTD_TSPF_PRADIST_SIGN': {'source_field': 'DEFAULT_SIGN',
+                                                                            'expression': "'+'"},
+                                                  'FIR_NAME_1': {'source_field': 'FIR_NAME_1',
+                                                                 'expression': 'FIR_NAME_1'},
+                                                  'CODE_CONSL': {'source_field': 'CODE_CONSL',
+                                                                 'expression': 'CODE_CONSL'},
+                                                  'FILLER_1': {'source_field': 'FILLER_1',
+                                                               'expression': 'FIR_NAME_3_11'},
+                                                  'MID_INIT': {'source_field': 'MID_INIT',
+                                                               'expression': 'MID_INIT'},
+                                                  'SURNAME_3': {'source_field': 'SURNAME_3',
+                                                                'expression': 'SURNAME_3'},
+                                                  'SURNAME_OTHER': {'source_field': 'SURNAME_OTHER',
+                                                                    'expression': 'SURNAME_OTHER'},
+                                                  'SOC_SEC_NO': {'source_field': 'SOC_SEC_NO',
+                                                                 'expression': 'SOC_SEC_NO\r\n'
+                                                                               '--LPAD(REPLACECHR(0, '
+                                                                               'TO_CHAR(TO_DECIMAL(SOC_SEC_NO, '
+                                                                               "0)), '.', NULL) "
+                                                                               ",11,  '0')"},
+                                                  'OCCUP_CDE': {'source_field': 'OCCUP_CDE',
+                                                                'expression': 'OCCUP_CDE\r\n'
+                                                                              '--LPAD(REPLACECHR(0, '
+                                                                              'TO_CHAR(TO_DECIMAL(OCCUP_CDE, '
+                                                                              "0)),'.', NULL) ,5,  "
+                                                                              "'0')"},
+                                                  'JOB_LOC_CDE': {'source_field': 'JOB_LOC_CDE',
+                                                                  'expression': 'ST_CONT_LOC || '
+                                                                                'CITY_LOC || '
+                                                                                'CTY_CTRY_LOC'},
+                                                  'TK_NO': {'source_field': 'TK_NO',
+                                                            'expression': 'TK_NO\r\n'
+                                                                          '--LPAD(REPLACECHR(0, '
+                                                                          'TO_CHAR(TO_DECIMAL(TK_NO, '
+                                                                          "0)),'.', NULL) ,5,  "
+                                                                          "'0')"},
+                                                  'CAN': {'source_field': 'CAN',
+                                                          'expression': 'CAN_FY  || CAN_AGCY || '
+                                                                        'CAN_AP || '
+                                                                        'CAN_AGCY_ACCT_CDE'},
+                                                  'ORG_CDE': {'source_field': 'ORG_CDE',
+                                                              'expression': 'ORG_P01 || ORG_P2 || '
+                                                                            'ORG_P3 || ORG_P4 || '
+                                                                            'ORG_P5 || ORG_P6 || '
+                                                                            'ORG_P7 || ORG_P8 || '
+                                                                            'ORG_P9 || ORG_PX || '
+                                                                            'ORG_P11'},
+                                                  'SPOC': {'source_field': 'SPOC',
+                                                           'expression': 'SPOC'},
+                                                  'SEX_CDE': {'source_field': 'SEX_CDE',
+                                                              'expression': 'SEX_CDE'},
+                                                  'VET_PREF_CDE': {'source_field': 'VET_PREF_CDE',
+                                                                   'expression': 'VET_PREF_CDE'},
+                                                  'TENURE_CDE': {'source_field': 'TENURE_CDE',
+                                                                 'expression': 'TENURE_CDE'},
+                                                  'PERM_TEMP_POS_CDE': {'source_field': 'PERM_TEMP_POS_CDE',
+                                                                        'expression': 'PERM_TEMP_POS_CDE'},
+                                                  'FT_PT_INTER_POS_CDE': {'source_field': 'FT_PT_INTER_POS_CDE',
+                                                                          'expression': 'FT_PT_INTER_POS_CDE'},
+                                                  'CITIZEN_CDE': {'source_field': 'CITIZEN_CDE',
+                                                                  'expression': 'CITIZEN_CDE'},
+                                                  'TYPE_APPT_CDE': {'source_field': 'TYPE_APPT_CDE',
+                                                                    'expression': 'TYPE_APPT_CDE'},
+                                                  'AGCY_CDE_PER': {'source_field': 'AGCY_CDE_PER',
+                                                                   'expression': 'AGCY_CDE_PER\r\n'
+                                                                                 '\r\n'
+                                                                                 '--LPAD(REPLACECHR(0, '
+                                                                                 'TO_CHAR(TO_DECIMAL(AGCY_CDE_PER, '
+                                                                                 "0)), '.', NULL) "
+                                                                                 ",2,  '0')"},
+                                                  'DATE_BIRTH': {'source_field': 'DATE_BIRTH',
+                                                                 'expression': 'v_DATE_BIRTH\r\n'
+                                                                               '\r\n'
+                                                                               '--LPAD(REPLACECHR(0, '
+                                                                               'TO_CHAR(TO_DECIMAL(v_DATE_BIRTH, '
+                                                                               "0)), '.', NULL) "
+                                                                               ",6,  '0')"},
+                                                  'FS_DATE': {'source_field': 'FS_DATE',
+                                                              'expression': 'v_FS_DATE\r\n'
+                                                                            '--LPAD(REPLACECHR(0, '
+                                                                            'TO_CHAR(TO_DECIMAL(v_FS_DATE, '
+                                                                            "0)),'.', NULL)  ,6,  "
+                                                                            "'0')"},
+                                                  'PERS_NOA': {'source_field': 'PERS_NOA',
+                                                               'expression': 'PERS_NOA'},
+                                                  'EOD_DATE': {'source_field': 'EOD_DATE',
+                                                               'expression': 'v_EOD_DATE\r\n'
+                                                                             '--LPAD(REPLACECHR(0, '
+                                                                             'TO_CHAR(TO_DECIMAL(v_EOD_DATE, '
+                                                                             "0)), '.', NULL) ,6,  "
+                                                                             "'0')"},
+                                                  'SEP_DATE': {'source_field': 'SEP_DATE',
+                                                               'expression': 'v_SEP_DATE\r\n'
+                                                                             '--LPAD(REPLACECHR(0, '
+                                                                             'TO_CHAR(TO_DECIMAL(v_SEP_DATE_CHAR, '
+                                                                             "0)), '.', NULL) ,6,  "
+                                                                             "'0')"},
+                                                  'SEP_CDE': {'source_field': 'SEP_CDE',
+                                                              'expression': 'SEP_CDE'},
+                                                  'PSI_START_DATE': {'source_field': 'PSI_START_DATE',
+                                                                     'expression': 'v_PSI_START_DATE\r\n'
+                                                                                   '--LPAD(REPLACECHR(0, '
+                                                                                   'TO_CHAR(TO_DECIMAL(v_PSI_START_DATE, '
+                                                                                   "0)), '.', "
+                                                                                   'NULL) ,6,  '
+                                                                                   "'0')"},
+                                                  'TITLEX': {'source_field': 'TITLEX',
+                                                             'expression': "' '"},
+                                                  'CITY_TAX_CDE': {'source_field': 'CITY_TAX_CDE',
+                                                                   'expression': 'CITY_ST_CDE || '
+                                                                                 'CITY_ID_CDE'},
+                                                  'CSA_STD_AMOUNT_DED_SIGN': {'source_field': 'CSA_STD_AMOUNT_DED_SIGN',
+                                                                              'expression': "'+'"},
+                                                  'CSA_RECIPIENT_NAME': {'source_field': 'CSA_RECIPIENT_NAME',
+                                                                         'expression': 'CSA_RECIPIENT_NAME'},
+                                                  'CSA_RECIPIENT_ACCT_NO': {'source_field': 'CSA_RECIPIENT_ACCT_NO1',
+                                                                            'expression': 'CSA_RECIPIENT_ACCT_NO'},
+                                                  'CSA_BACK_LIMIT_SIGN': {'source_field': 'CSA_BACK_LIMIT_SIGN',
+                                                                          'expression': "'+'"},
+                                                  'CSA_BACK_BIWEEK_DED_SIGN': {'source_field': 'CSA_BACK_BIWEEK_DED_SIGN',
+                                                                               'expression': "'+'"},
+                                                  'TOT_FED_TAX_EXEMP': {'source_field': 'TOT_FED_TAX_EXEMP',
+                                                                        'expression': 'LPAD(REPLACECHR(0, '
+                                                                                      'TO_CHAR(TO_DECIMAL(TOT_FED_TAX_EXEMP, '
+                                                                                      "0)), '.', "
+                                                                                      'NULL), 2, '
+                                                                                      "'0')"},
+                                                  'CPP_TSPG_GBADIST_SIGN': {'source_field': 'CPP_TSPG_GBADIST_SIGN',
+                                                                            'expression': 'IIF(SIGN(CPP_TSPG_GBADIST)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'LEVY_TOT_AMT_SIGN': {'source_field': 'LEVY_TOT_AMT_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'LEVY_PP_DED_SIGN': {'source_field': 'LEVY_PP_DED_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'FED_TAX_MAR_STAT': {'source_field': 'FED_TAX_MAR_STAT',
+                                                                       'expression': 'FED_TAX_MAR_STAT\r\n'
+                                                                                     '\r\n'
+                                                                                     '--LPAD(REPLACECHR(0, '
+                                                                                     'TO_CHAR(TO_DECIMAL(FED_TAX_MAR_STAT, '
+                                                                                     "0)), '.', "
+                                                                                     'NULL), 1, '
+                                                                                     "'0')"},
+                                                  'FED_OPT_TAX_DED': {'source_field': 'FED_OPT_TAX_DED',
+                                                                      'expression': 'LPAD(REPLACECHR(0, '
+                                                                                    'TO_CHAR(TO_DECIMAL(FED_OPT_TAX_DED, '
+                                                                                    "0)), '.', "
+                                                                                    'NULL), 3, '
+                                                                                    "'0')"},
+                                                  'ST_TAX_MAR_STAT': {'source_field': 'ST_TAX_MAR_STAT',
+                                                                      'expression': 'ST_TAX_MAR_STAT\r\n'
+                                                                                    '\r\n'
+                                                                                    '--LPAD(REPLACECHR(0, '
+                                                                                    'TO_CHAR(TO_DECIMAL(ST_TAX_MAR_STAT, '
+                                                                                    "0)), '.', "
+                                                                                    'NULL), 1, '
+                                                                                    "'0')"},
+                                                  'ST_TAX_EXEMP': {'source_field': 'ST_TAX_EXEMP',
+                                                                   'expression': 'ABS(ST_TAX_EXEMP)\r\n'
+                                                                                 '--LPAD(REPLACECHR(0, '
+                                                                                 'TO_CHAR(TO_DECIMAL(ST_TAX_EXEMP, '
+                                                                                 "0)), '.', NULL), "
+                                                                                 "5, '0')"},
+                                                  'ST_TAX_OPT_DED': {'source_field': 'ST_TAX_OPT_DED',
+                                                                     'expression': 'ABS(ST_TAX_OPT_DED)\r\n'
+                                                                                   '\r\n'
+                                                                                   '--LPAD(REPLACECHR(0, '
+                                                                                   'TO_CHAR(TO_DECIMAL(ST_TAX_OPT_DED, '
+                                                                                   "0)), '.', "
+                                                                                   'NULL), 3, '
+                                                                                   "'0')"},
+                                                  'ST_TAX_CDE': {'source_field': 'ST_TAX_CDE',
+                                                                 'expression': 'ST_TAX_CDE'},
+                                                  'CITY_TAX_PER_SIGN': {'source_field': 'CITY_TAX_PER_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'CITY_MAR_STAT': {'source_field': 'CITY_MAR_STAT',
+                                                                    'expression': 'CITY_MAR_STAT\r\n'
+                                                                                  '\r\n'
+                                                                                  '--LPAD(REPLACECHR(0, '
+                                                                                  'TO_CHAR(TO_DECIMAL(CITY_MAR_STAT, '
+                                                                                  "0)), '.', "
+                                                                                  "NULL), 1, '0')"},
+                                                  'CITY_EXEMP': {'source_field': 'CITY_EXEMP',
+                                                                 'expression': 'LPAD(REPLACECHR(0, '
+                                                                               'TO_CHAR(TO_DECIMAL(CITY_EXEMP, '
+                                                                               "0)), '.', NULL), "
+                                                                               "2, '0')"},
+                                                  'OCC_PRIV_TAX_AMT_SIGN': {'source_field': 'OCC_PRIV_TAX_AMT_SIGN',
+                                                                            'expression': "'+'"},
+                                                  'HLTH_ENROL_CDE': {'source_field': 'HLTH_ENROL_CDE',
+                                                                     'expression': 'HLTH_ENROL_CDE_1_2 '
+                                                                                   '|| '
+                                                                                   'HLTH_ENROL_CDE_3'},
+                                                  'HLTH_DED': {'source_field': 'HLTH_DED',
+                                                               'expression': 'ABS(HLTH_DED)\r\n'
+                                                                             '\r\n'
+                                                                             '--LPAD(REPLACECHR(0, '
+                                                                             'TO_CHAR(TO_DECIMAL(ABS(HLTH_DED), '
+                                                                             "2)), '.', NULL), 5, "
+                                                                             "'0')"},
+                                                  'HLTH_DED_SIGN': {'source_field': 'HLTH_DED_SIGN',
+                                                                    'expression': 'IIF(SIGN(HLTH_DED)  '
+                                                                                  '= -1,\r\n'
+                                                                                  '             '
+                                                                                  "'-', \r\n"
+                                                                                  '             '
+                                                                                  "'+')"},
+                                                  'HLTH_GOVT_SHARE': {'source_field': 'HLTH_GOVT_SHARE',
+                                                                      'expression': 'ABS(HLTH_GOVT_SHARE)\r\n'
+                                                                                    '\r\n'
+                                                                                    '--LPAD(REPLACECHR(0, '
+                                                                                    'TO_CHAR(TO_DECIMAL(ABS(HLTH_GOVT_SHARE), '
+                                                                                    "2)), '.', "
+                                                                                    'NULL), 5, '
+                                                                                    "'0')"},
+                                                  'HLTH_GOVT_SHARE_SIGN': {'source_field': 'HLTH_GOVT_SHARE_SIGN',
+                                                                           'expression': 'IIF(SIGN(HLTH_GOVT_SHARE)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'FEGLI_CDE': {'source_field': 'FEGLI_CDE',
+                                                                'expression': 'FEGLI_CDE'},
+                                                  'CHAR_DED_SIGN': {'source_field': 'CHAR_DED_SIGN',
+                                                                    'expression': "'+'"},
+                                                  'UNION_IDENT_CDE': {'source_field': 'UNION_IDENT_CDE',
+                                                                      'expression': 'UNION_IDENT_CDE'},
+                                                  'UNION_DED': {'source_field': 'UNION_DED',
+                                                                'expression': 'ABS(UNION_DED)\r\n'
+                                                                              '\r\n'
+                                                                              '--LPAD(REPLACECHR(0, '
+                                                                              'TO_CHAR(TO_DECIMAL(ABS(UNION_DED), '
+                                                                              "2)), '.', NULL), 5, "
+                                                                              "'0')"},
+                                                  'UNION_DED_SIGN': {'source_field': 'UNION_DED_SIGN',
+                                                                     'expression': 'IIF(SIGN(UNION_DED)  '
+                                                                                   '= -1,\r\n'
+                                                                                   '             '
+                                                                                   "'-', \r\n"
+                                                                                   '             '
+                                                                                   "'+')"},
+                                                  'QUARTERS_DED_SIGN': {'source_field': 'QUARTERS_DED_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'FERS_BAL_FWD': {'source_field': 'FERS_BAL_FWD',
+                                                                   'expression': 'ABS(FERS_BAL_FWD)\r\n'
+                                                                                 '\r\n'
+                                                                                 '--LPAD(REPLACECHR(0, '
+                                                                                 'TO_CHAR(TO_DECIMAL(ABS(FERS_BAL_FWD), '
+                                                                                 "2)), '.', NULL), "
+                                                                                 "9, '0')"},
+                                                  'FERS_BAL_FWD_SIGN': {'source_field': 'FERS_BAL_FWD_SIGN',
+                                                                        'expression': 'IIF(SIGN(FERS_BAL_FWD)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'SUBSIST_DED_SIGN': {'source_field': 'SUBSIST_DED_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'LAUNDRY_DED_SIGN': {'source_field': 'LAUNDRY_DED_SIGN',
+                                                                       'expression': "'+'"},
+                                                  'TSPA_STATUS_CODE': {'source_field': 'TSPA_STATUS_CODE',
+                                                                       'expression': 'TSPA_STATUS_CODE'},
+                                                  'TSPA_STATUS_CODE_DTE': {'source_field': 'TSPA_STATUS_CODE_DTE',
+                                                                           'expression': 'v_TSPA_STATUS_DTE\r\n'
+                                                                                         '\r\n'
+                                                                                         '--LPAD(REPLACECHR(0, '
+                                                                                         'TO_CHAR(TO_DECIMAL(v_TSPA_STATUS_DTE, '
+                                                                                         '0)), '
+                                                                                         "'.', "
+                                                                                         'NULL) '
+                                                                                         ',6,  '
+                                                                                         "'0')"},
+                                                  'TSPA_SCD': {'source_field': 'TSPA_SCD',
+                                                               'expression': 'v_TSPA_SCD\r\n'
+                                                                             '\r\n'
+                                                                             '--LPAD(REPLACECHR(0, '
+                                                                             'TO_CHAR(TO_DECIMAL(TSPA_SCD, '
+                                                                             "0)), '.', NULL), 8, "
+                                                                             "'0')"},
+                                                  'TSPA_VEST_PERIOD': {'source_field': 'TSPA_VEST_PERIOD',
+                                                                       'expression': 'LPAD(REPLACECHR(0, '
+                                                                                     'TO_CHAR(TO_DECIMAL(TSPA_VEST_PERIOD, '
+                                                                                     "0)), '.', "
+                                                                                     'NULL), 1, '
+                                                                                     "'0')"},
+                                                  'YTD_ST_TX_SUM_SIGN': {'source_field': 'YTD_ST_TX_SUM_SIGN',
+                                                                         'expression': "'+'"},
+                                                  'YTD_CITY_DED_SIGN': {'source_field': 'YTD_CITY_DED_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'YTD_LI_REG_DED_SIGN': {'source_field': 'YTD_LI_REG_DED_SIGN',
+                                                                          'expression': 'IIF(SIGN(YTD_LI_REG_DED)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'YTD_LI_REG_EMPLR': {'source_field': 'YTD_LI_REG_EMPLR',
+                                                                       'expression': 'ABS(YTD_LI_REG_EMPLR)'},
+                                                  'YTD_LI_REG_EMPLR_SIGN': {'source_field': 'YTD_LI_REG_EMPLR_SIGN',
+                                                                            'expression': 'IIF(SIGN(YTD_LI_REG_EMPLR)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'YTD_LI_OPT_DED': {'source_field': 'YTD_LI_OPT_DED',
+                                                                     'expression': 'ABS(YTD_LI_OPT_DED)'},
+                                                  'YTD_LI_OPT_DED_SIGN': {'source_field': 'YTD_LI_OPT_DED_SIGN',
+                                                                          'expression': 'IIF(SIGN(YTD_LI_OPT_DED)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'YTD_FEGLI_OPTB': {'source_field': 'YTD_FEGLI_OPTB',
+                                                                     'expression': 'ABS(YTD_FEGLI_OPTB)'},
+                                                  'YTD_FEGLI_OPTB_SIGN': {'source_field': 'YTD_FEGLI_OPTB_SIGN',
+                                                                          'expression': 'IIF(SIGN(YTD_FEGLI_OPTB)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'YTD_FEGLI_OPTC': {'source_field': 'YTD_FEGLI_OPTC',
+                                                                     'expression': 'ABS(YTD_FEGLI_OPTC)'},
+                                                  'YTD_FEGLI_OPTC_SIGN': {'source_field': 'YTD_FEGLI_OPTC_SIGN',
+                                                                          'expression': 'IIF(SIGN(YTD_FEGLI_OPTC)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'YTD_CHAR_DED': {'source_field': 'YTD_CHAR_DED',
+                                                                   'expression': 'ABS(YTD_CHAR_DED)'},
+                                                  'YTD_CHAR_DED_SIGN': {'source_field': 'YTD_CHAR_DED_SIGN',
+                                                                        'expression': 'IIF(SIGN(YTD_CHAR_DED)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'YTD_UNION_1_DED_SIGN': {'source_field': 'YTD_UNION_1_DED_SIGN',
+                                                                           'expression': "'+'"},
+                                                  'YTD_ALT_1_DED': {'source_field': 'YTD_ALT_1_DED',
+                                                                    'expression': 'ABS(YTD_ALT_1_DED)'},
+                                                  'YTD_ALT_1_DED_SIGN': {'source_field': 'YTD_ALT_1_DED_SIGN',
+                                                                         'expression': 'IIF(SIGN(YTD_ALT_1_DED)  '
+                                                                                       '= -1,\r\n'
+                                                                                       '             '
+                                                                                       "'-', \r\n"
+                                                                                       '             '
+                                                                                       "'+')"},
+                                                  'YTD_ALT_2_DED_SIGN': {'source_field': 'YTD_ALT_2_DED_SIGN',
+                                                                         'expression': "'+'"},
+                                                  'YTD_ALT_3_DED_SIGN': {'source_field': 'YTD_ALT_3_DED_SIGN',
+                                                                         'expression': "'+'"},
+                                                  'YTD_REF_1_AMT_SIGN': {'source_field': 'YTD_REF_1_AMT_SIGN',
+                                                                         'expression': "'+'"},
+                                                  'YTD_REF_2_AMT_SIGN': {'source_field': 'YTD_REF_2_AMT_SIGN',
+                                                                         'expression': "'+'"},
+                                                  'YTD_QUARTERS_DED': {'source_field': 'YTD_QUARTERS_DED',
+                                                                       'expression': 'ABS(YTD_QUARTERS_DED)'},
+                                                  'YTD_QUARTERS_DED_SIGN': {'source_field': 'YTD_QUARTERS_DED_SIGN',
+                                                                            'expression': 'IIF(SIGN(YTD_QUARTERS_DED)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'YTD_SUBSIST_DED_SIGN': {'source_field': 'YTD_SUBSIST_DED_SIGN',
+                                                                           'expression': "'+'"},
+                                                  'YTD_LAUNDRY_DED_SIGN': {'source_field': 'YTD_LAUNDRY_DED_SIGN',
+                                                                           'expression': 'IIF(SIGN(YTD_LAUNDRY_DED)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'YTD_NET_PAY_SIGN': {'source_field': 'YTD_NET_PAY_SIGN',
+                                                                       'expression': 'IIF(SIGN(YTD_NET_PAY)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'YTD_CSA_DED_SIGN': {'source_field': 'YTD_CSA_DED_SIGN',
+                                                                       'expression': 'IIF(SIGN(YTD_CSA_DED)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'EIC_YTD_PAY_SIGN': {'source_field': 'EIC_YTD_PAY_SIGN',
+                                                                       'expression': 'IIF(SIGN(EIC_YTD_PAY)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'PCA_YTD_PAY_SIGN': {'source_field': 'PCA_YTD_PAY_SIGN',
+                                                                       'expression': 'IIF(SIGN(PCA_YTD_PAY)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'YTD_TSPA_PAY_SUB_SIGN': {'source_field': 'YTD_TSPA_PAY_SUB_SIGN',
+                                                                            'expression': 'IIF(SIGN(YTD_TSPA_PAY_SUB)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'COMP_LV_CUR_BAL': {'source_field': 'COMP_LV_CUR_BAL',
+                                                                      'expression': 'ABS(COMP_LV_CUR_BAL)'},
+                                                  'COMP_LV_CUR_BAL_SIGN': {'source_field': 'COMP_LV_CUR_BAL_SIGN',
+                                                                           'expression': 'IIF(SIGN(COMP_LV_CUR_BAL)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'ADMIN_LV_CPP_SIGN': {'source_field': 'ADMIN_LV_CPP_SIGN',
+                                                                        'expression': 'IIF(SIGN(ADMIN_LV_CPP) '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')\r\n"
+                                                                                      '\r\n'
+                                                                                      "--'+'"},
+                                                  'ADMIN_LV_YTD': {'source_field': 'ADMIN_LV_YTD',
+                                                                   'expression': 'ABS(ADMIN_LV_YTD)'},
+                                                  'ADMIN_LV_YTD_SIGN': {'source_field': 'ADMIN_LV_YTD_SIGN',
+                                                                        'expression': 'IIF(SIGN(ADMIN_LV_YTD)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'MILITARY_LV_CPP_SIGN': {'source_field': 'MILITARY_LV_CPP_SIGN',
+                                                                           'expression': "'+'"},
+                                                  'MILITARY_LV_YTD': {'source_field': 'MILITARY_LV_YTD',
+                                                                      'expression': 'ABS(MILITARY_LV_YTD)'},
+                                                  'MILITARY_LV_YTD_SIGN': {'source_field': 'MILITARY_LV_YTD_SIGN',
+                                                                           'expression': 'IIF(SIGN(MILITARY_LV_YTD)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'COURT_LV_CPP_SIGN': {'source_field': 'COURT_LV_CPP_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'COURT_LV_YTD_SIGN': {'source_field': 'COURT_LV_YTD_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'LWOP_CPP': {'source_field': 'LWOP_CPP',
+                                                               'expression': 'ABS(LWOP_CPP)'},
+                                                  'LWOP_CPP_SIGN': {'source_field': 'LWOP_CPP_SIGN',
+                                                                    'expression': 'IIF(SIGN(LWOP_CPP)  '
+                                                                                  '= -1,\r\n'
+                                                                                  '             '
+                                                                                  "'-', \r\n"
+                                                                                  '             '
+                                                                                  "'+')"},
+                                                  'LWOP_YTD': {'source_field': 'LWOP_YTD',
+                                                               'expression': 'ABS(LWOP_YTD)\r\n'
+                                                                             '\r\n'
+                                                                             '--LPAD(REPLACECHR(0, '
+                                                                             'TO_CHAR(TO_DECIMAL(ABS(LWOP_YTD), '
+                                                                             "2)), '.', NULL), 7, "
+                                                                             "'0')"},
+                                                  'LWOP_YTD_SIGN': {'source_field': 'LWOP_YTD_SIGN',
+                                                                    'expression': 'IIF(SIGN(LWOP_YTD)  '
+                                                                                  '= -1,\r\n'
+                                                                                  '             '
+                                                                                  "'-', \r\n"
+                                                                                  '             '
+                                                                                  "'+')"},
+                                                  'AWOL_CPP_SIGN': {'source_field': 'AWOL_CPP_SIGN',
+                                                                    'expression': "'+'"},
+                                                  'AWOL_YTD_SIGN': {'source_field': 'AWOL_YTD_SIGN',
+                                                                    'expression': "'+'"}}},
                       'NIH': {'target_layout': ({'name': 'SOC_SEC_NO',
                                                  'datatype': 'UZONED',
                                                  'position': 1,
@@ -12444,7 +14827,1234 @@ _EXTRACTED = {'CPM_SOURCE_LAYOUT': ({'name': 'PP_END_YEAR',
                                                              "'8',\r\n"
                                                              "                         'Z', "
                                                              "'9',\r\n"
-                                                             "                     '0')"})},
+                                                             "                     '0')"}),
+                              'target_bindings': {'HRS_HOL_YTD': {'source_field': 'DEFAULT_NUM_3',
+                                                                  'expression': '0'},
+                                                  'HRS_OTHER_CPP': {'source_field': 'DEFAULT_NUM_3',
+                                                                    'expression': '0'},
+                                                  'HRS_OTHER_YTD': {'source_field': 'DEFAULT_NUM_3',
+                                                                    'expression': '0'},
+                                                  'YTD_ON_CALL_HRS': {'source_field': 'DEFAULT_NUM_4',
+                                                                      'expression': '0'},
+                                                  'INCENT_TIME_EARNED': {'source_field': 'DEFAULT_NUM_4',
+                                                                         'expression': '0'},
+                                                  'INCENT_TIME_USED': {'source_field': 'DEFAULT_NUM_4',
+                                                                       'expression': '0'},
+                                                  'BAYLR_REG_HRS_CPP': {'source_field': 'DEFAULT_NUM_4',
+                                                                        'expression': '0'},
+                                                  'BAYLR_REG_HRS_YTD': {'source_field': 'DEFAULT_NUM_4',
+                                                                        'expression': '0'},
+                                                  'CPP_BAYLR_BP': {'source_field': 'DEFAULT_NUM_4',
+                                                                   'expression': '0'},
+                                                  'YTD_BAYLR_BP': {'source_field': 'DEFAULT_NUM_4',
+                                                                   'expression': '0'},
+                                                  'NON_BAYLR_REG_HRS_CPP': {'source_field': 'DEFAULT_NUM_4',
+                                                                            'expression': '0'},
+                                                  'NON_BAYLR_REG_HRS_YTD': {'source_field': 'DEFAULT_NUM_4',
+                                                                            'expression': '0'},
+                                                  'CPP_NON_BAYLR_BP': {'source_field': 'DEFAULT_NUM_4',
+                                                                       'expression': '0'},
+                                                  'YTD_NON_BAYLR_BP': {'source_field': 'DEFAULT_NUM_4',
+                                                                       'expression': '0'},
+                                                  'T38_OT_HRS_YTD': {'source_field': 'DEFAULT_NUM_5',
+                                                                     'expression': '0'},
+                                                  'T38_HOL_OT_HRS_YTD': {'source_field': 'DEFAULT_NUM_5',
+                                                                         'expression': '0'},
+                                                  'T38_ND_HRS_YTD': {'source_field': 'DEFAULT_NUM_5',
+                                                                     'expression': '0'},
+                                                  'T38_ONCALL_HRS_YTD': {'source_field': 'DEFAULT_NUM_5',
+                                                                         'expression': '0'},
+                                                  'T38_SAT_DIF_HRS_YTD': {'source_field': 'DEFAULT_NUM_5',
+                                                                          'expression': '0'},
+                                                  'T38_SUN_DIF_HRS_YTD': {'source_field': 'DEFAULT_NUM_5',
+                                                                          'expression': '0'},
+                                                  'CPP_T38_OT_PAY': {'source_field': 'DEFAULT_NUM_5',
+                                                                     'expression': '0'},
+                                                  'CPP_T38_HOL_OT_PAY': {'source_field': 'DEFAULT_NUM_5',
+                                                                         'expression': '0'},
+                                                  'CPP_T38_ND_PAY': {'source_field': 'DEFAULT_NUM_5',
+                                                                     'expression': '0'},
+                                                  'CPP_T38_SAT_DIF_PAY': {'source_field': 'DEFAULT_NUM_5',
+                                                                          'expression': '0'},
+                                                  'CPP_T38_SUN_DIF_PAY': {'source_field': 'DEFAULT_NUM_5',
+                                                                          'expression': '0'},
+                                                  'ANN_LV_VALUE': {'source_field': 'DEFAULT_NUM_6',
+                                                                   'expression': '0'},
+                                                  'SICK_LV_VALUE': {'source_field': 'DEFAULT_NUM_6',
+                                                                    'expression': '0'},
+                                                  'T38_REG_HRS_CPP': {'source_field': 'DEFAULT_NUM_6',
+                                                                      'expression': '0'},
+                                                  'T38_REG_HRS_YTD': {'source_field': 'DEFAULT_NUM_6',
+                                                                      'expression': '0'},
+                                                  'T38_BP_YTD': {'source_field': 'DEFAULT_NUM_6',
+                                                                 'expression': '0'},
+                                                  'PSP_START_DATE': {'source_field': 'DEFAULT_NUM_6',
+                                                                     'expression': '0'},
+                                                  'PSP_NTE_DATE': {'source_field': 'DEFAULT_NUM_6',
+                                                                   'expression': '0'},
+                                                  'PSP_YRLY_PAY': {'source_field': 'DEFAULT_NUM_6',
+                                                                   'expression': '0'},
+                                                  'PSP_NTE_CONTRACT_AMT': {'source_field': 'DEFAULT_NUM_6',
+                                                                           'expression': '0'},
+                                                  'PSP_CONTR_TO_DATE': {'source_field': 'DEFAULT_NUM_6',
+                                                                        'expression': '0'},
+                                                  'PSP_CONTR_YTD': {'source_field': 'DEFAULT_NUM_6',
+                                                                    'expression': '0'},
+                                                  'PSP_LGTH_SVC_INC_AMT': {'source_field': 'DEFAULT_NUM_6',
+                                                                           'expression': '0'},
+                                                  'PSP_LGNTH_SVC_CHNG_DATE': {'source_field': 'DEFAULT_NUM_6',
+                                                                              'expression': '0'},
+                                                  'CPP_PSP_CSRS_DED': {'source_field': 'DEFAULT_NUM_7',
+                                                                       'expression': '0'},
+                                                  'YTD_PSP_CSRS_DED': {'source_field': 'DEFAULT_NUM_7',
+                                                                       'expression': '0'},
+                                                  'ADJ_PSP_CSRS_DED': {'source_field': 'DEFAULT_NUM_7',
+                                                                       'expression': '0'},
+                                                  'CPP_PSP_CSRS_GOVT': {'source_field': 'DEFAULT_NUM_7',
+                                                                        'expression': '0'},
+                                                  'YTD_PSP_CSRS_GOVT': {'source_field': 'DEFAULT_NUM_7',
+                                                                        'expression': '0'},
+                                                  'ADJ_PSP_CSRS_GOVT': {'source_field': 'DEFAULT_NUM_7',
+                                                                        'expression': '0'},
+                                                  'CPP_PSP_CSRS_PAY': {'source_field': 'DEFAULT_NUM_7',
+                                                                       'expression': '0'},
+                                                  'YTD_PSP_CSRS_PAY': {'source_field': 'DEFAULT_NUM_7',
+                                                                       'expression': '0'},
+                                                  'ADJ_PSP_CSRS_PAY': {'source_field': 'DEFAULT_NUM_7',
+                                                                       'expression': '0'},
+                                                  'PSP_CSRS_BAL_FWRD': {'source_field': 'DEFAULT_NUM_7',
+                                                                        'expression': '0'},
+                                                  'CPP_PSP_FERS_DED': {'source_field': 'DEFAULT_NUM_7',
+                                                                       'expression': '0'},
+                                                  'YTD_PSP_FERS_DED': {'source_field': 'DEFAULT_NUM_7',
+                                                                       'expression': '0'},
+                                                  'ADJ_PSP_FERS_DED': {'source_field': 'DEFAULT_NUM_7',
+                                                                       'expression': '0'},
+                                                  'CPP_PSP_FERS_GOVT': {'source_field': 'DEFAULT_NUM_7',
+                                                                        'expression': '0'},
+                                                  'YTD_PSP_FERS_GOVT': {'source_field': 'DEFAULT_NUM_7',
+                                                                        'expression': '0'},
+                                                  'ADJ_PSP_FERS_GOVT': {'source_field': 'DEFAULT_NUM_7',
+                                                                        'expression': '0'},
+                                                  'CPP_PSP_FERS_PAY': {'source_field': 'DEFAULT_NUM_7',
+                                                                       'expression': '0'},
+                                                  'YTD_PSP_FERS_PAY': {'source_field': 'DEFAULT_NUM_7',
+                                                                       'expression': '0'},
+                                                  'ADJ_PSP_FERS_PAY': {'source_field': 'DEFAULT_NUM_7',
+                                                                       'expression': '0'},
+                                                  'RESTOR_AL_USED_CPP': {'source_field': 'DEFAULT_NUM_7',
+                                                                         'expression': '0'},
+                                                  'STEP': {'source_field': 'STEP',
+                                                           'expression': 'STEP'},
+                                                  'ABNOR_RATE_CDE': {'source_field': 'ABNOR_RATE_CDE',
+                                                                     'expression': 'ABNOR_RATE_CDE'},
+                                                  'FED_RETIRE_CDE_OLD': {'source_field': 'FED_RETIRE_CDE_OLD',
+                                                                         'expression': 'FED_RETIRE_CDE_OLD'},
+                                                  'ST_TAX_CDE': {'source_field': 'ST_TAX_CDE',
+                                                                 'expression': 'ST_TAX_CDE'},
+                                                  'CITY_ST_CDE': {'source_field': 'CITY_ST_CDE',
+                                                                  'expression': 'CITY_ST_CDE'},
+                                                  'CITY_ID_CDE': {'source_field': 'CITY_ID_CDE',
+                                                                  'expression': 'CITY_ID_CDE'},
+                                                  'HLTH_ENROL_CDE': {'source_field': 'HLTH_ENROL_CDE',
+                                                                     'expression': 'HLTH_ENROL_CDE_1_2 '
+                                                                                   '|| '
+                                                                                   'HLTH_ENROL_CDE_3'},
+                                                  'UNION_IDENT_CDE': {'source_field': 'UNION_IDENT_CDE',
+                                                                      'expression': 'UNION_IDENT_CDE'},
+                                                  'TSPA_STATUS_CODE': {'source_field': 'TSPA_STATUS_CODE',
+                                                                       'expression': 'TSPA_STATUS_CODE'},
+                                                  'ALT_1_EE_ACCT_NO': {'source_field': 'ALT_1_EE_ACCT_NO',
+                                                                       'expression': 'ALT_1_EE_ACCT_NO'},
+                                                  'ALT_1_ACCT_TYPE': {'source_field': 'ALT_1_ACCT_TYPE',
+                                                                      'expression': 'ALT_1_ACCT_TYPE'},
+                                                  'ALT_2_EE_ACCT_NO': {'source_field': 'ALT_2_EE_ACCT_NO',
+                                                                       'expression': 'ALT_2_EE_ACCT_NO'},
+                                                  'ALT_2_ACCT_TYPE': {'source_field': 'ALT_2_ACCT_TYPE',
+                                                                      'expression': 'ALT_2_ACCT_TYPE'},
+                                                  'EFT_EMPL_ACCT_NUMBER': {'source_field': 'EFT_EMPL_ACCT_NUMBER',
+                                                                           'expression': 'EFT_EMPL_ACCT_NUMBER'},
+                                                  'EFT_EMPL_ACCT_TYPE': {'source_field': 'EFT_EMPL_ACCT_TYPE',
+                                                                         'expression': 'EFT_EMPL_ACCT_TYPE'},
+                                                  'CSA_RECIPIENT_NAME': {'source_field': 'CSA_RECIPIENT_NAME',
+                                                                         'expression': 'CSA_RECIPIENT_NAME'},
+                                                  'CSA_RECIPIENT_ACCT_NO': {'source_field': 'CSA_RECIPIENT_ACCT_NO',
+                                                                            'expression': 'CSA_RECIPIENT_ACCT_NO'},
+                                                  'REEMP_ANN_CDE': {'source_field': 'REEMP_ANN_CDE',
+                                                                    'expression': 'REEMP_ANN_CDE'},
+                                                  'FLSA_CDE': {'source_field': 'FLSA_CDE',
+                                                               'expression': 'FLSA_CDE'},
+                                                  'CPP_REF_DED_CDE': {'source_field': 'CPP_REF_DED_CDE',
+                                                                      'expression': 'CPP_REF_DED_CDE'},
+                                                  'ADJ_REFUND_CDE': {'source_field': 'ADJ_REFUND_CDE',
+                                                                     'expression': 'ADJ_REFUND_CDE'},
+                                                  'ALT_4_EE_ACCT_NO': {'source_field': 'ALT_4_EE_ACCT_NO',
+                                                                       'expression': 'ALT_4_EE_ACCT_NO'},
+                                                  'ALT_4_ACCT_TYPE': {'source_field': 'ALT_4_ACCT_TYPE',
+                                                                      'expression': 'ALT_4_ACCT_TYPE'},
+                                                  'FEGLI_CDE': {'source_field': 'FEGLI_CDE',
+                                                                'expression': 'FEGLI_CDE'},
+                                                  'FEGLI_CDE_2': {'source_field': 'FEGLI_CDE_2',
+                                                                  'expression': 'FEGLI_CDE_2'},
+                                                  'ALT_5_ACCT_TYPE': {'source_field': 'ALT_5_ACCT_TYPE',
+                                                                      'expression': 'ALT_5_ACCT_TYPE'},
+                                                  'ALT_6_ACCT_TYPE': {'source_field': 'ALT_6_ACCT_TYPE',
+                                                                      'expression': 'ALT_6_ACCT_TYPE'},
+                                                  'ALT_7_ACCT_TYPE': {'source_field': 'ALT_7_ACCT_TYPE',
+                                                                      'expression': 'ALT_7_ACCT_TYPE'},
+                                                  'ALT_8_ACCT_TYPE': {'source_field': 'ALT_8_ACCT_TYPE',
+                                                                      'expression': 'ALT_8_ACCT_TYPE'},
+                                                  'ALT_5_EE_ACCT_NO': {'source_field': 'ALT_5_EE_ACCT_NO',
+                                                                       'expression': 'ALT_5_EE_ACCT_NO'},
+                                                  'ALT_6_EE_ACCT_NO': {'source_field': 'ALT_6_EE_ACCT_NO',
+                                                                       'expression': 'ALT_6_EE_ACCT_NO'},
+                                                  'ALT_7_EE_ACCT_NO': {'source_field': 'ALT_7_EE_ACCT_NO',
+                                                                       'expression': 'ALT_7_EE_ACCT_NO'},
+                                                  'ALT_8_EE_ACCT_NO': {'source_field': 'ALT_8_EE_ACCT_NO',
+                                                                       'expression': 'ALT_8_EE_ACCT_NO'},
+                                                  'VIS_DENTAL_1_CDE': {'source_field': 'VIS_DENT_1_CDE',
+                                                                       'expression': 'VIS_DENT_1_CDE'},
+                                                  'VIS_DENTAL_2_CDE': {'source_field': 'VIS_DENT_2_CDE',
+                                                                       'expression': 'VIS_DENT_2_CDE'},
+                                                  'VIS_DENTAL_3_CDE': {'source_field': 'VIS_DENT_3_CDE',
+                                                                       'expression': 'VIS_DENT_3_CDE'},
+                                                  'AGCY_CDE_PER': {'source_field': 'AGCY_CDE_PER',
+                                                                   'expression': 'AGCY_CDE_PER'},
+                                                  'PHY_HNDCP': {'source_field': 'PHY_HNDCP',
+                                                                'expression': 'PHY_HNDCP'},
+                                                  'SUPV_CDE': {'source_field': 'SUPV_CDE',
+                                                               'expression': 'SUPV_CDE'},
+                                                  'POS_SEN_CDE': {'source_field': 'POS_SEN_CDE',
+                                                                  'expression': 'POS_SEN_CDE'},
+                                                  'TOT_FED_TAX_EXEMP': {'source_field': 'TOT_FED_TAX_EXEMP',
+                                                                        'expression': 'TOT_FED_TAX_EXEMP'},
+                                                  'FED_TAX_MAR_STAT': {'source_field': 'FED_TAX_MAR_STAT',
+                                                                       'expression': 'DECODE(FED_TAX_MAR_STAT,\r\n'
+                                                                                     '                          '
+                                                                                     "'F', '6',\r\n"
+                                                                                     '                          '
+                                                                                     "'M', '4',\r\n"
+                                                                                     '                          '
+                                                                                     "'S', '2',\r\n"
+                                                                                     '                      '
+                                                                                     "'0')"},
+                                                  'ST_TAX_MAR_STAT': {'source_field': 'ST_TAX_MAR_STAT',
+                                                                      'expression': 'DECODE(ST_TAX_MAR_STAT,\r\n'
+                                                                                    '                         '
+                                                                                    "'D', '4',\r\n"
+                                                                                    '                         '
+                                                                                    "'E', '5',\r\n"
+                                                                                    '                         '
+                                                                                    "'F', '6',\r\n"
+                                                                                    '                         '
+                                                                                    "'H', '8',\r\n"
+                                                                                    '                         '
+                                                                                    "'M', '4',\r\n"
+                                                                                    '                         '
+                                                                                    "'N', '5',\r\n"
+                                                                                    '                         '
+                                                                                    "'O', '6',\r\n"
+                                                                                    '                         '
+                                                                                    "'S', '2',\r\n"
+                                                                                    '                         '
+                                                                                    "'T', '3',\r\n"
+                                                                                    '                         '
+                                                                                    "'W', '6',\r\n"
+                                                                                    '                         '
+                                                                                    "'X', '7',\r\n"
+                                                                                    '                         '
+                                                                                    "'Y', '8',\r\n"
+                                                                                    '                         '
+                                                                                    "'Z', '9',\r\n"
+                                                                                    '                     '
+                                                                                    "'0')"},
+                                                  'CITY_MAR_STAT': {'source_field': 'CITY_MAR_STAT',
+                                                                    'expression': 'CITY_MAR_STAT'},
+                                                  'CITY_EXEMP': {'source_field': 'CITY_EXEMP',
+                                                                 'expression': 'CITY_EXEMP'},
+                                                  'YTD_TSPC_GMADIST': {'source_field': 'DEFAULT_NUM_2',
+                                                                       'expression': '0'},
+                                                  'T38_BP_CPP': {'source_field': 'DEFAULT_NUM_6',
+                                                                 'expression': '0'},
+                                                  'YTD_ST_TX_1_GRS': {'source_field': 'YTD_ST_TX_1_GRS',
+                                                                      'expression': 'YTD_ST_TX_1_GRS'},
+                                                  'YTD_ST_TX_2_DED': {'source_field': 'YTD_ST_TX_2_DED',
+                                                                      'expression': 'YTD_ST_TX_2_DED'},
+                                                  'YTD_ST_TX_2_GRS': {'source_field': 'YTD_ST_TX_2_GRS',
+                                                                      'expression': 'YTD_ST_TX_2_GRS'},
+                                                  'YTD_ST_TX_3_DED': {'source_field': 'YTD_ST_TX_3_DED',
+                                                                      'expression': 'YTD_ST_TX_3_DED'},
+                                                  'YTD_ST_TX_3_GRS': {'source_field': 'YTD_ST_TX_3_GRS',
+                                                                      'expression': 'YTD_ST_TX_3_GRS'},
+                                                  'YTD_ST_TX_4_DED': {'source_field': 'YTD_ST_TX_4_DED',
+                                                                      'expression': 'YTD_ST_TX_4_DED'},
+                                                  'YTD_ST_TX_4_GRS': {'source_field': 'YTD_ST_TX_4_GRS',
+                                                                      'expression': 'YTD_ST_TX_4_GRS'},
+                                                  'YTD_HLTH_DED': {'source_field': 'YTD_HLTH_DED',
+                                                                   'expression': 'YTD_HLTH_DED'},
+                                                  'YTD_HLTH_EMPLR': {'source_field': 'YTD_HLTH_EMPLR',
+                                                                     'expression': 'YTD_HLTH_EMPLR'},
+                                                  'YTD_BOND_DED': {'source_field': 'YTD_BOND_DED',
+                                                                   'expression': 'YTD_BOND_DED'},
+                                                  'YTD_LI_REG_DED': {'source_field': 'YTD_LI_REG_DED',
+                                                                     'expression': 'YTD_LI_REG_DED'},
+                                                  'YTD_LI_REG_EMPLR': {'source_field': 'YTD_LI_REG_EMPLR',
+                                                                       'expression': 'YTD_LI_REG_EMPLR'},
+                                                  'YTD_LI_OPT_DED': {'source_field': 'YTD_LI_OPT_DED',
+                                                                     'expression': 'YTD_LI_OPT_DED'},
+                                                  'YTD_FEGLI_OPTB': {'source_field': 'YTD_FEGLI_OPTB',
+                                                                     'expression': 'YTD_FEGLI_OPTB'},
+                                                  'YTD_FEGLI_OPTC': {'source_field': 'YTD_FEGLI_OPTC',
+                                                                     'expression': 'YTD_FEGLI_OPTC'},
+                                                  'YTD_CHAR_DED': {'source_field': 'YTD_CHAR_DED',
+                                                                   'expression': 'YTD_CHAR_DED'},
+                                                  'YTD_ALT_1_DED': {'source_field': 'YTD_ALT_1_DED',
+                                                                    'expression': 'YTD_ALT_1_DED'},
+                                                  'YTD_QUARTERS_DED': {'source_field': 'YTD_QUARTERS_DED',
+                                                                       'expression': 'YTD_QUARTERS_DED'},
+                                                  'YTD_NET_PAY': {'source_field': 'YTD_NET_PAY',
+                                                                  'expression': 'YTD_NET_PAY'},
+                                                  'YTD_CSA_DED': {'source_field': 'YTD_CSA_DED',
+                                                                  'expression': 'YTD_CSA_DED'},
+                                                  'EIC_YTD_PAY': {'source_field': 'EIC_YTD_PAY',
+                                                                  'expression': 'EIC_YTD_PAY'},
+                                                  'ADDL_FED_TAX_EXEM': {'source_field': 'DEFAULT_NUM_1',
+                                                                        'expression': '0'},
+                                                  'EIC_STATUS_CODE': {'source_field': 'DEFAULT_NUM_1',
+                                                                      'expression': '0'},
+                                                  'DAYS_INTER_CPP': {'source_field': 'DEFAULT_NUM_1',
+                                                                     'expression': '0'},
+                                                  'DAYS_INTER_YTD': {'source_field': 'DEFAULT_NUM_1',
+                                                                     'expression': '0'},
+                                                  'DAYS_INTER_CBAL': {'source_field': 'DEFAULT_NUM_1',
+                                                                      'expression': '0'},
+                                                  'PREMIUM_PAY': {'source_field': 'DEFAULT_NUM_1',
+                                                                  'expression': '0'},
+                                                  'CPP_LEVY_DED': {'source_field': 'DEFAULT_NUM_1',
+                                                                   'expression': '0'},
+                                                  'CPP_TSPF_GBADIST': {'source_field': 'DEFAULT_NUM_1',
+                                                                       'expression': '0'},
+                                                  'CPP_TSPF_EADIST': {'source_field': 'DEFAULT_NUM_1',
+                                                                      'expression': '0'},
+                                                  'CPP_TSPF_GMADIST': {'source_field': 'DEFAULT_NUM_1',
+                                                                       'expression': '0'},
+                                                  'CPP_TSPC_GBADIST': {'source_field': 'DEFAULT_NUM_1',
+                                                                       'expression': '0'},
+                                                  'CPP_TSPC_EADIST': {'source_field': 'DEFAULT_NUM_1',
+                                                                      'expression': '0'},
+                                                  'CPP_TSPC_GMADIST': {'source_field': 'DEFAULT_NUM_1',
+                                                                       'expression': '0'},
+                                                  'YTD_NON_TAX_PAY': {'source_field': 'DEFAULT_NUM_2',
+                                                                      'expression': '0'},
+                                                  'YTD_CITY_DED': {'source_field': 'DEFAULT_NUM_2',
+                                                                   'expression': '0'},
+                                                  'ADJ_CSR_WAGES': {'source_field': 'DEFAULT_NUM_2',
+                                                                    'expression': '0'},
+                                                  'ADJ_ST_TAX_DD2': {'source_field': 'DEFAULT_NUM_2',
+                                                                     'expression': '0'},
+                                                  'ADJ_LAUNDRY_DED': {'source_field': 'DEFAULT_NUM_2',
+                                                                      'expression': '0'},
+                                                  'UNCOM_TOUR_AN_LV_FACT': {'source_field': 'DEFAULT_NUM_2',
+                                                                            'expression': '0'},
+                                                  'UNCOM_TOUR_SICK_LVFACT': {'source_field': 'DEFAULT_NUM_2',
+                                                                             'expression': '0'},
+                                                  'AN_LV_PRYR_BAL': {'source_field': 'DEFAULT_NUM_2',
+                                                                     'expression': '0'},
+                                                  'AN_LV_ADV_CPP': {'source_field': 'DEFAULT_NUM_2',
+                                                                    'expression': '0'},
+                                                  'AN_LV_PTHRS_WK': {'source_field': 'DEFAULT_NUM_2',
+                                                                     'expression': '0'},
+                                                  'SICK_LV_PRYR_BL': {'source_field': 'DEFAULT_NUM_2',
+                                                                      'expression': '0'},
+                                                  'SICK_LV_ADV_CPP': {'source_field': 'DEFAULT_NUM_2',
+                                                                      'expression': '0'},
+                                                  'SICK_LV_PTHR_WK': {'source_field': 'DEFAULT_NUM_2',
+                                                                      'expression': '0'},
+                                                  'COURT_LV_CPP': {'source_field': 'DEFAULT_NUM_3',
+                                                                   'expression': '0'},
+                                                  'COURT_LV_YTD': {'source_field': 'DEFAULT_NUM_3',
+                                                                   'expression': '0'},
+                                                  'AWOL_CPP': {'source_field': 'DEFAULT_NUM_3',
+                                                               'expression': '0'},
+                                                  'AWOL_YTD': {'source_field': 'DEFAULT_NUM_3',
+                                                               'expression': '0'},
+                                                  'LWOP_AWOP_LSPSI': {'source_field': 'DEFAULT_NUM_3',
+                                                                      'expression': '0'},
+                                                  'COMP_TIME_FOR_CPP': {'source_field': 'DEFAULT_NUM_3',
+                                                                        'expression': '0'},
+                                                  'REG_HRS_YTD': {'source_field': 'DEFAULT_NUM_3',
+                                                                  'expression': '0'},
+                                                  'HRS_OT_YTD': {'source_field': 'DEFAULT_NUM_3',
+                                                                 'expression': '0'},
+                                                  'HRS_ND_YTD': {'source_field': 'DEFAULT_NUM_3',
+                                                                 'expression': '0'},
+                                                  'PCA_YTD_PAY': {'source_field': 'PCA_YTD_PAY',
+                                                                  'expression': 'PCA_YTD_PAY'},
+                                                  'YTD_TSPA_PAY_SUB': {'source_field': 'YTD_TSPA_PAY_SUB',
+                                                                       'expression': 'YTD_TSPA_PAY_SUB'},
+                                                  'YTD_TSPG_GBADIST': {'source_field': 'YTD_TSPG_GBADIST',
+                                                                       'expression': 'YTD_TSPG_GBADIST'},
+                                                  'YTD_TSPG_EADIST': {'source_field': 'YTD_TSPG_EADIST',
+                                                                      'expression': 'YTD_TSPG_EADIST'},
+                                                  'YTD_TSPG_GMADIST': {'source_field': 'YTD_TSPG_GMADIST',
+                                                                       'expression': 'YTD_TSPG_GMADIST'},
+                                                  'ADJ_BASE_PAY': {'source_field': 'ADJ_BASE_PAY',
+                                                                   'expression': 'ADJ_BASE_PAY'},
+                                                  'ADJ_OT_PAY': {'source_field': 'ADJ_OT_PAY',
+                                                                 'expression': 'ADJ_OT_PAY'},
+                                                  'ADJ_ND_PAY': {'source_field': 'ADJ_ND_PAY',
+                                                                 'expression': 'ADJ_ND_PAY'},
+                                                  'ADJ_SD_PAY': {'source_field': 'ADJ_SD_PAY',
+                                                                 'expression': 'ADJ_SD_PAY'},
+                                                  'ADJ_HOL_PAY': {'source_field': 'ADJ_HOL_PAY',
+                                                                  'expression': 'ADJ_HOL_PAY'},
+                                                  'ADJ_PD_PAY': {'source_field': 'ADJ_PD_PAY',
+                                                                 'expression': 'ADJ_PD_PAY'},
+                                                  'ADJ_COLA_PAY': {'source_field': 'ADJ_COLA_PAY',
+                                                                   'expression': 'ADJ_COLA_PAY'},
+                                                  'ADJ_UNIF_ALLOW': {'source_field': 'ADJ_UNIF_ALLOW',
+                                                                     'expression': 'ADJ_UNIF_ALLOW'},
+                                                  'ADJ_SEV_PAY': {'source_field': 'ADJ_SEV_PAY',
+                                                                  'expression': 'ADJ_SEV_PAY'},
+                                                  'ADJ_CAS_AWARD': {'source_field': 'ADJ_CAS_AWARD',
+                                                                    'expression': 'ADJ_CAS_AWARD'},
+                                                  'ADJ_OTHER_PAY': {'source_field': 'ADJ_OTHER_PAY',
+                                                                    'expression': 'ADJ_OTHER_PAY'},
+                                                  'ADJ_GROSS_PAY': {'source_field': 'ADJ_GROSS_PAY',
+                                                                    'expression': 'ADJ_GROSS_PAY'},
+                                                  'ADJ_PAY_NS_FWIT': {'source_field': 'ADJ_PAY_NS_FWIT',
+                                                                      'expression': 'ADJ_PAY_NS_FWIT'},
+                                                  'ADJ_FED_WITH_DED': {'source_field': 'ADJ_FED_WITH_DED',
+                                                                       'expression': 'ADJ_FED_WITH_DED'},
+                                                  'ADJ_CSR_DED': {'source_field': 'ADJ_CSR_DED',
+                                                                  'expression': 'ADJ_CSR_DED'},
+                                                  'ADJ_CSR_EMPL_DED': {'source_field': 'ADJ_CSR_EMPL_DED',
+                                                                       'expression': 'ADJ_CSR_EMPL_DED'},
+                                                  'ADJ_FICA_DED': {'source_field': 'ADJ_FICA_DED',
+                                                                   'expression': 'ADJ_FICA_DED'},
+                                                  'ADJ_FICA_WAGES': {'source_field': 'ADJ_FICA_WAGES',
+                                                                     'expression': 'ADJ_FICA_WAGES'},
+                                                  'ADJ_FICA_EMPL_DED': {'source_field': 'ADJ_FICA_EMPL_DED',
+                                                                        'expression': 'ADJ_FICA_EMPL_DED'},
+                                                  'ADJ_MEDC_DED': {'source_field': 'ADJ_MEDC_DED',
+                                                                   'expression': 'ADJ_MEDC_DED'},
+                                                  'ADJ_MEDC_WAGES': {'source_field': 'ADJ_MEDC_WAGES',
+                                                                     'expression': 'ADJ_MEDC_WAGES'},
+                                                  'ADJ_MEDC_EMPL_DED': {'source_field': 'ADJ_MEDC_EMPL_DED',
+                                                                        'expression': 'ADJ_MEDC_EMPL_DED'},
+                                                  'ADJ_FERS_EMP_DED': {'source_field': 'ADJ_FERS_EMP_DED',
+                                                                       'expression': 'ADJ_FERS_EMP_DED'},
+                                                  'ADJ_FERS_AGY_DED': {'source_field': 'ADJ_FERS_AGY_DED',
+                                                                       'expression': 'ADJ_FERS_AGY_DED'},
+                                                  'ADJ_FERS_WAGES': {'source_field': 'ADJ_FERS_WAGES',
+                                                                     'expression': 'ADJ_FERS_WAGES'},
+                                                  'ADJ_ST_TAX_DED': {'source_field': 'ADJ_ST_TAX_DED',
+                                                                     'expression': 'ADJ_ST_TAX_DED'},
+                                                  'ADJ_CITY_DED': {'source_field': 'ADJ_CITY_DED',
+                                                                   'expression': 'ADJ_CITY_DED'},
+                                                  'ADJ_HLTH_DED': {'source_field': 'ADJ_HLTH_DED',
+                                                                   'expression': 'ADJ_HLTH_DED'},
+                                                  'ADJ_HLTH_EMPLR': {'source_field': 'ADJ_HLTH_EMPLR',
+                                                                     'expression': 'ADJ_HLTH_EMPLR'},
+                                                  'ADJ_BOND_DED': {'source_field': 'ADJ_BOND_DED',
+                                                                   'expression': 'ADJ_BOND_DED'},
+                                                  'ADJ_LI_REG_DED': {'source_field': 'ADJ_LI_REG_DED',
+                                                                     'expression': 'ADJ_LI_REG_DED'},
+                                                  'ADJ_LI_OPT_DED': {'source_field': 'ADJ_LI_OPT_DED',
+                                                                     'expression': 'ADJ_LI_OPT_DED'},
+                                                  'ADJ_FEGLI_OPTB': {'source_field': 'ADJ_FEGLI_OPTB',
+                                                                     'expression': 'ADJ_FEGLI_OPTB'},
+                                                  'ADJ_FEGLI_OPTC': {'source_field': 'ADJ_FEGLI_OPTC',
+                                                                     'expression': 'ADJ_FEGLI_OPTC'},
+                                                  'ADJ_CHAR_DED': {'source_field': 'ADJ_CHAR_DED',
+                                                                   'expression': 'ADJ_CHAR_DED'},
+                                                  'ADJ_UNION_DED': {'source_field': 'ADJ_UNION_DED',
+                                                                    'expression': 'ADJ_UNION_DED'},
+                                                  'ADJ_REFUND_DED': {'source_field': 'ADJ_REFUND_DED',
+                                                                     'expression': 'ADJ_REFUND_DED'},
+                                                  'ADJ_QUARTERS_DED': {'source_field': 'ADJ_QUARTERS_DED',
+                                                                       'expression': 'ADJ_QUARTERS_DED'},
+                                                  'ADJ_SUBSIST_DED': {'source_field': 'ADJ_SUBSIST_DED',
+                                                                      'expression': 'ADJ_SUBSIST_DED'},
+                                                  'ADJ_NET_PAY': {'source_field': 'ADJ_NET_PAY',
+                                                                  'expression': 'ADJ_NET_PAY'},
+                                                  'EIC_ADJ_PAY': {'source_field': 'EIC_ADJ_PAY',
+                                                                  'expression': 'EIC_ADJ_PAY'},
+                                                  'CPP_FICA_DED': {'source_field': 'CPP_FICA_DED',
+                                                                   'expression': 'CPP_FICA_DED'},
+                                                  'CPP_FICA_EMPLR': {'source_field': 'CPP_FICA_EMPLR',
+                                                                     'expression': 'CPP_FICA_EMPLR'},
+                                                  'CPP_PAY_S_FICA': {'source_field': 'CPP_PAY_S_FICA',
+                                                                     'expression': 'CPP_PAY_S_FICA'},
+                                                  'CPP_MEDC_DED': {'source_field': 'CPP_MEDC_DED',
+                                                                   'expression': 'CPP_MEDC_DED'},
+                                                  'CPP_MEDC_EMPLR': {'source_field': 'CPP_MEDC_EMPLR',
+                                                                     'expression': 'CPP_MEDC_EMPLR'},
+                                                  'CPP_PAY_S_MEDC': {'source_field': 'CPP_PAY_S_MEDC',
+                                                                     'expression': 'CPP_PAY_S_MEDC'},
+                                                  'CPP_FERS_EMP_DED': {'source_field': 'CPP_FERS_EMP_DED',
+                                                                       'expression': 'CPP_FERS_EMP_DED'},
+                                                  'CPP_FERS_AGY_DED': {'source_field': 'CPP_FERS_AGY_DED',
+                                                                       'expression': 'CPP_FERS_AGY_DED'},
+                                                  'CPP_FERS_PAY_SUB': {'source_field': 'CPP_FERS_PAY_SUB',
+                                                                       'expression': 'CPP_FERS_PAY_SUB'},
+                                                  'CPP_ST_TAX_DED': {'source_field': 'CPP_ST_TAX_DED',
+                                                                     'expression': 'CPP_ST_TAX_DED'},
+                                                  'CPP_CITY_DED': {'source_field': 'CPP_CITY_DED',
+                                                                   'expression': 'CPP_CITY_DED'},
+                                                  'CPP_HLTH_DED': {'source_field': 'CPP_HLTH_DED',
+                                                                   'expression': 'CPP_HLTH_DED'},
+                                                  'CPP_HLTH_EMPLR': {'source_field': 'CPP_HLTH_EMPLR',
+                                                                     'expression': 'CPP_HLTH_EMPLR'},
+                                                  'CPP_BOND_DED': {'source_field': 'CPP_BOND_DED',
+                                                                   'expression': 'CPP_BOND_DED'},
+                                                  'CPP_LI_REG_DED': {'source_field': 'CPP_LI_REG_DED',
+                                                                     'expression': 'CPP_LI_REG_DED'},
+                                                  'CPP_LI_EMPLR': {'source_field': 'CPP_LI_EMPLR',
+                                                                   'expression': 'CPP_LI_EMPLR'},
+                                                  'CPP_LI_OPT_DED': {'source_field': 'CPP_LI_OPT_DED',
+                                                                     'expression': 'CPP_LI_OPT_DED'},
+                                                  'CPP_FEGLI_OPTB': {'source_field': 'CPP_FEGLI_OPTB',
+                                                                     'expression': 'CPP_FEGLI_OPTB'},
+                                                  'CPP_FEGLI_OPTC': {'source_field': 'CPP_FEGLI_OPTC',
+                                                                     'expression': 'CPP_FEGLI_OPTC'},
+                                                  'CPP_CHAR_DED': {'source_field': 'CPP_CHAR_DED',
+                                                                   'expression': 'CPP_CHAR_DED'},
+                                                  'CPP_UNION_1_DED': {'source_field': 'CPP_UNION_1_DED',
+                                                                      'expression': 'CPP_UNION_1_DED'},
+                                                  'CPP_ALT_1_DED': {'source_field': 'CPP_ALT_1_DED',
+                                                                    'expression': 'CPP_ALT_1_DED'},
+                                                  'CPP_ALT_2_DED': {'source_field': 'CPP_ALT_2_DED',
+                                                                    'expression': 'CPP_ALT_2_DED'},
+                                                  'CPP_NET_ALT_DED': {'source_field': 'CPP_NET_ALT_DED',
+                                                                      'expression': 'CPP_NET_ALT_DED'},
+                                                  'CPP_REF_DED_AMT': {'source_field': 'CPP_REF_DED_AMT',
+                                                                      'expression': 'CPP_REF_DED_AMT'},
+                                                  'CPP_QUARTERS_DED': {'source_field': 'CPP_QUARTERS_DED',
+                                                                       'expression': 'CPP_QUARTERS_DED'},
+                                                  'CPP_SUBSIST_DED': {'source_field': 'CPP_SUBSIST_DED',
+                                                                      'expression': 'CPP_SUBSIST_DED'},
+                                                  'CPP_NET_PAY': {'source_field': 'CPP_NET_PAY',
+                                                                  'expression': 'CPP_NET_PAY'},
+                                                  'CPP_CSA_DED': {'source_field': 'CPP_CSA_DED',
+                                                                  'expression': 'CPP_CSA_DED'},
+                                                  'EIC_CPP_PAY': {'source_field': 'EIC_CPP_PAY',
+                                                                  'expression': 'EIC_CPP_PAY'},
+                                                  'PCA_CPP_PAY': {'source_field': 'PCA_CPP_PAY',
+                                                                  'expression': 'PCA_CPP_PAY'},
+                                                  'CPP_TSPA_PAY_SUB': {'source_field': 'CPP_TSPA_PAY_SUB',
+                                                                       'expression': 'CPP_TSPA_PAY_SUB'},
+                                                  'CPP_TSPG_GBADIST': {'source_field': 'CPP_TSPG_GBADIST',
+                                                                       'expression': 'CPP_TSPG_GBADIST'},
+                                                  'CPP_TSPG_EADIST': {'source_field': 'CPP_TSPG_EADIST',
+                                                                      'expression': 'CPP_TSPG_EADIST'},
+                                                  'CPP_TSPG_GMADIST': {'source_field': 'CPP_TSPG_GMADIST',
+                                                                       'expression': 'CPP_TSPG_GMADIST'},
+                                                  'YTD_BASE_PAY': {'source_field': 'YTD_BASE_PAY',
+                                                                   'expression': 'YTD_BASE_PAY'},
+                                                  'YTD_OT_PAY': {'source_field': 'YTD_OT_PAY',
+                                                                 'expression': 'YTD_OT_PAY'},
+                                                  'YTD_ND_PAY': {'source_field': 'YTD_ND_PAY',
+                                                                 'expression': 'YTD_ND_PAY'},
+                                                  'YTD_SD_PAY': {'source_field': 'YTD_SD_PAY',
+                                                                 'expression': 'YTD_SD_PAY'},
+                                                  'YTD_HOL_PAY': {'source_field': 'YTD_HOL_PAY',
+                                                                  'expression': 'YTD_HOL_PAY'},
+                                                  'YTD_PD_PAY': {'source_field': 'YTD_PD_PAY',
+                                                                 'expression': 'YTD_PD_PAY'},
+                                                  'YTD_COLA_PAY': {'source_field': 'YTD_COLA_PAY',
+                                                                   'expression': 'YTD_COLA_PAY'},
+                                                  'YTD_UNIF_ALLOW': {'source_field': 'YTD_UNIF_ALLOW',
+                                                                     'expression': 'YTD_UNIF_ALLOW'},
+                                                  'YTD_SEV_PAY': {'source_field': 'YTD_SEV_PAY',
+                                                                  'expression': 'YTD_SEV_PAY'},
+                                                  'YTD_CASH_AWARDS': {'source_field': 'YTD_CASH_AWARDS',
+                                                                      'expression': 'YTD_CASH_AWARDS'},
+                                                  'YTD_MISC_OTH_PAY': {'source_field': 'YTD_MISC_OTH_PAY',
+                                                                       'expression': 'YTD_MISC_OTH_PAY'},
+                                                  'YTD_GROSS_PAY': {'source_field': 'YTD_GROSS_PAY',
+                                                                    'expression': 'YTD_GROSS_PAY'},
+                                                  'YTD_FED_TAX_DED': {'source_field': 'YTD_FED_TAX_DED',
+                                                                      'expression': 'YTD_FED_TAX_DED'},
+                                                  'YTD_TAXABLE_PAY': {'source_field': 'YTD_TAXABLE_PAY',
+                                                                      'expression': 'YTD_TAXABLE_PAY'},
+                                                  'YTD_CSR_DED': {'source_field': 'YTD_CSR_DED',
+                                                                  'expression': 'YTD_CSR_DED'},
+                                                  'YTD_CSR_EMPLR': {'source_field': 'YTD_CSR_EMPLR',
+                                                                    'expression': 'YTD_CSR_EMPLR'},
+                                                  'YTD_CSR_PAY': {'source_field': 'YTD_CSR_PAY',
+                                                                  'expression': 'YTD_CSR_PAY'},
+                                                  'YTD_FICA_DED': {'source_field': 'YTD_FICA_DED',
+                                                                   'expression': 'YTD_FICA_DED'},
+                                                  'YTD_FICA_EMPLR': {'source_field': 'YTD_FICA_EMPLR',
+                                                                     'expression': 'YTD_FICA_EMPLR'},
+                                                  'YTD_FICA_PAY': {'source_field': 'YTD_FICA_PAY',
+                                                                   'expression': 'YTD_FICA_PAY'},
+                                                  'YTD_MEDC_DED': {'source_field': 'YTD_MEDC_DED',
+                                                                   'expression': 'YTD_MEDC_DED'},
+                                                  'YTD_MEDC_EMPLR': {'source_field': 'YTD_MEDC_EMPLR',
+                                                                     'expression': 'YTD_MEDC_EMPLR'},
+                                                  'YTD_PAY_S_MEDC': {'source_field': 'YTD_PAY_S_MEDC',
+                                                                     'expression': 'YTD_PAY_S_MEDC'},
+                                                  'YTD_FERS_EMP_DED': {'source_field': 'YTD_FERS_EMP_DED',
+                                                                       'expression': 'YTD_FERS_EMP_DED'},
+                                                  'YTD_FERS_AGY_DED': {'source_field': 'YTD_FERS_AGY_DED',
+                                                                       'expression': 'YTD_FERS_AGY_DED'},
+                                                  'YTD_FERS_PAY_SUB': {'source_field': 'YTD_FERS_PAY_SUB',
+                                                                       'expression': 'YTD_FERS_PAY_SUB'},
+                                                  'YTD_ST_TX_1_DED': {'source_field': 'YTD_ST_TX_1_DED',
+                                                                      'expression': 'YTD_ST_TX_1_DED'},
+                                                  'YTD_DCS_DEBT_AMT': {'source_field': 'YTD_DCS_DEBT_AMT',
+                                                                       'expression': 'YTD_DCS_DEBT_AMT'},
+                                                  'ADJ_DCS_DEBT_AMT': {'source_field': 'ADJ_DCS_DEBT_AMT',
+                                                                       'expression': 'ADJ_DCS_DEBT_AMT'},
+                                                  'HRS_HAZARD_CPP': {'source_field': 'HRS_HAZARD_CPP',
+                                                                     'expression': 'HRS_HAZARD_CPP'},
+                                                  'RET_BAL_FWD': {'source_field': 'RET_BAL_FWD',
+                                                                  'expression': 'RET_BAL_FWD'},
+                                                  'LOCAL_PCENT_RATE': {'source_field': 'LOCAL_PCENT_RATE',
+                                                                       'expression': 'LOCAL_PCENT_RATE'},
+                                                  'CPP_SEP_INCENT': {'source_field': 'CPP_SEP_INCENT',
+                                                                     'expression': 'CPP_SEP_INCENT'},
+                                                  'YTD_SEP_INCENT': {'source_field': 'YTD_SEP_INCENT',
+                                                                     'expression': 'YTD_SEP_INCENT'},
+                                                  'PSP_BIWKLY_AMT': {'source_field': 'PSP_BIWKLY_AMT',
+                                                                     'expression': 'PSP_BIWKLY_AMT'},
+                                                  'CPP_PSP_PAY': {'source_field': 'CPP_PSP_PAY',
+                                                                  'expression': 'CPP_PSP_PAY'},
+                                                  'YTD_PSP_PAY': {'source_field': 'YTD_PSP_PAY',
+                                                                  'expression': 'YTD_PSP_PAY'},
+                                                  'ADJ_PSP_PAY': {'source_field': 'ADJ_PSP_PAY',
+                                                                  'expression': 'ADJ_PSP_PAY'},
+                                                  'RESTOR_AL_USED_YTD': {'source_field': 'RESTOR_AL_USED_YTD',
+                                                                         'expression': 'RESTOR_AL_USED_YTD'},
+                                                  'RESTOR_AL_BALANCE': {'source_field': 'RESTOR_AL_BALANCE',
+                                                                        'expression': 'RESTOR_AL_BALANCE'},
+                                                  'RESTOR_AL_BAL_1': {'source_field': 'RESTOR_AL_BAL_1',
+                                                                      'expression': 'RESTOR_AL_BAL_1'},
+                                                  'RESTOR_AL_BAL_2': {'source_field': 'RESTOR_AL_BAL_2',
+                                                                      'expression': 'RESTOR_AL_BAL_2'},
+                                                  'RESTOR_AL_BAL_3': {'source_field': 'RESTOR_AL_BAL_3',
+                                                                      'expression': 'RESTOR_AL_BAL_3'},
+                                                  'RESTOR_AL_PAID_CPP': {'source_field': 'RESTOR_AL_PAID_CPP',
+                                                                         'expression': 'RESTOR_AL_PAID_CPP'},
+                                                  'RESTOR_AL_PAID_ADJ': {'source_field': 'RESTOR_AL_PAID_ADJ',
+                                                                         'expression': 'RESTOR_AL_PAID_ADJ'},
+                                                  'CPP_LUMPSUM_LVPY': {'source_field': 'CPP_LUMPSUM_LVPY',
+                                                                       'expression': 'CPP_LUMPSUM_LVPY'},
+                                                  'YTD_LSL_PAY': {'source_field': 'YTD_LSL_PAY',
+                                                                  'expression': 'YTD_LSL_PAY'},
+                                                  'ADJ_LUMP_SUM': {'source_field': 'ADJ_LUMP_SUM',
+                                                                   'expression': 'ADJ_LUMP_SUM'},
+                                                  'CPP_RECRUIT': {'source_field': 'CPP_RECRUIT',
+                                                                  'expression': 'CPP_RECRUIT'},
+                                                  'YTD_RECRUIT': {'source_field': 'YTD_RECRUIT',
+                                                                  'expression': 'YTD_RECRUIT'},
+                                                  'ADJ_RECRUIT': {'source_field': 'ADJ_RECRUIT',
+                                                                  'expression': 'ADJ_RECRUIT'},
+                                                  'CPP_RELOC': {'source_field': 'CPP_RELOC',
+                                                                'expression': 'CPP_RELOC'},
+                                                  'YTD_RELOC': {'source_field': 'YTD_RELOC',
+                                                                'expression': 'YTD_RELOC'},
+                                                  'ADJ_RELOC': {'source_field': 'ADJ_RELOC',
+                                                                'expression': 'ADJ_RELOC'},
+                                                  'CPP_RETENT': {'source_field': 'CPP_RETENT',
+                                                                 'expression': 'CPP_RETENT'},
+                                                  'YTD_RETENT': {'source_field': 'YTD_RETENT',
+                                                                 'expression': 'YTD_RETENT'},
+                                                  'ADJ_RETENT': {'source_field': 'ADJ_RETENT',
+                                                                 'expression': 'ADJ_RETENT'},
+                                                  'CPP_TEA_EMP_DED': {'source_field': 'CPP_TEA_EMP_DED',
+                                                                      'expression': 'CPP_TEA_EMP_DED'},
+                                                  'YTD_TEA_EMP_DED': {'source_field': 'YTD_TEA_EMP_DED',
+                                                                      'expression': 'YTD_TEA_EMP_DED'},
+                                                  'ADJ_TEA_EMP_DED': {'source_field': 'ADJ_TEA_EMP_DED',
+                                                                      'expression': 'ADJ_TEA_EMP_DED'},
+                                                  'CPP_TEA_GVT_TV_CONT': {'source_field': 'CPP_TEA_GVT_TV_CONT',
+                                                                          'expression': 'CPP_TEA_GVT_TV_CONT'},
+                                                  'ADJ_TEA_GVT_TV_CONT': {'source_field': 'ADJ_TEA_GVT_TV_CONT',
+                                                                          'expression': 'ADJ_TEA_GVT_TV_CONT'},
+                                                  'CPP_TEA_GVT_PK_CONT': {'source_field': 'CPP_TEA_GVT_PK_CONT',
+                                                                          'expression': 'CPP_TEA_GVT_PK_CONT'},
+                                                  'FEHB_PC_PRE_TAX_YTD': {'source_field': 'FEHB_PC_PRE_TAX_YTD',
+                                                                          'expression': 'FEHB_PC_PRE_TAX_YTD'},
+                                                  'YTD_CHILD_SUB': {'source_field': 'YTD_CHILD_SUB',
+                                                                    'expression': 'YTD_CHILD_SUB'},
+                                                  'SUSP_HRS_CPP': {'source_field': 'SUSP_HRS_CPP',
+                                                                   'expression': 'SUSP_HRS_CPP'},
+                                                  'FURLO_HRS_CPP': {'source_field': 'FURLO_HRS_CPP',
+                                                                    'expression': 'FURLO_HRS_CPP'},
+                                                  'REL_COMP_ERND_CPP': {'source_field': 'REL_COMP_ERND_CPP',
+                                                                        'expression': 'REL_COMP_ERND_CPP'},
+                                                  'REL_COMP_USED_CPP': {'source_field': 'REL_COMP_USED_CPP',
+                                                                        'expression': 'REL_COMP_USED_CPP'},
+                                                  'REL_COMP_CURR_BAL': {'source_field': 'REL_COMP_CURR_BAL',
+                                                                        'expression': 'REL_COMP_CURR_BAL'},
+                                                  'REL_COMP_LS_PAY_CPP': {'source_field': 'REL_COMP_LS_PAY_CPP',
+                                                                          'expression': 'REL_COMP_LS_PAY_CPP'},
+                                                  'REL_COMP_LS_PAY_YTD': {'source_field': 'REL_COMP_LS_PAY_YTD',
+                                                                          'expression': 'REL_COMP_LS_PAY_YTD'},
+                                                  'REL_COMP_LS_PAY_ADJ': {'source_field': 'REL_COMP_LS_PAY_ADJ',
+                                                                          'expression': 'REL_COMP_LS_PAY_ADJ'},
+                                                  'REL_COMP_LS_HRS': {'source_field': 'REL_COMP_LS_HRS',
+                                                                      'expression': 'REL_COMP_LS_HRS'},
+                                                  'CR_HRS_ERND_CPP': {'source_field': 'CR_HRS_ERND_CPP',
+                                                                      'expression': 'CR_HRS_ERND_CPP'},
+                                                  'CR_HRS_USED_CPP': {'source_field': 'CR_HRS_USED_CPP',
+                                                                      'expression': 'CR_HRS_USED_CPP'},
+                                                  'CR_HRS_CUR_BAL': {'source_field': 'CR_HRS_CUR_BAL',
+                                                                     'expression': 'CR_HRS_CUR_BAL'},
+                                                  'CR_HRS_LS_PAY_CPP': {'source_field': 'CR_HRS_LS_PAY_CPP',
+                                                                        'expression': 'CR_HRS_LS_PAY_CPP'},
+                                                  'CR_HRS_LS_PAY_YTD': {'source_field': 'CR_HRS_LS_PAY_YTD',
+                                                                        'expression': 'CR_HRS_LS_PAY_YTD'},
+                                                  'CR_HRS_LS_PAY_ADJ': {'source_field': 'CR_HRS_LS_PAY_ADJ',
+                                                                        'expression': 'CR_HRS_LS_PAY_ADJ'},
+                                                  'CR_HRS_LS_HRS': {'source_field': 'CR_HRS_LS_HRS',
+                                                                    'expression': 'CR_HRS_LS_HRS'},
+                                                  'YTD_PREPD_HB': {'source_field': 'YTD_PREPD_HB',
+                                                                   'expression': 'YTD_PREPD_HB'},
+                                                  'CPP_LTC_DED': {'source_field': 'CPP_LTC_DED',
+                                                                  'expression': 'CPP_LTC_DED'},
+                                                  'YTD_LTC_DED': {'source_field': 'YTD_LTC_DED',
+                                                                  'expression': 'YTD_LTC_DED'},
+                                                  'ADJ_LTC_DED': {'source_field': 'ADJ_LTC_DED',
+                                                                  'expression': 'ADJ_LTC_DED'},
+                                                  'CPP_FSAHC_DED': {'source_field': 'CPP_FSAHC_DED',
+                                                                    'expression': 'CPP_FSAHC_DED'},
+                                                  'YTD_FSAHC_DED': {'source_field': 'YTD_FSAHC_DED',
+                                                                    'expression': 'YTD_FSAHC_DED'},
+                                                  'ADJ_FSAHC_DED': {'source_field': 'ADJ_FSAHC_DED',
+                                                                    'expression': 'ADJ_FSAHC_DED'},
+                                                  'HRS_SD_YTD': {'source_field': 'DEFAULT_NUM_3',
+                                                                 'expression': '0'},
+                                                  'PCA_ADJ_PAY': {'source_field': 'PCA_ADJ_PAY',
+                                                                  'expression': 'PCA_ADJ_PAY'},
+                                                  'ADJ_TSPA_PAY_SUB': {'source_field': 'ADJ_TSPA_PAY_SUB',
+                                                                       'expression': 'ADJ_TSPA_PAY_SUB'},
+                                                  'ADJ_TSPG_GBADIST': {'source_field': 'ADJ_TSPG_GBADIST',
+                                                                       'expression': 'ADJ_TSPG_GBADIST'},
+                                                  'ADJ_TSPG_EADIST': {'source_field': 'ADJ_TSPG_EADIST',
+                                                                      'expression': 'ADJ_TSPG_EADIST'},
+                                                  'ADJ_TSPG_GMADIST': {'source_field': 'ADJ_TSPG_GMADIST',
+                                                                       'expression': 'ADJ_TSPG_GMADIST'},
+                                                  'AN_LV_CR_RED': {'source_field': 'AN_LV_CR_RED',
+                                                                   'expression': 'AN_LV_CR_RED'},
+                                                  'SICK_LV_CR_RED': {'source_field': 'SICK_LV_CR_RED',
+                                                                     'expression': 'SICK_LV_CR_RED'},
+                                                  'AN_LV_EARNED_CPP': {'source_field': 'AN_LV_EARNED_CPP',
+                                                                       'expression': 'AN_LV_EARNED_CPP'},
+                                                  'AN_LV_USED_CPP': {'source_field': 'AN_LV_USED_CPP',
+                                                                     'expression': 'AN_LV_USED_CPP'},
+                                                  'AN_LV_ERND_YTD': {'source_field': 'AN_LV_ERND_YTD',
+                                                                     'expression': 'AN_LV_ERND_YTD'},
+                                                  'AN_LV_ADV_CBAL': {'source_field': 'AN_LV_ADV_CBAL',
+                                                                     'expression': 'AN_LV_ADV_CBAL'},
+                                                  'AN_LV_USED_YTD': {'source_field': 'AN_LV_USED_YTD',
+                                                                     'expression': 'AN_LV_USED_YTD'},
+                                                  'AN_LV_CUR_BAL': {'source_field': 'AN_LV_CUR_BAL',
+                                                                    'expression': 'AN_LV_CUR_BAL'},
+                                                  'AN_LV_MAX_COVER': {'source_field': 'AN_LV_MAX_COVER',
+                                                                      'expression': 'AN_LV_MAX_COVER'},
+                                                  'AN_LV_USE_LOSE': {'source_field': 'AN_LV_USE_LOSE',
+                                                                     'expression': 'AN_LV_USE_LOSE'},
+                                                  'SICK_LV_ERN_CPP': {'source_field': 'SICK_LV_ERN_CPP',
+                                                                      'expression': 'SICK_LV_ERN_CPP'},
+                                                  'SICK_LV_USD_CPP': {'source_field': 'SICK_LV_USD_CPP',
+                                                                      'expression': 'SICK_LV_USD_CPP'},
+                                                  'SICK_LV_ERN_YTD': {'source_field': 'SICK_LV_ERN_YTD',
+                                                                      'expression': 'SICK_LV_ERN_YTD'},
+                                                  'SICK_LV_AD_CBAL': {'source_field': 'SICK_LV_AD_CBAL',
+                                                                      'expression': 'SICK_LV_AD_CBAL'},
+                                                  'SICK_LV_USD_YTD': {'source_field': 'SICK_LV_USD_YTD',
+                                                                      'expression': 'SICK_LV_USD_YTD'},
+                                                  'SICK_LV_CUR_BAL': {'source_field': 'SICK_LV_CUR_BAL',
+                                                                      'expression': 'SICK_LV_CUR_BAL'},
+                                                  'COMP_LV_ERN_CPP': {'source_field': 'COMP_LV_ERN_CPP',
+                                                                      'expression': 'COMP_LV_ERN_CPP'},
+                                                  'ADMIN_LV_YTD': {'source_field': 'ADMIN_LV_YTD',
+                                                                   'expression': 'ADMIN_LV_YTD'},
+                                                  'COMP_LV_USD_CPP': {'source_field': 'COMP_LV_USD_CPP',
+                                                                      'expression': 'COMP_LV_USD_CPP'},
+                                                  'COMP_LV_CUR_BAL': {'source_field': 'COMP_LV_CUR_BAL',
+                                                                      'expression': 'COMP_LV_CUR_BAL'},
+                                                  'ADMIN_LV_CPP': {'source_field': 'ADMIN_LV_CPP',
+                                                                   'expression': 'ADMIN_LV_CPP'},
+                                                  'MILITARY_LV_YTD': {'source_field': 'MILITARY_LV_YTD',
+                                                                      'expression': 'MILITARY_LV_YTD'},
+                                                  'LWOP_CPP': {'source_field': 'LWOP_CPP',
+                                                               'expression': 'LWOP_CPP'},
+                                                  'LWOP_YTD': {'source_field': 'LWOP_YTD',
+                                                               'expression': 'LWOP_YTD'},
+                                                  'REG_HRS_CPP': {'source_field': 'REG_HRS_CPP',
+                                                                  'expression': 'REG_HRS_CPP'},
+                                                  'HRS_OT_1': {'source_field': 'HRS_OT_1',
+                                                               'expression': 'HRS_OT_1'},
+                                                  'HRS_ND_1': {'source_field': 'HRS_ND_1',
+                                                               'expression': 'HRS_ND_1'},
+                                                  'HRS_ND_2': {'source_field': 'HRS_ND_2',
+                                                               'expression': 'HRS_ND_2'},
+                                                  'HRS_ND_3': {'source_field': 'HRS_ND_3',
+                                                               'expression': 'HRS_ND_3'},
+                                                  'HRS_SD_1': {'source_field': 'HRS_SD_1',
+                                                               'expression': 'HRS_SD_1'},
+                                                  'HRS_HOL_1': {'source_field': 'HRS_HOL_1',
+                                                                'expression': 'HRS_HOL_1'},
+                                                  'HRS_OT_PL': {'source_field': 'HRS_OT_PL',
+                                                                'expression': 'HRS_OT_PL'},
+                                                  'STAFFING_BIW_AMT': {'source_field': 'STAFFING_BIW_AMT',
+                                                                       'expression': 'STAFFING_BIW_AMT'},
+                                                  'CPP_STAFFING': {'source_field': 'CPP_STAFFING',
+                                                                   'expression': 'CPP_STAFFING'},
+                                                  'YTD_STAFFING': {'source_field': 'YTD_STAFFING',
+                                                                   'expression': 'YTD_STAFFING'},
+                                                  'TRANSFER_IN_FICA_PAY': {'source_field': 'TRANSFER_IN_FICA_PAY',
+                                                                           'expression': 'TRANSFER_IN_FICA_PAY'},
+                                                  'COMP_HRS_PAID': {'source_field': 'COMP_HRS_PAID',
+                                                                    'expression': 'COMP_HRS_PAID'},
+                                                  'COMP_TIME_HRLY_RATE': {'source_field': 'COMP_TIME_HRLY_RATE',
+                                                                          'expression': 'COMP_TIME_HRLY_RATE'},
+                                                  'CPP_ALT_4_DED': {'source_field': 'CPP_ALT_4_DED',
+                                                                    'expression': 'CPP_ALT_4_DED'},
+                                                  'CPP_LOAN_1_DED': {'source_field': 'CPP_LOAN_1_DED',
+                                                                     'expression': 'CPP_LOAN_1_DED'},
+                                                  'YTD_LOAN_1_DED': {'source_field': 'YTD_LOAN_1_DED',
+                                                                     'expression': 'YTD_LOAN_1_DED'},
+                                                  'ADJ_LOAN_1_DED': {'source_field': 'ADJ_LOAN_1_DED',
+                                                                     'expression': 'ADJ_LOAN_1_DED'},
+                                                  'CPP_COUNTY_TAX_GROSS': {'source_field': 'CPP_COUNTY_TAX_GROSS',
+                                                                           'expression': 'CPP_COUNTY_TAX_GROSS'},
+                                                  'CPP_ST_TAX_GROSS': {'source_field': 'CPP_ST_TAX_GROSS',
+                                                                       'expression': 'DECODE(TRUE,\r\n'
+                                                                                     '                            '
+                                                                                     'ISNULL(CPP_ST_TAX_GROSS),\r\n'
+                                                                                     '                                       '
+                                                                                     '0,\r\n'
+                                                                                     '\r\n'
+                                                                                     '                            '
+                                                                                     'NOT '
+                                                                                     'ISNULL(CPP_ST_TAX_GROSS) '
+                                                                                     'AND\r\n'
+                                                                                     '                            '
+                                                                                     'v_CPP_ST_TAX_GROSS_EXCEEDS_LIMIT_FLAG '
+                                                                                     '= TRUE,\r\n'
+                                                                                     '                                       '
+                                                                                     'v_CPP_ST_TAX_GROSS_SIGN '
+                                                                                     '* \r\n'
+                                                                                     '                                      '
+                                                                                     'TO_DECIMAL( \r\n'
+                                                                                     '                                              '
+                                                                                     'v_CPP_ST_TAX_GROSS_BEFORE_DEC '
+                                                                                     "|| '.' "
+                                                                                     '||     \r\n'
+                                                                                     '                                              '
+                                                                                     'v_CPP_ST_TAX_GROSS_AFTER_DEC '
+                                                                                     ', 2),\r\n'
+                                                                                     '\r\n'
+                                                                                     '                           '
+                                                                                     'NOT '
+                                                                                     'ISNULL(CPP_ST_TAX_GROSS),\r\n'
+                                                                                     '                                        '
+                                                                                     'CPP_ST_TAX_GROSS,\r\n'
+                                                                                     '\r\n'
+                                                                                     '                        '
+                                                                                     '0)'},
+                                                  'TRANSFER_IN_FICA_DED': {'source_field': 'TRANSFER_IN_FICA_DED',
+                                                                           'expression': 'TRANSFER_IN_FICA_DED'},
+                                                  'CPP_INST_AGY_PAID': {'source_field': 'CPP_INST_AGY_PAID',
+                                                                        'expression': 'CPP_INST_AGY_PAID'},
+                                                  'CPP_ON_CALL_PAY': {'source_field': 'CPP_ON_CALL_PAY',
+                                                                      'expression': 'CPP_ON_CALL_PAY'},
+                                                  'YTD_ON_CALL_PAY': {'source_field': 'YTD_ON_CALL_PAY',
+                                                                      'expression': 'YTD_ON_CALL_PAY'},
+                                                  'ADJ_ON_CALL_PAY': {'source_field': 'ADJ_ON_CALL_PAY',
+                                                                      'expression': 'ADJ_ON_CALL_PAY'},
+                                                  'CPP_ON_CALL_HRS': {'source_field': 'CPP_ON_CALL_HRS',
+                                                                      'expression': 'CPP_ON_CALL_HRS'},
+                                                  'CPP_LOCAL_DIFF': {'source_field': 'CPP_LOCAL_DIFF',
+                                                                     'expression': 'CPP_LOCAL_DIFF'},
+                                                  'INCENT_TIME_CUR_BAL': {'source_field': 'INCENT_TIME_CUR_BAL',
+                                                                          'expression': 'INCENT_TIME_CUR_BAL'},
+                                                  'T38_OT_HRS_CPP': {'source_field': 'T38_OT_HRS_CPP',
+                                                                     'expression': 'T38_OT_HRS_CPP'},
+                                                  'T38_HOL_OT_HRS_CPP': {'source_field': 'T38_HOL_OT_HRS_CPP',
+                                                                         'expression': 'T38_HOL_OT_HRS_CPP'},
+                                                  'T38_ND_HRS_CPP': {'source_field': 'T38_ND_HRS_CPP',
+                                                                     'expression': 'T38_ND_HRS_CPP'},
+                                                  'T38_ONCALL_HRS_CPP': {'source_field': 'T38_ONCALL_HRS_CPP',
+                                                                         'expression': 'T38_ONCALL_HRS_CPP'},
+                                                  'T38_SAT_DIF_HRS_CPP': {'source_field': 'T38_SAT_DIF_HRS_CPP',
+                                                                          'expression': 'T38_SAT_DIF_HRS_CPP'},
+                                                  'T38_SUN_DIF_HRS_CPP': {'source_field': 'T38_SUN_DIF_HRS_CPP',
+                                                                          'expression': 'T38_SUN_DIF_HRS_CPP'},
+                                                  'CPP_T38_ONCALL_PAY': {'source_field': 'CPP_T38_ONCALL_PAY',
+                                                                         'expression': 'CPP_T38_ONCALL_PAY'},
+                                                  'T38_OT_PAY_YTD': {'source_field': 'T38_OT_PAY_YTD',
+                                                                     'expression': 'T38_OT_PAY_YTD'},
+                                                  'T38_HOL_OT_PAY_YTD': {'source_field': 'T38_HOL_OT_PAY_YTD',
+                                                                         'expression': 'T38_HOL_OT_PAY_YTD'},
+                                                  'T38_ND_PAY_YTD': {'source_field': 'T38_ND_PAY_YTD',
+                                                                     'expression': 'T38_ND_PAY_YTD'},
+                                                  'T38_ONCALL_PAY_YTD': {'source_field': 'T38_ONCALL_PAY_YTD',
+                                                                         'expression': 'T38_ONCALL_PAY_YTD'},
+                                                  'T38_SAT_DIF_PAY_YTD': {'source_field': 'T38_SAT_DIF_PAY_YTD',
+                                                                          'expression': 'T38_SAT_DIF_PAY_YTD'},
+                                                  'T38_SUN_DIF_PAY_YTD': {'source_field': 'T38_SUN_DIF_PAY_YTD',
+                                                                          'expression': 'T38_SUN_DIF_PAY_YTD'},
+                                                  'DCS_NBR_DEBTS': {'source_field': 'DCS_NBR_DEBTS',
+                                                                    'expression': 'DCS_NBR_DEBTS'},
+                                                  'CPP_DCS_DEBT_AMT': {'source_field': 'CPP_DCS_DEBT_AMT',
+                                                                       'expression': 'CPP_DCS_DEBT_AMT'},
+                                                  'TSPA_VEST_PERIOD': {'source_field': 'TSPA_VEST_PERIOD',
+                                                                       'expression': 'TSPA_VEST_PERIOD'},
+                                                  'ALT_1_ROUTE_ID': {'source_field': 'ALT_1_ROUTE_ID',
+                                                                     'expression': 'ALT_1_ROUTE_ID'},
+                                                  'ALT_1_ROUTE_DIGIT': {'source_field': 'ALT_1_ROUTE_DIGIT',
+                                                                        'expression': 'ALT_1_ROUTE_DIGIT'},
+                                                  'ALT_2_ROUTE_ID': {'source_field': 'ALT_2_ROUTE_ID',
+                                                                     'expression': 'ALT_2_ROUTE_ID'},
+                                                  'ALT_2_ROUTE_DIGIT': {'source_field': 'ALT_2_ROUTE_DIGIT',
+                                                                        'expression': 'ALT_2_ROUTE_DIGIT'},
+                                                  'EFT_ROUTE_ID': {'source_field': 'EFT_ROUTE_ID',
+                                                                   'expression': 'EFT_ROUTE_ID'},
+                                                  'EFT_CK_DIGIT': {'source_field': 'EFT_CK_DIGIT',
+                                                                   'expression': 'EFT_CK_DIGIT'},
+                                                  'RPT_CDE': {'source_field': 'RPT_CDE',
+                                                              'expression': 'RPT_CDE'},
+                                                  'CPP_NO': {'source_field': 'CPP_NO',
+                                                             'expression': 'CPP_NO'},
+                                                  'YTD_ST_TX_1_CDE': {'source_field': 'YTD_ST_TX_1_CDE',
+                                                                      'expression': 'YTD_ST_TX_1_CDE'},
+                                                  'YTD_ST_TX_2_CDE': {'source_field': 'YTD_ST_TX_2_CDE',
+                                                                      'expression': 'YTD_ST_TX_2_CDE'},
+                                                  'YTD_ST_TX_3_CDE': {'source_field': 'YTD_ST_TX_3_CDE',
+                                                                      'expression': 'YTD_ST_TX_3_CDE'},
+                                                  'YTD_ST_TX_4_CDE': {'source_field': 'YTD_ST_TX_4_CDE',
+                                                                      'expression': 'YTD_ST_TX_4_CDE'},
+                                                  'ADJ_NO': {'source_field': 'ADJ_NO',
+                                                             'expression': 'ADJ_NO'},
+                                                  'LV_CAT_CDE': {'source_field': 'LV_CAT_CDE',
+                                                                 'expression': 'LV_CAT_CDE'},
+                                                  'ALT_4_ROUTE_ID': {'source_field': 'ALT_4_ROUTE_ID',
+                                                                     'expression': 'ALT_4_ROUTE_ID'},
+                                                  'ALT_4_ROUTE_DIGIT': {'source_field': 'ALT_4_ROUTE_DIGIT',
+                                                                        'expression': 'ALT_4_ROUTE_DIGIT'},
+                                                  'ALT_5_ROUTE_ID': {'source_field': 'ALT_5_ROUTE_ID',
+                                                                     'expression': 'ALT_5_ROUTE_ID'},
+                                                  'ALT_5_ROUTE_DIGIT': {'source_field': 'ALT_5_ROUTE_DIGIT',
+                                                                        'expression': 'ALT_5_ROUTE_DIGIT'},
+                                                  'ALT_6_ROUTE_ID': {'source_field': 'ALT_6_ROUTE_ID',
+                                                                     'expression': 'ALT_6_ROUTE_ID'},
+                                                  'ALT_6_ROUTE_DIGIT': {'source_field': 'ALT_6_ROUTE_DIGIT',
+                                                                        'expression': 'ALT_6_ROUTE_DIGIT'},
+                                                  'ALT_7_ROUTE_ID': {'source_field': 'ALT_7_ROUTE_ID',
+                                                                     'expression': 'ALT_7_ROUTE_ID'},
+                                                  'ALT_7_ROUTE_DIGIT': {'source_field': 'ALT_7_ROUTE_DIGIT',
+                                                                        'expression': 'ALT_7_ROUTE_DIGIT'},
+                                                  'ALT_8_ROUTE_ID': {'source_field': 'ALT_8_ROUTE_ID',
+                                                                     'expression': 'ALT_8_ROUTE_ID'},
+                                                  'ALT_8_ROUTE_DIGIT': {'source_field': 'ALT_8_ROUTE_DIGIT',
+                                                                        'expression': 'ALT_8_ROUTE_DIGIT'},
+                                                  'OCCUP_CDE': {'source_field': 'OCCUP_CDE',
+                                                                'expression': 'OCCUP_CDE'},
+                                                  'TK_NO': {'source_field': 'TK_NO',
+                                                            'expression': 'TK_NO'},
+                                                  'SPOC': {'source_field': 'SPOC',
+                                                           'expression': 'SPOC'},
+                                                  'DATE_BIRTH': {'source_field': 'DATE_BIRTH',
+                                                                 'expression': 'TO_DECIMAL(\r\n'
+                                                                               '\t\t'
+                                                                               'SUBSTR(v_DATE_BIRTH_CHAR_PAD, '
+                                                                               '1, 2) ||\r\n'
+                                                                               '\t\t'
+                                                                               'SUBSTR(v_DATE_BIRTH_CHAR_PAD, '
+                                                                               '3, 2) ||\r\n'
+                                                                               '\t\t'
+                                                                               'SUBSTR(v_DATE_BIRTH_CHAR_PAD, '
+                                                                               '7, 2)\r\n'
+                                                                               '\t\t, 0)'},
+                                                  'FS_DATE': {'source_field': 'FS_DATE',
+                                                              'expression': 'TO_DECIMAL(\r\n'
+                                                                            '\t\t'
+                                                                            'SUBSTR(v_FS_DATE_CHAR_PAD, '
+                                                                            '1, 2) ||\r\n'
+                                                                            '\t\t'
+                                                                            'SUBSTR(v_FS_DATE_CHAR_PAD, '
+                                                                            '3, 2) ||\r\n'
+                                                                            '\t\t'
+                                                                            'SUBSTR(v_FS_DATE_CHAR_PAD, '
+                                                                            '7, 2)\r\n'
+                                                                            '             , 0)'},
+                                                  'EOD_DATE': {'source_field': 'EOD_DATE',
+                                                               'expression': 'TO_DECIMAL(\r\n'
+                                                                             '\t\t'
+                                                                             'SUBSTR(v_EOD_DATE_CHAR_PAD, '
+                                                                             '1, 2) ||\r\n'
+                                                                             '\t\t'
+                                                                             'SUBSTR(v_EOD_DATE_CHAR_PAD, '
+                                                                             '3, 2) ||\r\n'
+                                                                             '\t\t'
+                                                                             'SUBSTR(v_EOD_DATE_CHAR_PAD, '
+                                                                             '7, 2)\r\n'
+                                                                             '             , 0)'},
+                                                  'SEP_DATE': {'source_field': 'SEP_DATE',
+                                                               'expression': 'TO_DECIMAL(\r\n'
+                                                                             '\t\t'
+                                                                             'SUBSTR(v_SEP_DATE_CHAR_PAD, '
+                                                                             '1, 2) ||\r\n'
+                                                                             '\t\t'
+                                                                             'SUBSTR(v_SEP_DATE_CHAR_PAD, '
+                                                                             '3, 2) ||\r\n'
+                                                                             '\t\t'
+                                                                             'SUBSTR(v_SEP_DATE_CHAR_PAD, '
+                                                                             '7, 2)\r\n'
+                                                                             '            , 0)'},
+                                                  'PSI_START_DATE': {'source_field': 'PSI_START_DATE',
+                                                                     'expression': 'TO_DECIMAL(\r\n'
+                                                                                   '\t\t'
+                                                                                   'SUBSTR(v_PSI_START_DATE_CHAR_PAD, '
+                                                                                   '1, 2) ||\r\n'
+                                                                                   '\t\t'
+                                                                                   'SUBSTR(v_PSI_START_DATE_CHAR_PAD, '
+                                                                                   '3, 2) ||\r\n'
+                                                                                   '\t\t'
+                                                                                   'SUBSTR(v_PSI_START_DATE_CHAR_PAD, '
+                                                                                   '7, 2)\r\n'
+                                                                                   '             , '
+                                                                                   '0)'},
+                                                  'CAR_SERV_DTE': {'source_field': 'CAR_SERV_DTE',
+                                                                   'expression': 'TO_DECIMAL(\r\n'
+                                                                                 '\t\t'
+                                                                                 'SUBSTR(v_CAR_SERV_DTE_CHAR_PAD, '
+                                                                                 '9, 2)   ||\r\n'
+                                                                                 '\t\t'
+                                                                                 'SUBSTR(v_CAR_SERV_DTE_CHAR_PAD, '
+                                                                                 '11, 2) ||\r\n'
+                                                                                 '\t\t'
+                                                                                 'SUBSTR(v_CAR_SERV_DTE_CHAR_PAD, '
+                                                                                 '15, 2)\r\n'
+                                                                                 '\t      , 0)'},
+                                                  'PROB_DTE': {'source_field': 'PROB_DTE',
+                                                               'expression': 'TO_DECIMAL(\r\n'
+                                                                             '\t\t'
+                                                                             'SUBSTR(v_PROB_DTE_CHAR_PAD, '
+                                                                             '1, 2) ||\r\n'
+                                                                             '\t\t'
+                                                                             'SUBSTR(v_PROB_DTE_CHAR_PAD, '
+                                                                             '3, 2) ||\r\n'
+                                                                             '\t\t'
+                                                                             'SUBSTR(v_PROB_DTE_CHAR_PAD, '
+                                                                             '7, 2),\r\n'
+                                                                             '             0)'},
+                                                  'BASE_HRS': {'source_field': 'BASE_HRS',
+                                                               'expression': 'BASE_HRS'},
+                                                  'ANNUAL_SAL': {'source_field': 'ANNUAL_SAL',
+                                                                 'expression': 'ANNUAL_SAL'},
+                                                  'HRLY_RATE': {'source_field': 'HRLY_RATE',
+                                                                'expression': 'HRLY_RATE'},
+                                                  'OT_RATE': {'source_field': 'OT_RATE',
+                                                              'expression': 'OT_RATE'},
+                                                  'SEV_PAY_AMT': {'source_field': 'SEV_PAY_AMT',
+                                                                  'expression': 'SEV_PAY_AMT'},
+                                                  'FED_OPT_TAX_DED': {'source_field': 'FED_OPT_TAX_DED',
+                                                                      'expression': 'FED_OPT_TAX_DED'},
+                                                  'ST_TAX_EXEMP': {'source_field': 'ST_TAX_EXEMP',
+                                                                   'expression': 'ST_TAX_EXEMP'},
+                                                  'ST_TAX_OPT_DED': {'source_field': 'ST_TAX_OPT_DED',
+                                                                     'expression': 'ST_TAX_OPT_DED'},
+                                                  'HLTH_DED': {'source_field': 'HLTH_DED',
+                                                               'expression': 'HLTH_DED'},
+                                                  'HLTH_GOVT_SHARE': {'source_field': 'HLTH_GOVT_SHARE',
+                                                                      'expression': 'HLTH_GOVT_SHARE'},
+                                                  'UNION_DED': {'source_field': 'UNION_DED',
+                                                                'expression': 'UNION_DED'},
+                                                  'FERS_BAL_FWD': {'source_field': 'FERS_BAL_FWD',
+                                                                   'expression': 'FERS_BAL_FWD'},
+                                                  'TSPA_STATUS_CODE_DTE': {'source_field': 'TSPA_STATUS_CODE_DTE',
+                                                                           'expression': 'TO_DECIMAL(\r\n'
+                                                                                         '\t\t'
+                                                                                         'SUBSTR(v_TSPA_STATUS_CODE_DTE_CHAR_PAD, '
+                                                                                         '1, 2) '
+                                                                                         '||\r\n'
+                                                                                         '\t\t'
+                                                                                         'SUBSTR(v_TSPA_STATUS_CODE_DTE_CHAR_PAD, '
+                                                                                         '3, 2) '
+                                                                                         '||\r\n'
+                                                                                         '\t\t'
+                                                                                         'SUBSTR(v_TSPA_STATUS_CODE_DTE_CHAR_PAD, '
+                                                                                         '7, 2)\r\n'
+                                                                                         '             '
+                                                                                         ', 0)'},
+                                                  'TSPA_SCD': {'source_field': 'TSPA_SCD',
+                                                               'expression': 'TO_DECIMAL(\r\n'
+                                                                             '\t\t'
+                                                                             'SUBSTR(v_TSPA_SCD_CHAR_PAD, '
+                                                                             '1, 2) ||\r\n'
+                                                                             '\t\t'
+                                                                             'SUBSTR(v_TSPA_SCD_CHAR_PAD, '
+                                                                             '3, 2) ||\r\n'
+                                                                             '\t\t'
+                                                                             'SUBSTR(v_TSPA_SCD_CHAR_PAD, '
+                                                                             '7, 2)\r\n'
+                                                                             '             , 0)'},
+                                                  'PCA_BIWEEK_AMT': {'source_field': 'PCA_BIWEEK_AMT',
+                                                                     'expression': 'PCA_BIWEEK_AMT'},
+                                                  'REEMP_ANU_HR_RTE': {'source_field': 'REEMP_ANU_HR_RTE',
+                                                                       'expression': 'REEMP_ANU_HR_RTE'},
+                                                  'CPP_BASE_PAY': {'source_field': 'CPP_BASE_PAY',
+                                                                   'expression': 'CPP_BASE_PAY'},
+                                                  'CPP_OT_PAY': {'source_field': 'CPP_OT_PAY',
+                                                                 'expression': 'CPP_OT_PAY'},
+                                                  'CPP_ND_PAY': {'source_field': 'CPP_ND_PAY',
+                                                                 'expression': 'CPP_ND_PAY'},
+                                                  'CPP_SD_PAY': {'source_field': 'CPP_SD_PAY',
+                                                                 'expression': 'CPP_SD_PAY'},
+                                                  'CPP_HOL_PAY': {'source_field': 'CPP_HOL_PAY',
+                                                                  'expression': 'CPP_HOL_PAY'},
+                                                  'CPP_PD_PAY': {'source_field': 'CPP_PD_PAY',
+                                                                 'expression': 'CPP_PD_PAY'},
+                                                  'CPP_COLA_PAY': {'source_field': 'CPP_COLA_PAY',
+                                                                   'expression': 'CPP_COLA_PAY'},
+                                                  'CPP_UNIF_ALLOW': {'source_field': 'CPP_UNIF_ALLOW',
+                                                                     'expression': 'CPP_UNIF_ALLOW'},
+                                                  'CPP_SEV_PAY': {'source_field': 'CPP_SEV_PAY',
+                                                                  'expression': 'CPP_SEV_PAY'},
+                                                  'CPP_CASH_AWARD': {'source_field': 'CPP_CASH_AWARD',
+                                                                     'expression': 'CPP_CASH_AWARD'},
+                                                  'CPP_OTHER_PAY': {'source_field': 'CPP_OTHER_PAY',
+                                                                    'expression': 'CPP_OTHER_PAY'},
+                                                  'CPP_GROSS_PAY': {'source_field': 'CPP_GROSS_PAY',
+                                                                    'expression': 'CPP_GROSS_PAY'},
+                                                  'CPP_PAY_NS_FWIT': {'source_field': 'CPP_PAY_NS_FWIT',
+                                                                      'expression': 'CPP_PAY_NS_FWIT'},
+                                                  'CPP_FED_WITH_DED': {'source_field': 'CPP_FED_WITH_DED',
+                                                                       'expression': 'CPP_FED_WITH_DED'},
+                                                  'CPP_PAY_S_FEDTX': {'source_field': 'CPP_PAY_S_FEDTX',
+                                                                      'expression': 'CPP_PAY_S_FEDTX'},
+                                                  'CPP_CSR_DED': {'source_field': 'CPP_CSR_DED',
+                                                                  'expression': 'CPP_CSR_DED'},
+                                                  'CPP_CSR_EMPLR': {'source_field': 'CPP_CSR_EMPLR',
+                                                                    'expression': 'CPP_CSR_EMPLR'},
+                                                  'CPP_PAY_S_CSR': {'source_field': 'CPP_PAY_S_CSR',
+                                                                    'expression': 'CPP_PAY_S_CSR'},
+                                                  'CPP_FSADC_DED': {'source_field': 'CPP_FSADC_DED',
+                                                                    'expression': 'CPP_FSADC_DED'},
+                                                  'YTD_FSADC_DED': {'source_field': 'YTD_FSADC_DED',
+                                                                    'expression': 'YTD_FSADC_DED'},
+                                                  'ADJ_FSADC_DED': {'source_field': 'ADJ_FSADC_DED',
+                                                                    'expression': 'ADJ_FSADC_DED'},
+                                                  'CPP_TSP_OVER50': {'source_field': 'CPP_TSP_OVER50',
+                                                                     'expression': 'CPP_TSP_OVER50'},
+                                                  'ADJ_TSP_OVER50': {'source_field': 'ADJ_TSP_OVER50',
+                                                                     'expression': 'ADJ_TSP_OVER50'},
+                                                  'YTD_TSP_OVER50': {'source_field': 'YTD_TSP_OVER50',
+                                                                     'expression': 'YTD_TSP_OVER50'},
+                                                  'CPP_ALT_5_DED': {'source_field': 'CPP_ALT_5_DED',
+                                                                    'expression': 'CPP_ALT_5_DED'},
+                                                  'CPP_ALT_6_DED': {'source_field': 'CPP_ALT_6_DED',
+                                                                    'expression': 'CPP_ALT_6_DED'},
+                                                  'CPP_ALT_7_DED': {'source_field': 'CPP_ALT_7_DED',
+                                                                    'expression': 'CPP_ALT_7_DED'},
+                                                  'CPP_ALT_8_DED': {'source_field': 'CPP_ALT_8_DED',
+                                                                    'expression': 'CPP_ALT_8_DED'},
+                                                  'TVL_COMP_BEGIN_BAL': {'source_field': 'TVL_COMP_BEGIN_BAL',
+                                                                         'expression': 'TVL_COMP_BEGIN_BAL'},
+                                                  'TVL_COMP_END_BAL': {'source_field': 'TVL_COMP_END_BAL',
+                                                                       'expression': 'TVL_COMP_END_BAL'},
+                                                  'TVL_COMP_USED_YTD': {'source_field': 'TVL_COMP_USED_YTD',
+                                                                        'expression': 'TVL_COMP_USED_YTD'},
+                                                  'TVL_COMP_FORFEITED': {'source_field': 'TVL_COMP_FORFEITED',
+                                                                         'expression': 'TVL_COMP_FORFEITED'},
+                                                  'VIS_DENT_1_CPP': {'source_field': 'VIS_DENT_1_CPP',
+                                                                     'expression': 'VIS_DENT_1_CPP'},
+                                                  'VIS_DENT_1_YTD': {'source_field': 'VIS_DENT_1_YTD',
+                                                                     'expression': 'VIS_DENT_1_YTD'},
+                                                  'VIS_DENT_2_CPP': {'source_field': 'VIS_DENT_2_CPP',
+                                                                     'expression': 'VIS_DENT_2_CPP'},
+                                                  'VIS_DENT_2_YTD': {'source_field': 'VIS_DENT_2_YTD',
+                                                                     'expression': 'VIS_DENT_2_YTD'},
+                                                  'VIS_DENT_3_CPP': {'source_field': 'VIS_DENT_3_CPP',
+                                                                     'expression': 'VIS_DENT_3_CPP'},
+                                                  'VIS_DENT_3_YTD': {'source_field': 'VIS_DENT_3_YTD',
+                                                                     'expression': 'VIS_DENT_3_YTD'},
+                                                  'FED_RETIRE_1': {'source_field': 'FED_RETIRE_1',
+                                                                   'expression': 'SUBSTR(FED_RETIRE_CDE, '
+                                                                                 '1, 1)'},
+                                                  'FED_RETIRE_2': {'source_field': 'FED_RETIRE_2',
+                                                                   'expression': 'SUBSTR(FED_RETIRE_CDE, '
+                                                                                 '2, 1)'},
+                                                  'FILLER_1': {'source_field': 'FIR_NAME_3_11',
+                                                               'expression': 'FIR_NAME_3_11'},
+                                                  'SOC_SEC_NO': {'source_field': 'SOC_SEC_NO',
+                                                                 'expression': 'SOC_SEC_NO'},
+                                                  'FIR_NAME_1': {'source_field': 'FIR_NAME_1',
+                                                                 'expression': 'FIR_NAME_1'},
+                                                  'CODE_CONSL': {'source_field': 'CODE_CONSL',
+                                                                 'expression': 'CODE_CONSL'},
+                                                  'MID_INIT': {'source_field': 'MID_INIT',
+                                                               'expression': 'MID_INIT'},
+                                                  'SURNAME_3': {'source_field': 'SURNAME_3',
+                                                                'expression': 'SURNAME_3'},
+                                                  'SURNAME_OTHER': {'source_field': 'SURNAME_OTHER',
+                                                                    'expression': 'SURNAME_OTHER'},
+                                                  'ST_CONT_LOC': {'source_field': 'ST_CONT_LOC',
+                                                                  'expression': 'ST_CONT_LOC'},
+                                                  'CITY_LOC': {'source_field': 'CITY_LOC',
+                                                               'expression': 'CITY_LOC'},
+                                                  'CTY_CTRY_LOC': {'source_field': 'CTY_CTRY_LOC',
+                                                                   'expression': 'CTY_CTRY_LOC'},
+                                                  'CAN_FY': {'source_field': 'CAN_FY',
+                                                             'expression': 'CAN_FY'},
+                                                  'CAN_AGCY': {'source_field': 'CAN_AGCY',
+                                                               'expression': 'CAN_AGCY'},
+                                                  'CAN_AP': {'source_field': 'CAN_AP',
+                                                             'expression': 'CAN_AP'},
+                                                  'CAN_AGCY_ACCT_CDE': {'source_field': 'CAN_AGCY_ACCT_CDE',
+                                                                        'expression': 'CAN_AGCY_ACCT_CDE'},
+                                                  'ORG_CDE': {'source_field': 'ORG_CDE',
+                                                              'expression': 'ORG_CDE'},
+                                                  'SEX_CDE': {'source_field': 'SEX_CDE',
+                                                              'expression': 'SEX_CDE'},
+                                                  'VET_PREF_CDE': {'source_field': 'VET_PREF_CDE',
+                                                                   'expression': 'VET_PREF_CDE'},
+                                                  'TENURE_CDE': {'source_field': 'TENURE_CDE',
+                                                                 'expression': 'TENURE_CDE'},
+                                                  'PERM_TEMP_POS_CDE': {'source_field': 'PERM_TEMP_POS_CDE',
+                                                                        'expression': 'PERM_TEMP_POS_CDE'},
+                                                  'FT_PT_INTER_POS_CDE': {'source_field': 'FT_PT_INTER_POS_CDE',
+                                                                          'expression': 'FT_PT_INTER_POS_CDE'},
+                                                  'CITIZEN_CDE': {'source_field': 'CITIZEN_CDE',
+                                                                  'expression': 'CITIZEN_CDE'},
+                                                  'TYPE_APPT_CDE': {'source_field': 'TYPE_APPT_CDE',
+                                                                    'expression': 'TYPE_APPT_CDE'},
+                                                  'PERS_NOA': {'source_field': 'PERS_NOA',
+                                                               'expression': 'PERS_NOA'},
+                                                  'SEP_CDE': {'source_field': 'SEP_CDE',
+                                                              'expression': 'SEP_CDE'},
+                                                  'CEILING_EN_CDE': {'source_field': 'CEILING_EN_CDE',
+                                                                     'expression': 'CEILING_EN_CDE'},
+                                                  'FUNC_CDE': {'source_field': 'FUNC_CDE',
+                                                               'expression': 'FUNC_CDE'},
+                                                  'PAY_BASIS': {'source_field': 'PAY_BASIS',
+                                                                'expression': 'PAY_BASIS'},
+                                                  'SPO_TERM_ID': {'source_field': 'SPO_TERM_ID',
+                                                                  'expression': 'SPO_TERM_ID'},
+                                                  'POSITION_1': {'source_field': 'POSITION_1',
+                                                                 'expression': 'POSITION_1'},
+                                                  'POSITION_2': {'source_field': 'POSITION_2',
+                                                                 'expression': 'POSITION_2'},
+                                                  'GRADE': {'source_field': 'GRADE',
+                                                            'expression': 'GRADE'},
+                                                  'YTD_TSPF_GBADIST': {'source_field': 'DEFAULT_NUM_2',
+                                                                       'expression': '0'},
+                                                  'YTD_TSPF_EADIST': {'source_field': 'DEFAULT_NUM_2',
+                                                                      'expression': '0'},
+                                                  'YTD_TSPF_GMADIST': {'source_field': 'DEFAULT_NUM_2',
+                                                                       'expression': '0'},
+                                                  'YTD_TSPC_GBADIST': {'source_field': 'DEFAULT_NUM_2',
+                                                                       'expression': '0'},
+                                                  'YTD_TSPC_EADIST': {'source_field': 'DEFAULT_NUM_2',
+                                                                      'expression': '0'}}},
                       'OIG': {'target_layout': ({'name': 'SKFIR_NAME_1',
                                                  'datatype': 'CHAR',
                                                  'position': 1,
@@ -15180,7 +18790,761 @@ _EXTRACTED = {'CPM_SOURCE_LAYOUT': ({'name': 'PP_END_YEAR',
                                               {'transformation': 'exp_Convert',
                                                'field': 'o_SKBASE_HRS',
                                                'port_type': 'OUTPUT',
-                                               'expression': 'ABS(TRUNC(BASE_HRS))'})}}}
+                                               'expression': 'ABS(TRUNC(BASE_HRS))'}),
+                              'target_bindings': {'SKLOCAL_PCENT_RATE_DEC': {'source_field': 'SKLOCAL_PCENT_RATE_DEC',
+                                                                             'expression': 'ABS(LOCAL_PCENT_RATE) '
+                                                                                           '- '
+                                                                                           'v_SKLOCAL_PCENT_RATE_INT'},
+                                                  'SKLOCAL_PCENT_RATE_SIGN': {'source_field': 'SKLOCAL_PCENT_RATE_SIGN',
+                                                                              'expression': 'IIF(SIGN(LOCAL_PCENT_RATE)  '
+                                                                                            '= '
+                                                                                            '-1,\r\n'
+                                                                                            '             '
+                                                                                            "'-', \r\n"
+                                                                                            '             '
+                                                                                            "'+')"},
+                                                  'SKCPP_LOCAL_DIFF_INT': {'source_field': 'SKCPP_LOCAL_DIFF_INT',
+                                                                           'expression': 'ABS(TRUNC(CPP_LOCAL_DIFF))'},
+                                                  'SKCPP_LOCAL_DIFF_PT': {'source_field': 'SKCPP_LOCAL_DIFF_PT',
+                                                                          'expression': "'.'"},
+                                                  'SKCPP_LOCAL_DIFF_DEC': {'source_field': 'SKCPP_LOCAL_DIFF_DEC',
+                                                                           'expression': 'ABS(CPP_LOCAL_DIFF) '
+                                                                                         '- '
+                                                                                         'v_SKCPP_LOCAL_DIFF_INT'},
+                                                  'SKCPP_LOCAL_DIFF_SIGN': {'source_field': 'SKCPP_LOCAL_DIFF_SIGN',
+                                                                            'expression': 'IIF(SIGN(CPP_LOCAL_DIFF)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'SKYTD_LOCAL_DIFF_PT': {'source_field': 'SKYTD_LOCAL_DIFF_PT',
+                                                                          'expression': "'.'"},
+                                                  'SKYTD_LOCAL_DIFF_SIGN': {'source_field': 'SKYTD_LOCAL_DIFF_SIGN',
+                                                                            'expression': "'+'"},
+                                                  'SKFERS_BAL_FWD_INT': {'source_field': 'SKFERS_BAL_FWD_INT',
+                                                                         'expression': 'ABS(TRUNC(FERS_BAL_FWD))'},
+                                                  'SKFERS_BAL_FWD_PT': {'source_field': 'SKFERS_BAL_FWD_PT',
+                                                                        'expression': "'.'"},
+                                                  'SKFERS_BAL_FWD_DEC': {'source_field': 'SKFERS_BAL_FWD_DEC',
+                                                                         'expression': 'ABS(FERS_BAL_FWD) '
+                                                                                       '- '
+                                                                                       'v_SKFERS_BAL_FWD_INT'},
+                                                  'SKFIR_NAME_1': {'source_field': 'FIR_NAME_1',
+                                                                   'expression': 'FIR_NAME_1'},
+                                                  'SKCODE_CONSL': {'source_field': 'CODE_CONSL',
+                                                                   'expression': 'CODE_CONSL'},
+                                                  'SKFIR_NAME_3_11': {'source_field': 'FIR_NAME_3_11',
+                                                                      'expression': 'FIR_NAME_3_11'},
+                                                  'SKMID_INIT': {'source_field': 'MID_INIT',
+                                                                 'expression': 'MID_INIT'},
+                                                  'SKSURNAME_3': {'source_field': 'SURNAME_3',
+                                                                  'expression': 'SURNAME_3'},
+                                                  'SKSURNAME_OTHER': {'source_field': 'SURNAME_OTHER',
+                                                                      'expression': 'SURNAME_OTHER'},
+                                                  'SKSOC_SEC_NO': {'source_field': 'SOC_SEC_NO',
+                                                                   'expression': 'SOC_SEC_NO'},
+                                                  'SKOCCUP_CDE': {'source_field': 'OCCUP_CDE',
+                                                                  'expression': 'OCCUP_CDE'},
+                                                  'SKST_CONT_LOC': {'source_field': 'ST_CONT_LOC',
+                                                                    'expression': 'ST_CONT_LOC'},
+                                                  'SKCITY_LOC': {'source_field': 'CITY_LOC',
+                                                                 'expression': 'CITY_LOC'},
+                                                  'SKCTY_CTRY_LOC': {'source_field': 'CTY_CTRY_LOC',
+                                                                     'expression': 'CTY_CTRY_LOC'},
+                                                  'SKTK_NO': {'source_field': 'TK_NO',
+                                                              'expression': 'TK_NO'},
+                                                  'SKCAN_FY': {'source_field': 'CAN_FY',
+                                                               'expression': 'CAN_FY'},
+                                                  'SKCAN_AGCY': {'source_field': 'CAN_AGCY',
+                                                                 'expression': 'CAN_AGCY'},
+                                                  'SKCAN_AP': {'source_field': 'CAN_AP',
+                                                               'expression': 'CAN_AP'},
+                                                  'SKCAN_AGCY_ACCT_CDE': {'source_field': 'CAN_AGCY_ACCT_CDE',
+                                                                          'expression': 'CAN_AGCY_ACCT_CDE'},
+                                                  'SKORG_CDE': {'source_field': 'ORG_CDE',
+                                                                'expression': 'ORG_P01 || ORG_P2 '
+                                                                              '|| ORG_P3 || ORG_P4 '
+                                                                              '|| ORG_P5 || ORG_P6 '
+                                                                              '|| ORG_P7 || ORG_P8 '
+                                                                              '|| ORG_P9 || ORG_PX '
+                                                                              '|| ORG_P11'},
+                                                  'SKVET_PREF_CDE': {'source_field': 'VET_PREF_CDE',
+                                                                     'expression': 'VET_PREF_CDE'},
+                                                  'SKTENURE_CDE': {'source_field': 'TENURE_CDE',
+                                                                   'expression': 'TENURE_CDE'},
+                                                  'SKPERM_TEMP_POS_CDE': {'source_field': 'PERM_TEMP_POS_CDE',
+                                                                          'expression': 'PERM_TEMP_POS_CDE'},
+                                                  'SKFT_PT_INTER_POS_CDE': {'source_field': 'FT_PT_INTER_POS_CDE',
+                                                                            'expression': 'FT_PT_INTER_POS_CDE'},
+                                                  'SKCITIZEN_CDE': {'source_field': 'CITIZEN_CDE',
+                                                                    'expression': 'CITIZEN_CDE'},
+                                                  'SKTYPE_APPT_CDE': {'source_field': 'TYPE_APPT_CDE',
+                                                                      'expression': 'TYPE_APPT_CDE'},
+                                                  'SKDATE_BIRTH': {'source_field': 'DATE_BIRTH',
+                                                                   'expression': 'DATE_BIRTH'},
+                                                  'SKFS_DATE': {'source_field': 'FS_DATE',
+                                                                'expression': 'FS_DATE'},
+                                                  'SKEOD_DATE': {'source_field': 'EOD_DATE',
+                                                                 'expression': 'EOD_DATE'},
+                                                  'SKSEP_DATE': {'source_field': 'SEP_DATE',
+                                                                 'expression': 'SEP_DATE'},
+                                                  'SKPERS_NOA': {'source_field': 'PERS_NOA',
+                                                                 'expression': 'PERS_NOA'},
+                                                  'SKPSI_START_DATE': {'source_field': 'PSI_START_DATE',
+                                                                       'expression': 'PSI_START_DATE'},
+                                                  'SKRSSDP_PT': {'source_field': 'SKRSSDP_PT',
+                                                                 'expression': "'.'"},
+                                                  'SKCEILING_EN_CDE': {'source_field': 'CEILING_EN_CDE',
+                                                                       'expression': 'CEILING_EN_CDE'},
+                                                  'SKSUPV_CDE': {'source_field': 'SUPV_CDE',
+                                                                 'expression': 'SUPV_CDE'},
+                                                  'SKPAY_BASIS': {'source_field': 'PAY_BASIS',
+                                                                  'expression': 'PAY_BASIS'},
+                                                  'SKPROB_DTE': {'source_field': 'PROB_DTE',
+                                                                 'expression': 'PROB_DTE'},
+                                                  'SKPOSITION_1': {'source_field': 'POSITION_1',
+                                                                   'expression': 'POSITION_1'},
+                                                  'SKPOSITION_2': {'source_field': 'POSITION_2',
+                                                                   'expression': 'POSITION_2'},
+                                                  'SKGRADE': {'source_field': 'GRADE',
+                                                              'expression': 'GRADE'},
+                                                  'SKSTEP': {'source_field': 'STEP',
+                                                             'expression': 'STEP'},
+                                                  'SKBASE_HRS': {'source_field': 'SKBASE_HRS',
+                                                                 'expression': 'ABS(TRUNC(BASE_HRS))'},
+                                                  'SKANNUAL_SAL': {'source_field': 'ANNUAL_SAL',
+                                                                   'expression': 'ANNUAL_SAL'},
+                                                  'SKHRLY_RATE_INT': {'source_field': 'SKHRLY_RATE_INT',
+                                                                      'expression': 'TRUNC(ABS(HRLY_RATE))'},
+                                                  'SKHRLY_RATE_PT': {'source_field': 'SKHRLY_RATE_PT',
+                                                                     'expression': "'.'"},
+                                                  'SKHRLY_RATE_DEC': {'source_field': 'SKHRLY_RATE_DEC',
+                                                                      'expression': 'ABS(HRLY_RATE) '
+                                                                                    '- '
+                                                                                    'v_SKHRLY_RATE_INT'},
+                                                  'SKHRLY_RATE_PAPER_PT': {'source_field': 'SKHRLY_RATE_PAPER_PT',
+                                                                           'expression': "'.'"},
+                                                  'SKOT_RATE_INT': {'source_field': 'SKOT_RATE_INT',
+                                                                    'expression': 'TRUNC(ABS(OT_RATE))'},
+                                                  'SKOT_RATE_PT': {'source_field': 'SKOT_RATE_PT',
+                                                                   'expression': "'.'"},
+                                                  'SKOT_RATE_DEC': {'source_field': 'SKOT_RATE_DEC',
+                                                                    'expression': 'ABS(OT_RATE) - '
+                                                                                  'v_SKOT_RATE_INT'},
+                                                  'SKCOLA_PCT_PT': {'source_field': 'SKCOLA_PCT_PT',
+                                                                    'expression': "'.'"},
+                                                  'SKREEMP_ANN_CDE': {'source_field': 'REEMP_ANN_CDE',
+                                                                      'expression': 'REEMP_ANN_CDE'},
+                                                  'SKCPP_NO': {'source_field': 'CPP_NO',
+                                                               'expression': 'CPP_NO'},
+                                                  'SKCPP_OT_PAY_INT': {'source_field': 'SKCPP_OT_PAY_INT',
+                                                                       'expression': 'TRUNC(ABS(CPP_OT_PAY))'},
+                                                  'SKCPP_OT_PAY_PT': {'source_field': 'SKCPP_OT_PAY_PT',
+                                                                      'expression': "'.'"},
+                                                  'SKCPP_OT_PAY_DEC': {'source_field': 'SKCPP_OT_PAY_DEC',
+                                                                       'expression': 'ABS(CPP_OT_PAY) '
+                                                                                     '- '
+                                                                                     'v_SKCPP_OT_PAY_INT'},
+                                                  'SKCPP_OT_PAY_SIGN': {'source_field': 'SKCPP_OT_PAY_SIGN',
+                                                                        'expression': 'IIF(SIGN(CPP_OT_PAY)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'SKCPP_HOL_PAY_INT': {'source_field': 'SKCPP_HOL_PAY_INT',
+                                                                        'expression': 'ABS(TRUNC(CPP_HOL_PAY))'},
+                                                  'SKCPP_HOL_PAY_PT': {'source_field': 'SKCPP_HOL_PAY_PT',
+                                                                       'expression': "'.'"},
+                                                  'SKCPP_HOL_PAY_DEC': {'source_field': 'SKCPP_HOL_PAY_DEC',
+                                                                        'expression': 'ABS(CPP_HOL_PAY) '
+                                                                                      '- '
+                                                                                      'v_SKCPP_HOL_PAY_INT'},
+                                                  'SKCPP_HOL_PAY_SIGN': {'source_field': 'SKCPP_HOL_PAY_SIGN',
+                                                                         'expression': 'IIF(SIGN(CPP_HOL_PAY)  '
+                                                                                       '= -1,\r\n'
+                                                                                       '             '
+                                                                                       "'-', \r\n"
+                                                                                       '             '
+                                                                                       "'+')"},
+                                                  'SKCPP_COLA_PAY_INT': {'source_field': 'SKCPP_COLA_PAY_INT',
+                                                                         'expression': 'TRUNC(ABS(CPP_COLA_PAY))'},
+                                                  'SKCPP_COLA_PAY_PT': {'source_field': 'SKCPP_COLA_PAY_PT',
+                                                                        'expression': "'.'"},
+                                                  'SKCPP_COLA_PAY_DEC': {'source_field': 'SKCPP_COLA_PAY_DEC',
+                                                                         'expression': 'ABS(CPP_COLA_PAY) '
+                                                                                       '- '
+                                                                                       'v_SKCPP_COLA_PAY_INT'},
+                                                  'SKCPP_COLA_PAY_SIGN': {'source_field': 'SKCPP_COLA_PAY_SIGN',
+                                                                          'expression': 'IIF(SIGN(CPP_COLA_PAY)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'SKCPP_SEV_PAY_INT': {'source_field': 'SKCPP_SEV_PAY_INT',
+                                                                        'expression': 'TRUNC(ABS(CPP_SEV_PAY))'},
+                                                  'SKCPP_SEV_PAY_PT': {'source_field': 'SKCPP_SEV_PAY_PT',
+                                                                       'expression': "'.'"},
+                                                  'SKCPP_SEV_PAY_DEC': {'source_field': 'SKCPP_SEV_PAY_DEC',
+                                                                        'expression': 'ABS(CPP_SEV_PAY) '
+                                                                                      '- '
+                                                                                      'v_SKCPP_SEV_PAY_INT'},
+                                                  'SKCPP_SEV_PAY_SIGN': {'source_field': 'SKCPP_SEV_PAY_SIGN',
+                                                                         'expression': 'IIF(SIGN(CPP_SEV_PAY)  '
+                                                                                       '= -1,\r\n'
+                                                                                       '             '
+                                                                                       "'-', \r\n"
+                                                                                       '             '
+                                                                                       "'+')"},
+                                                  'SKCPP_CASH_AWARD_INT': {'source_field': 'SKCPP_CASH_AWARD_INT',
+                                                                           'expression': 'TRUNC(ABS(CPP_CASH_AWARD))'},
+                                                  'SKCPP_CASH_AWARD_PT': {'source_field': 'SKCPP_CASH_AWARD_PT',
+                                                                          'expression': "'.'"},
+                                                  'SKCPP_CASH_AWARD_DEC': {'source_field': 'SKCPP_CASH_AWARD_DEC',
+                                                                           'expression': 'ABS(CPP_CASH_AWARD) '
+                                                                                         '- '
+                                                                                         'v_SKCPP_CASH_AWARD_INT'},
+                                                  'SKCPP_CASH_AWARD_SIGN': {'source_field': 'SKCPP_CASH_AWARD_SIGN',
+                                                                            'expression': 'IIF(SIGN(CPP_CASH_AWARD)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'SKCPP_MP_CASH_AWARD_PT': {'source_field': 'SKCPP_MP_CASH_AWARD_PT',
+                                                                             'expression': "'.'"},
+                                                  'SKCPP_MP_CASH_AWARD_SIGN': {'source_field': 'SKCPP_MP_CASH_AWARD_SIGN',
+                                                                               'expression': "'+'"},
+                                                  'SKCPP_LUMPSUM_LVPY_INT': {'source_field': 'SKCPP_LUMPSUM_LVPY_INT',
+                                                                             'expression': 'ABS(TRUNC(CPP_LUMPSUM_LVPY))'},
+                                                  'SKCPP_LUMPSUM_LVPY_PT': {'source_field': 'SKCPP_LUMPSUM_LVPY_PT',
+                                                                            'expression': "'.'"},
+                                                  'SKCPP_LUMPSUM_LVPY_DEC': {'source_field': 'SKCPP_LUMPSUM_LVPY_DEC',
+                                                                             'expression': 'ABS(CPP_LUMPSUM_LVPY) '
+                                                                                           '- '
+                                                                                           'v_SKCPP_LUMPSUM_LVPY_INT'},
+                                                  'SKCPP_LUMPSUM_LVPY_SIGN': {'source_field': 'SKCPP_LUMPSUM_LVPY_SIGN',
+                                                                              'expression': 'IIF(SIGN(CPP_LUMPSUM_LVPY)  '
+                                                                                            '= '
+                                                                                            '-1,\r\n'
+                                                                                            '             '
+                                                                                            "'-', \r\n"
+                                                                                            '             '
+                                                                                            "'+')"},
+                                                  'SKCPP_GROSS_PAY_INT': {'source_field': 'SKCPP_GROSS_PAY_INT',
+                                                                          'expression': 'ABS(TRUNC(CPP_GROSS_PAY))'},
+                                                  'SKCPP_GROSS_PAY_PT': {'source_field': 'SKCPP_GROSS_PAY_PT',
+                                                                         'expression': "'.'"},
+                                                  'SKCPP_GROSS_PAY_DEC': {'source_field': 'SKCPP_GROSS_PAY_DEC',
+                                                                          'expression': 'ABS(CPP_GROSS_PAY) '
+                                                                                        '- '
+                                                                                        'v_SKCPP_GROSS_PAY_INT'},
+                                                  'SKCPP_GROSS_PAY_SIGN': {'source_field': 'SKCPP_GROSS_PAY_SIGN',
+                                                                           'expression': 'IIF(SIGN(CPP_GROSS_PAY)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'SKCPP_CSR_EMPLR_SIGN': {'source_field': 'SKCPP_CSR_EMPLR_SIGN',
+                                                                           'expression': 'IIF(SIGN(CPP_CSR_EMPLR)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'SKCPP_CSR_EMPLR_INT': {'source_field': 'SKCPP_CSR_EMPLR_INT',
+                                                                          'expression': 'ABS(TRUNC(CPP_CSR_EMPLR))'},
+                                                  'SKCPP_CSR_EMPLR_PT': {'source_field': 'SKCPP_CSR_EMPLR_PT',
+                                                                         'expression': "'.'"},
+                                                  'SKCPP_CSR_EMPLR_DEC': {'source_field': 'SKCPP_CSR_EMPLR_DEC',
+                                                                          'expression': 'ABS(CPP_CSR_EMPLR) '
+                                                                                        '- '
+                                                                                        'v_SKCPP_CSR_EMPLR_INT'},
+                                                  'SKCPP_FICA_EMPLR_INT': {'source_field': 'SKCPP_FICA_EMPLR_INT',
+                                                                           'expression': 'ABS(TRUNC(CPP_FICA_EMPLR))'},
+                                                  'SKCPP_FICA_EMPLR_PT': {'source_field': 'SKCPP_FICA_EMPLR_PT',
+                                                                          'expression': "'.'"},
+                                                  'SKCPP_FICA_EMPLR_DEC': {'source_field': 'SKCPP_FICA_EMPLR_DEC',
+                                                                           'expression': 'ABS(CPP_FICA_EMPLR) '
+                                                                                         '- '
+                                                                                         'v_SKCPP_FICA_EMPLR_INT'},
+                                                  'SKCPP_FICA_EMPLR_SIGN': {'source_field': 'SKCPP_FICA_EMPLR_SIGN',
+                                                                            'expression': 'IIF(SIGN(CPP_FICA_EMPLR)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'SKCPP_MEDC_EMPLR_INT': {'source_field': 'SKCPP_MEDC_EMPLR_INT',
+                                                                           'expression': 'ABS(TRUNC(CPP_MEDC_EMPLR))'},
+                                                  'SKCPP_MEDC_EMPLR_PT': {'source_field': 'SKCPP_MEDC_EMPLR_PT',
+                                                                          'expression': "'.'"},
+                                                  'SKCPP_MEDC_EMPLR_DEC': {'source_field': 'SKCPP_MEDC_EMPLR_DEC',
+                                                                           'expression': 'ABS(CPP_MEDC_EMPLR) '
+                                                                                         '- '
+                                                                                         'v_SKCPP_MEDC_EMPLR_INT'},
+                                                  'SKCPP_MEDC_EMPLR_SIGN': {'source_field': 'SKCPP_MEDC_EMPLR_SIGN',
+                                                                            'expression': 'IIF(SIGN(CPP_MEDC_EMPLR)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'SKCPP_FERS_AGY_DED_INT': {'source_field': 'SKCPP_FERS_AGY_DED_INT',
+                                                                             'expression': 'ABS(TRUNC(CPP_FERS_AGY_DED))'},
+                                                  'SKCPP_FERS_AGY_DED_PT': {'source_field': 'SKCPP_FERS_AGY_DED_PT',
+                                                                            'expression': "'.'"},
+                                                  'SKCPP_FERS_AGY_DED_DEC': {'source_field': 'SKCPP_FERS_AGY_DED_DEC',
+                                                                             'expression': 'ABS(CPP_FERS_AGY_DED) '
+                                                                                           '- '
+                                                                                           'v_SKCPP_FERS_AGY_DED_INT'},
+                                                  'SKCPP_FERS_AGY_DED_SIGN': {'source_field': 'SKCPP_FERS_AGY_DED_SIGN',
+                                                                              'expression': 'IIF(SIGN(CPP_FERS_AGY_DED)  '
+                                                                                            '= '
+                                                                                            '-1,\r\n'
+                                                                                            '             '
+                                                                                            "'-', \r\n"
+                                                                                            '             '
+                                                                                            "'+')"},
+                                                  'SKCPP_HLTH_EMPLR_INT': {'source_field': 'SKCPP_HLTH_EMPLR_INT',
+                                                                           'expression': 'ABS(TRUNC(CPP_HLTH_EMPLR))'},
+                                                  'SKCPP_HLTH_EMPLR_PT': {'source_field': 'SKCPP_HLTH_EMPLR_PT',
+                                                                          'expression': "'.'"},
+                                                  'SKCPP_HLTH_EMPLR_DEC': {'source_field': 'SKCPP_HLTH_EMPLR_DEC',
+                                                                           'expression': 'ABS(CPP_HLTH_EMPLR) '
+                                                                                         '- '
+                                                                                         'v_SKCPP_HLTH_EMPLR_INT'},
+                                                  'SKCPP_HLTH_EMPLR_SIGN': {'source_field': 'SKCPP_HLTH_EMPLR_SIGN',
+                                                                            'expression': 'IIF(SIGN(CPP_HLTH_EMPLR)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'SKCPP_LI_EMPLR_INT': {'source_field': 'SKCPP_LI_EMPLR_INT',
+                                                                         'expression': 'ABS(TRUNC(CPP_LI_EMPLR))'},
+                                                  'SKCPP_LI_EMPLR_PT': {'source_field': 'SKCPP_LI_EMPLR_PT',
+                                                                        'expression': "'.'"},
+                                                  'SKCPP_LI_EMPLR_DEC': {'source_field': 'SKCPP_LI_EMPLR_DEC',
+                                                                         'expression': 'ABS(CPP_LI_EMPLR) '
+                                                                                       '- '
+                                                                                       'v_SKCPP_LI_EMPLR_INT'},
+                                                  'SKCPP_LI_EMPLR_SIGN': {'source_field': 'SKCPP_LI_EMPLR_SIGN',
+                                                                          'expression': 'IIF(SIGN(CPP_LI_EMPLR)  '
+                                                                                        '= -1,\r\n'
+                                                                                        '             '
+                                                                                        "'-', \r\n"
+                                                                                        '             '
+                                                                                        "'+')"},
+                                                  'SKCPP_TSPG_GBADIST_INT': {'source_field': 'SKCPP_TSPG_GBADIST_INT',
+                                                                             'expression': 'TRUNC(ABS(CPP_TSPG_GBADIST))'},
+                                                  'SKCPP_TSPG_GBADIST_PT': {'source_field': 'SKCPP_TSPG_GBADIST_PT',
+                                                                            'expression': "'.'"},
+                                                  'SKCPP_TSPG_GBADIST_DEC': {'source_field': 'SKCPP_TSPG_GBADIST_DEC',
+                                                                             'expression': 'ABS(CPP_TSPG_GBADIST) '
+                                                                                           '- '
+                                                                                           'v_SKCPP_TSPG_GBADIST_INT'},
+                                                  'SKCPP_TSPG_GBADIST_SIGN': {'source_field': 'SKCPP_TSPG_GBADIST_SIGN',
+                                                                              'expression': 'IIF(SIGN(CPP_TSPG_GBADIST)  '
+                                                                                            '= '
+                                                                                            '-1,\r\n'
+                                                                                            '             '
+                                                                                            "'-', \r\n"
+                                                                                            '             '
+                                                                                            "'+')"},
+                                                  'SKCPP_TSPG_GMADIST_INT': {'source_field': 'SKCPP_TSPG_GMADIST_INT',
+                                                                             'expression': 'ABS(TRUNC(CPP_TSPG_GMADIST))'},
+                                                  'SKCPP_TSPG_GMADIST_PT': {'source_field': 'SKCPP_TSPG_GMADIST_PT',
+                                                                            'expression': "'.'"},
+                                                  'SKCPP_TSPG_GMADIST_DEC': {'source_field': 'SKCPP_TSPG_GMADIST_DEC',
+                                                                             'expression': 'ABS(CPP_TSPG_GMADIST) '
+                                                                                           '- '
+                                                                                           'v_SKCPP_TSPG_GMADIST_INT'},
+                                                  'SKCPP_TSPG_GMADIST_SIGN': {'source_field': 'SKCPP_TSPG_GMADIST_SIGN',
+                                                                              'expression': 'IIF(SIGN(CPP_TSPG_GMADIST)  '
+                                                                                            '= '
+                                                                                            '-1,\r\n'
+                                                                                            '             '
+                                                                                            "'-', \r\n"
+                                                                                            '             '
+                                                                                            "'+')"},
+                                                  'SKCPP_TSPF_GBADIST_PT': {'source_field': 'SKCPP_TSPF_GBADIST_PT',
+                                                                            'expression': "'.'"},
+                                                  'SKCPP_TSPF_GBADIST_SIGN': {'source_field': 'SKCPP_TSPF_GBADIST_SIGN',
+                                                                              'expression': "'+'"},
+                                                  'SKCPP_TSPF_GMADIST_PT': {'source_field': 'SKCPP_TSPF_GMADIST_PT',
+                                                                            'expression': "'.'"},
+                                                  'SKCPP_TSPF_GMADIST_SIGN': {'source_field': 'SKCPP_TSPF_GMADIST_SIGN',
+                                                                              'expression': "'+'"},
+                                                  'SKCPP_TSPC_GBADIST_PT': {'source_field': 'SKCPP_TSPC_GBADIST_PT',
+                                                                            'expression': "'.'"},
+                                                  'SKCPP_TSPC_GBADIST_SIGN': {'source_field': 'SKCPP_TSPC_GBADIST_SIGN',
+                                                                              'expression': "'+'"},
+                                                  'SKCPP_TSPC_GMADIST_PT': {'source_field': 'SKCPP_TSPC_GMADIST_PT',
+                                                                            'expression': "'.'"},
+                                                  'SKCPP_TSPC_GMADIST_SIGN': {'source_field': 'SKCPP_TSPC_GMADIST_SIGN',
+                                                                              'expression': "'+'"},
+                                                  'SKYTD_OT_PAY_INT': {'source_field': 'SKYTD_OT_PAY_INT',
+                                                                       'expression': 'ABS(TRUNC(YTD_OT_PAY))'},
+                                                  'SKYTD_OT_PAY_PT': {'source_field': 'SKYTD_OT_PAY_PT',
+                                                                      'expression': "'.'"},
+                                                  'SKYTD_OT_PAY_DEC': {'source_field': 'SKYTD_OT_PAY_DEC',
+                                                                       'expression': 'ABS(YTD_OT_PAY) '
+                                                                                     '- '
+                                                                                     'v_SKYTD_OT_PAY_INT'},
+                                                  'SKYTD_OT_PAY_SIGN': {'source_field': 'SKYTD_OT_PAY_SIGN',
+                                                                        'expression': 'IIF(SIGN(YTD_OT_PAY)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'SKYTD_CASH_AWARDS_INT': {'source_field': 'SKYTD_CASH_AWARDS_INT',
+                                                                            'expression': 'ABS(TRUNC(YTD_CASH_AWARDS))'},
+                                                  'SKYTD_CASH_AWARDS_PT': {'source_field': 'SKYTD_CASH_AWARDS_PT',
+                                                                           'expression': "'.'"},
+                                                  'SKYTD_CASH_AWARDS_DEC': {'source_field': 'SKYTD_CASH_AWARDS_DEC',
+                                                                            'expression': 'ABS(YTD_CASH_AWARDS) '
+                                                                                          '- '
+                                                                                          'v_SKYTD_CASH_AWARDS_INT'},
+                                                  'SKYTD_CASH_AWARDS_SIGN': {'source_field': 'SKYTD_CASH_AWARDS_SIGN',
+                                                                             'expression': 'IIF(SIGN(YTD_CASH_AWARDS)  '
+                                                                                           '= '
+                                                                                           '-1,\r\n'
+                                                                                           '             '
+                                                                                           "'-', \r\n"
+                                                                                           '             '
+                                                                                           "'+')"},
+                                                  'SKYTD_MP_CASH_AWARD_PT': {'source_field': 'SKYTD_MP_CASH_AWARD_PT',
+                                                                             'expression': "'.'"},
+                                                  'SKYTD_MP_CASH_AWARD_SIGN': {'source_field': 'SKYTD_MP_CASH_AWARD_SIGN',
+                                                                               'expression': "'+'"},
+                                                  'SKYTD_LSL_PAY_INT': {'source_field': 'SKYTD_LSL_PAY_INT',
+                                                                        'expression': 'ABS(TRUNC(YTD_LSL_PAY))'},
+                                                  'SKYTD_LSL_PAY_PT': {'source_field': 'SKYTD_LSL_PAY_PT',
+                                                                       'expression': "'.'"},
+                                                  'SKYTD_LSL_PAY_DEC': {'source_field': 'SKYTD_LSL_PAY_DEC',
+                                                                        'expression': 'ABS(YTD_LSL_PAY) '
+                                                                                      '- '
+                                                                                      'v_SKYTD_LSL_PAY_INT'},
+                                                  'SKYTD_LSL_PAY_SIGN': {'source_field': 'SKYTD_LSL_PAY_SIGN',
+                                                                         'expression': 'IIF(SIGN(YTD_LSL_PAY)  '
+                                                                                       '= -1,\r\n'
+                                                                                       '             '
+                                                                                       "'-', \r\n"
+                                                                                       '             '
+                                                                                       "'+')"},
+                                                  'SKYTD_GROSS_PAY_INT': {'source_field': 'SKYTD_GROSS_PAY_INT',
+                                                                          'expression': 'ABS(TRUNC(YTD_GROSS_PAY))'},
+                                                  'SKYTD_GROSS_PAY_PT': {'source_field': 'SKYTD_GROSS_PAY_PT',
+                                                                         'expression': "'.'"},
+                                                  'SKYTD_GROSS_PAY_DEC': {'source_field': 'SKYTD_GROSS_PAY_DEC',
+                                                                          'expression': 'ABS(YTD_GROSS_PAY) '
+                                                                                        '- '
+                                                                                        'v_SKYTD_GROSS_PAY_INT'},
+                                                  'SKYTD_GROSS_PAY_SIGN': {'source_field': 'SKYTD_GROSS_PAY_SIGN',
+                                                                           'expression': 'IIF(SIGN(YTD_GROSS_PAY)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'SKYTD_CSR_EMPLR_INT': {'source_field': 'SKYTD_CSR_EMPLR_INT',
+                                                                          'expression': 'ABS(TRUNC(YTD_CSR_EMPLR))'},
+                                                  'SKYTD_CSR_EMPLR_PT': {'source_field': 'SKYTD_CSR_EMPLR_PT',
+                                                                         'expression': "'.'"},
+                                                  'SKYTD_CSR_EMPLR_DEC': {'source_field': 'SKYTD_CSR_EMPLR_DEC',
+                                                                          'expression': 'ABS(YTD_CSR_EMPLR) '
+                                                                                        '- '
+                                                                                        'v_SKYTD_CSR_EMPLR_INT'},
+                                                  'SKYTD_CSR_EMPLR_SIGN': {'source_field': 'SKYTD_CSR_EMPLR_SIGN',
+                                                                           'expression': 'IIF(SIGN(YTD_CSR_EMPLR)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')"},
+                                                  'SKYTD_FICA_EMPLR_INT': {'source_field': 'SKYTD_FICA_EMPLR_INT',
+                                                                           'expression': 'ABS(TRUNC(YTD_FICA_EMPLR))'},
+                                                  'SKYTD_FICA_EMPLR_PT': {'source_field': 'SKYTD_FICA_EMPLR_PT',
+                                                                          'expression': "'.'"},
+                                                  'SKYTD_FICA_EMPLR_DEC': {'source_field': 'SKYTD_FICA_EMPLR_DEC',
+                                                                           'expression': 'ABS(YTD_FICA_EMPLR) '
+                                                                                         '- '
+                                                                                         'v_SKYTD_FICA_EMPLR_INT'},
+                                                  'SKYTD_FICA_EMPLR_SIGN': {'source_field': 'SKYTD_FICA_EMPLR_SIGN',
+                                                                            'expression': 'IIF(SIGN(YTD_FICA_EMPLR)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'SKYTD_MEDC_EMPLR_INT': {'source_field': 'SKYTD_MEDC_EMPLR_INT',
+                                                                           'expression': 'ABS(TRUNC(YTD_MEDC_EMPLR))'},
+                                                  'SKYTD_MEDC_EMPLR_PT': {'source_field': 'SKYTD_MEDC_EMPLR_PT',
+                                                                          'expression': "'.'"},
+                                                  'SKYTD_MEDC_EMPLR_DEC': {'source_field': 'SKYTD_MEDC_EMPLR_DEC',
+                                                                           'expression': 'ABS(YTD_MEDC_EMPLR) '
+                                                                                         '- '
+                                                                                         'v_SKYTD_MEDC_EMPLR_INT'},
+                                                  'SKYTD_MEDC_EMPLR_SIGN': {'source_field': 'SKYTD_MEDC_EMPLR_SIGN',
+                                                                            'expression': 'IIF(SIGN(YTD_MEDC_EMPLR)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'SKYTD_FERS_AGY_DED_INT': {'source_field': 'SKYTD_FERS_AGY_DED_INT',
+                                                                             'expression': 'ABS(TRUNC(YTD_FERS_AGY_DED))'},
+                                                  'SKYTD_FERS_AGY_DED_PT': {'source_field': 'SKYTD_FERS_AGY_DED_PT',
+                                                                            'expression': "'.'"},
+                                                  'SKYTD_FERS_AGY_DED_DEC': {'source_field': 'SKYTD_FERS_AGY_DED_DEC',
+                                                                             'expression': 'ABS(YTD_FERS_AGY_DED) '
+                                                                                           '- '
+                                                                                           'v_SKYTD_FERS_AGY_DED_INT'},
+                                                  'SKYTD_FERS_AGY_DED_SIGN': {'source_field': 'SKYTD_FERS_AGY_DED_SIGN',
+                                                                              'expression': 'IIF(SIGN(YTD_FERS_AGY_DED)  '
+                                                                                            '= '
+                                                                                            '-1,\r\n'
+                                                                                            '             '
+                                                                                            "'-', \r\n"
+                                                                                            '             '
+                                                                                            "'+')"},
+                                                  'SKYTD_HLTH_EMPLR_INT': {'source_field': 'SKYTD_HLTH_EMPLR_INT',
+                                                                           'expression': 'ABS(TRUNC(YTD_HLTH_EMPLR))'},
+                                                  'SKYTD_HLTH_EMPLR_PT': {'source_field': 'SKYTD_HLTH_EMPLR_PT',
+                                                                          'expression': "'.'"},
+                                                  'SKYTD_HLTH_EMPLR_DEC': {'source_field': 'SKYTD_HLTH_EMPLR_DEC',
+                                                                           'expression': 'ABS(YTD_HLTH_EMPLR) '
+                                                                                         '- '
+                                                                                         'v_SKYTD_HLTH_EMPLR_INT'},
+                                                  'SKYTD_HLTH_EMPLR_SIGN': {'source_field': 'SKYTD_HLTH_EMPLR_SIGN',
+                                                                            'expression': 'IIF(SIGN(YTD_HLTH_EMPLR)  '
+                                                                                          '= '
+                                                                                          '-1,\r\n'
+                                                                                          '             '
+                                                                                          "'-', \r\n"
+                                                                                          '             '
+                                                                                          "'+')"},
+                                                  'SKYTD_LI_REG_EMPLR_INT': {'source_field': 'SKYTD_LI_REG_EMPLR_INT',
+                                                                             'expression': 'ABS(TRUNC(YTD_LI_REG_EMPLR))'},
+                                                  'SKYTD_LI_REG_EMPLR_PT': {'source_field': 'SKYTD_LI_REG_EMPLR_PT',
+                                                                            'expression': "'.'"},
+                                                  'SKYTD_LI_REG_EMPLR_DEC': {'source_field': 'SKYTD_LI_REG_EMPLR_DEC',
+                                                                             'expression': 'ABS(YTD_LI_REG_EMPLR) '
+                                                                                           '- '
+                                                                                           'v_SKYTD_LI_REG_EMPLR_INT'},
+                                                  'SKYTD_LI_REG_EMPLR_SIGN': {'source_field': 'SKYTD_LI_REG_EMPLR_SIGN',
+                                                                              'expression': 'IIF(SIGN(YTD_LI_REG_EMPLR)  '
+                                                                                            '= '
+                                                                                            '-1,\r\n'
+                                                                                            '             '
+                                                                                            "'-', \r\n"
+                                                                                            '             '
+                                                                                            "'+')"},
+                                                  'SKYTD_TSPG_GBADIST_INT': {'source_field': 'SKYTD_TSPG_GBADIST_INT',
+                                                                             'expression': 'ABS(TRUNC(YTD_TSPG_GBADIST))'},
+                                                  'SKYTD_TSPG_GBADIST_PT': {'source_field': 'SKYTD_TSPG_GBADIST_PT',
+                                                                            'expression': "'.'"},
+                                                  'SKYTD_TSPG_GBADIST_DEC': {'source_field': 'SKYTD_TSPG_GBADIST_DEC',
+                                                                             'expression': 'ABS(YTD_TSPG_GBADIST) '
+                                                                                           '- '
+                                                                                           'v_SKYTD_TSPG_GBADIST_INT'},
+                                                  'SKYTD_TSPG_GBADIST_SIGN': {'source_field': 'SKYTD_TSPG_GBADIST_SIGN',
+                                                                              'expression': 'IIF(SIGN(YTD_TSPG_GBADIST)  '
+                                                                                            '= '
+                                                                                            '-1,\r\n'
+                                                                                            '             '
+                                                                                            "'-', \r\n"
+                                                                                            '             '
+                                                                                            "'+')"},
+                                                  'SKYTD_TSPG_GMADIST_INT': {'source_field': 'SKYTD_TSPG_GMADIST_INT',
+                                                                             'expression': 'ABS(TRUNC(YTD_TSPG_GMADIST))'},
+                                                  'SKYTD_TSPG_GMADIST_PT': {'source_field': 'SKYTD_TSPG_GMADIST_PT',
+                                                                            'expression': "'.'"},
+                                                  'SKYTD_TSPG_GMADIST_DEC': {'source_field': 'SKYTD_TSPG_GMADIST_DEC',
+                                                                             'expression': 'ABS(YTD_TSPG_GMADIST) '
+                                                                                           '- '
+                                                                                           'v_SKYTD_TSPG_GMADIST_INT'},
+                                                  'SKYTD_TSPG_GMADIST_SIGN': {'source_field': 'SKYTD_TSPG_GMADIST_SIGN',
+                                                                              'expression': 'IIF(SIGN(YTD_TSPG_GMADIST)  '
+                                                                                            '= '
+                                                                                            '-1,\r\n'
+                                                                                            '             '
+                                                                                            "'-', \r\n"
+                                                                                            '             '
+                                                                                            "'+')"},
+                                                  'SKYTD_TSPF_GBADIST_PT': {'source_field': 'SKYTD_TSPF_GBADIST_PT',
+                                                                            'expression': "'.'"},
+                                                  'SKYTD_TSPF_GBADIST_SIGN': {'source_field': 'SKYTD_TSPF_GBADIST_SIGN',
+                                                                              'expression': "'+'"},
+                                                  'SKYTD_TSPF_GMADIST_PT': {'source_field': 'SKYTD_TSPF_GMADIST_PT',
+                                                                            'expression': "'.'"},
+                                                  'SKYTD_TSPF_GMADIST_SIGN': {'source_field': 'SKYTD_TSPF_GMADIST_SIGN',
+                                                                              'expression': "'+'"},
+                                                  'SKYTD_TSPC_GBADIST_PT': {'source_field': 'SKYTD_TSPC_GBADIST_PT',
+                                                                            'expression': "'.'"},
+                                                  'SKYTD_TSPC_GBADIST_SIGN': {'source_field': 'SKYTD_TSPC_GBADIST_SIGN',
+                                                                              'expression': "'+'"},
+                                                  'SKYTD_TSPC_GMADIST_PT': {'source_field': 'SKYTD_TSPC_GMADIST_PT',
+                                                                            'expression': "'.'"},
+                                                  'SKYTD_TSPC_GMADIST_SIGN': {'source_field': 'SKYTD_TSPC_GMADIST_SIGN',
+                                                                              'expression': "'+'"},
+                                                  'SKADJ_OT_PAY_INT': {'source_field': 'SKADJ_OT_PAY_INT',
+                                                                       'expression': 'ABS(TRUNC(ADJ_OT_PAY))'},
+                                                  'SKADJ_OT_PAY_PT': {'source_field': 'SKADJ_OT_PAY_PT',
+                                                                      'expression': "'.'"},
+                                                  'SKADJ_OT_PAY_DEC': {'source_field': 'SKADJ_OT_PAY_DEC',
+                                                                       'expression': 'ABS(ADJ_OT_PAY) '
+                                                                                     '- '
+                                                                                     'v_SKADJ_OT_PAY_INT'},
+                                                  'SKADJ_OT_PAY_SIGN': {'source_field': 'SKADJ_OT_PAY_SIGN',
+                                                                        'expression': 'IIF(SIGN(ADJ_OT_PAY)  '
+                                                                                      '= -1,\r\n'
+                                                                                      '             '
+                                                                                      "'-', \r\n"
+                                                                                      '             '
+                                                                                      "'+')"},
+                                                  'SKAN_LV_CUR_BAL_INT': {'source_field': 'SKAN_LV_CUR_BAL_INT',
+                                                                          'expression': 'ABS(TRUNC(AN_LV_CUR_BAL))'},
+                                                  'SKAN_LV_CUR_BAL_PT': {'source_field': 'SKAN_LV_CUR_BAL_PT',
+                                                                         'expression': "'.'"},
+                                                  'SKAN_LV_CUR_BAL_DEC': {'source_field': 'SKAN_LV_CUR_BAL_DEC',
+                                                                          'expression': 'ABS(AN_LV_CUR_BAL) '
+                                                                                        '- '
+                                                                                        'v_SKAN_LV_CUR_BAL_INT'},
+                                                  'SKAN_LV_CUR_BAL_SIGN': {'source_field': 'SKAN_LV_CUR_BAL_SIGN',
+                                                                           'expression': 'IIF(SIGN(AN_LV_CUR_BAL)  '
+                                                                                         '= -1,\r\n'
+                                                                                         '             '
+                                                                                         "'-', \r\n"
+                                                                                         '             '
+                                                                                         "'+')\r\n"},
+                                                  'SKLWOP_CPP_INT': {'source_field': 'SKLWOP_CPP_INT',
+                                                                     'expression': 'ABS(TRUNC(LWOP_CPP))'},
+                                                  'SKLWOP_CPP_PT': {'source_field': 'SKLWOP_CPP_PT',
+                                                                    'expression': "'.'"},
+                                                  'SKLWOP_CPP_DEC': {'source_field': 'SKLWOP_CPP_DEC',
+                                                                     'expression': 'ABS(LWOP_CPP) '
+                                                                                   '- '
+                                                                                   'v_SKLWOP_CPP_INT'},
+                                                  'SKLWOP_CPP_SIGN': {'source_field': 'SKLWOP_CPP_SIGN',
+                                                                      'expression': 'IIF(SIGN(LWOP_CPP)  '
+                                                                                    '= -1,\r\n'
+                                                                                    '             '
+                                                                                    "'-', \r\n"
+                                                                                    '             '
+                                                                                    "'+')"},
+                                                  'SKLWOP_YTD_INT': {'source_field': 'SKLWOP_YTD_INT',
+                                                                     'expression': 'ABS(TRUNC(LWOP_YTD))'},
+                                                  'SKLWOP_YTD_PT': {'source_field': 'SKLWOP_YTD_PT',
+                                                                    'expression': "'.'"},
+                                                  'SKLWOP_YTD_DEC': {'source_field': 'SKLWOP_YTD_DEC',
+                                                                     'expression': 'ABS(LWOP_YTD) '
+                                                                                   '- '
+                                                                                   'v_SKLWOP_YTD_INT'},
+                                                  'SKLWOP_YTD_SIGN': {'source_field': 'SKLWOP_YTD_SIGN',
+                                                                      'expression': 'IIF(SIGN(LWOP_YTD)  '
+                                                                                    '= -1,\r\n'
+                                                                                    '             '
+                                                                                    "'-', \r\n"
+                                                                                    '             '
+                                                                                    "'+')"},
+                                                  'SKAWOL_CPP_PT': {'source_field': 'SKAWOL_CPP_PT',
+                                                                    'expression': "'.'"},
+                                                  'SKAWOL_CPP_SIGN': {'source_field': 'SKAWOL_CPP_SIGN',
+                                                                      'expression': "'+'"},
+                                                  'SKREG_HRS_CPP_DEC': {'source_field': 'SKREG_HRS_CPP_DEC',
+                                                                        'expression': 'ABS(REG_HRS_CPP) '
+                                                                                      '- '
+                                                                                      'v_SKREG_HRS_CPP_INT'},
+                                                  'SKREG_HRS_CPP_INT': {'source_field': 'SKREG_HRS_CPP_INT',
+                                                                        'expression': 'ABS(TRUNC(REG_HRS_CPP))'},
+                                                  'SKREG_HRS_CPP_PT': {'source_field': 'SKREG_HRS_CPP_PT',
+                                                                       'expression': "'.'"},
+                                                  'SKREG_HRS_CPP_SIGN': {'source_field': 'SKREG_HRS_CPP_SIGN',
+                                                                         'expression': 'IIF(SIGN(REG_HRS_CPP)  '
+                                                                                       '= -1,\r\n'
+                                                                                       '             '
+                                                                                       "'-', \r\n"
+                                                                                       '             '
+                                                                                       "'+')"},
+                                                  'SKREG_HRS_YTD_PT': {'source_field': 'SKREG_HRS_YTD_PT',
+                                                                       'expression': "'.'"},
+                                                  'SKREG_HRS_YTD_SIGN': {'source_field': 'SKREG_HRS_YTD_SIGN',
+                                                                         'expression': "'+'"},
+                                                  'SKHRS_OT_1_INT': {'source_field': 'SKHRS_OT_1_INT',
+                                                                     'expression': 'ABS(TRUNC(HRS_OT_1))'},
+                                                  'SKHRS_OT_1_PT': {'source_field': 'SKHRS_OT_1_PT',
+                                                                    'expression': "'.'"},
+                                                  'SKHRS_OT_1_DEC': {'source_field': 'SKHRS_OT_1_DEC',
+                                                                     'expression': 'ABS(HRS_OT_1) '
+                                                                                   '- '
+                                                                                   'v_SKHRS_OT_1_INT'},
+                                                  'SKHRS_OT_1_SIGN': {'source_field': 'SKHRS_OT_1_SIGN',
+                                                                      'expression': 'IIF(SIGN(HRS_OT_1)  '
+                                                                                    '= -1,\r\n'
+                                                                                    '             '
+                                                                                    "'-', \r\n"
+                                                                                    '             '
+                                                                                    "'+')"},
+                                                  'SKHRS_OT_YTD_PT': {'source_field': 'SKHRS_OT_YTD_PT',
+                                                                      'expression': "'.'"},
+                                                  'SKHRS_OT_YTD_SIGN': {'source_field': 'SKHRS_OT_YTD_SIGN',
+                                                                        'expression': "'+'"},
+                                                  'SKHRS_OTHER_CPP_PT': {'source_field': 'SKHRS_OTHER_CPP_PT',
+                                                                         'expression': "'.'"},
+                                                  'SKHRS_OTHER_CPP_SIGN': {'source_field': 'SKHRS_OTHER_CPP_SIGN',
+                                                                           'expression': "'+'"},
+                                                  'SKSPEC_REG_HRS_PT': {'source_field': 'SKSPEC_REG_HRS_PT',
+                                                                        'expression': "'.'"},
+                                                  'SKSPEC_REG_HRS_SIGN': {'source_field': 'SKSPEC_REG_HRS_SIGN',
+                                                                          'expression': "'+'"},
+                                                  'SKHRS_OT_PL_INT': {'source_field': 'SKHRS_OT_PL_INT',
+                                                                      'expression': 'ABS(TRUNC(HRS_OT_PL))'},
+                                                  'SKHRS_OT_PL_PT': {'source_field': 'SKHRS_OT_PL_PT',
+                                                                     'expression': "'.'"},
+                                                  'SKHRS_OT_PL_DEC': {'source_field': 'SKHRS_OT_PL_DEC',
+                                                                      'expression': 'ABS(HRS_OT_PL) '
+                                                                                    '- '
+                                                                                    'v_SKHRS_OT_PL_INT'},
+                                                  'SKHRS_OT_PL_SIGN': {'source_field': 'SKHRS_OT_PL_SIGN',
+                                                                       'expression': 'IIF(SIGN(HRS_OT_PL)  '
+                                                                                     '= -1,\r\n'
+                                                                                     '             '
+                                                                                     "'-', \r\n"
+                                                                                     '             '
+                                                                                     "'+')"},
+                                                  'SKHRS_OT_SPEC_PT': {'source_field': 'SKHRS_OT_SPEC_PT',
+                                                                       'expression': "'.'"},
+                                                  'SKHRS_OT_SPEC_SIGN': {'source_field': 'SKHRS_OT_SPEC_SIGN',
+                                                                         'expression': "'+'"},
+                                                  'SKCPP_TSPG_UND_DED_GVT_PT': {'source_field': 'SKCPP_TSPG_UND_DED_GVT_PT',
+                                                                                'expression': "'.'"},
+                                                  'SKCPP_TSPG_UND_DED_GVT_SIGN': {'source_field': 'SKCPP_TSPG_UND_DED_GVT_SIGN',
+                                                                                  'expression': "'+'"},
+                                                  'SKCPP_TSPF_UND_DED_GVT_PT': {'source_field': 'SKCPP_TSPF_UND_DED_GVT_PT',
+                                                                                'expression': "'.'"},
+                                                  'SKCPP_TSPF_UND_DED_GVT_SIGN': {'source_field': 'SKCPP_TSPF_UND_DED_GVT_SIGN',
+                                                                                  'expression': "'+'"},
+                                                  'SKCPP_TSPC_UND_DED_GVT_PT': {'source_field': 'SKCPP_TSPC_UND_DED_GVT_PT',
+                                                                                'expression': "'.'"},
+                                                  'SKCPP_TSPC_UND_DED_GVT_SIGN': {'source_field': 'SKCPP_TSPC_UND_DED_GVT_SIGN',
+                                                                                  'expression': "'+'"},
+                                                  'SKLOCAL_PCENT_RATE_INT': {'source_field': 'SKLOCAL_PCENT_RATE_INT',
+                                                                             'expression': 'ABS(TRUNC(LOCAL_PCENT_RATE))'},
+                                                  'SKLOCAL_PCENT_RATE_PT': {'source_field': 'SKLOCAL_PCENT_RATE_PT',
+                                                                            'expression': "'.'"}}}}}
 
 CPM_SOURCE_LAYOUT = _EXTRACTED["CPM_SOURCE_LAYOUT"]
 AGENCY_XML_SPECS = _EXTRACTED["AGENCY_XML_SPECS"]

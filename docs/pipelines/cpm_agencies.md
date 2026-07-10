@@ -63,3 +63,18 @@ The result contains:
 `Notifier` protocols. Production file, SFTP, and email implementations can be
 injected by orchestration code; the pipeline package does not instantiate a
 client or perform I/O.
+
+## Known semantic boundaries
+
+- PowerCenter `ZONED` output is represented as fixed-width text with a leading
+  negative sign. The production writer must validate this against an accepted
+  agency file because a mainframe adapter may require zoned-decimal overpunch.
+- OIG Update Strategy semantics are modeled as a pure export projection; no
+  source/target mutation is performed.
+- Current-period fallback prioritizes `CURR_PP_FLAG = Y`, then the latest
+  year/period. Integration with the production calendar lookup remains an
+  orchestration responsibility.
+- The generated specification preserves every non-identity XML expression and
+  target binding. The engine implements the expression families used by these
+  workflows; newly introduced PowerCenter syntax should be added explicitly
+  rather than evaluated dynamically.
