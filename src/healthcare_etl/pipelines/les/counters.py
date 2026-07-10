@@ -5,7 +5,7 @@ formats the summary message that the legacy workflow emailed on completion.
 """
 from __future__ import annotations
 
-from typing import Dict, List, Mapping
+from collections.abc import Mapping
 
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
@@ -15,14 +15,14 @@ from healthcare_etl.pipelines.les.write_plan import WritePlan, WritePlanSet
 COUNTERS_TARGET = "LES_MESSAGE_COUNTERS_TBL"
 
 
-def count_rows(frames: Mapping[str, DataFrame]) -> Dict[str, int]:
+def count_rows(frames: Mapping[str, DataFrame]) -> dict[str, int]:
     """Return ``{name: row_count}`` for each named frame."""
     return {name: df.count() for name, df in frames.items()}
 
 
 def build_message(counts: Mapping[str, int]) -> str:
     """Format the completion message from the counter values."""
-    lines: List[str] = ["LES load complete."]
+    lines: list[str] = ["LES load complete."]
     for name in sorted(counts):
         lines.append(f"{name}: {counts[name]}")
     return "\n".join(lines)

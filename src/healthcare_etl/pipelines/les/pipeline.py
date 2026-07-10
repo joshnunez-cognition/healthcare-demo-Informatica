@@ -8,12 +8,13 @@ and only through an injected ``WriteAdapter``.
 """
 from __future__ import annotations
 
-from typing import Dict, Iterable, List, Protocol
+from collections.abc import Iterable
+from typing import Protocol
 
 from healthcare_etl.pipelines.les.write_plan import WritePlan, WritePlanSet
 
 # session -> immediate successor (from the workflow's WORKFLOWLINK edges).
-WORKFLOW_EDGES: List[tuple] = [
+WORKFLOW_EDGES: list[tuple] = [
     ("Start", "s_LES_Current_Pay_Period"),
     ("s_LES_Current_Pay_Period", "s_LES_Verify_Header"),
     ("s_LES_Verify_Header", "s_LES_Verify_Record_Count"),
@@ -50,10 +51,10 @@ WORKFLOW_EDGES: List[tuple] = [
 ]
 
 
-def workflow_order() -> List[str]:
+def workflow_order() -> list[str]:
     """Topologically ordered list of workflow sessions (linear chain)."""
-    successors: Dict[str, str] = {a: b for a, b in WORKFLOW_EDGES}
-    order: List[str] = []
+    successors: dict[str, str] = {a: b for a, b in WORKFLOW_EDGES}
+    order: list[str] = []
     node = "Start"
     seen = set()
     while node is not None and node not in seen:
@@ -72,9 +73,9 @@ class WriteAdapter(Protocol):
 
 def execute_write_plans(
     plan_sets: Iterable[WritePlanSet], adapter: WriteAdapter
-) -> List[str]:
+) -> list[str]:
     """Execute every plan through ``adapter``; returns the targets written."""
-    written: List[str] = []
+    written: list[str] = []
     for plan_set in plan_sets:
         for target in plan_set.targets():
             adapter.write(plan_set.get(target))

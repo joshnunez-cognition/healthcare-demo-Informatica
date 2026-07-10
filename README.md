@@ -24,7 +24,7 @@ scripts remain in the repository root as reference artifacts during cutover; see
 python3.11 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
-pip install -e ".[dev]"
+pip install -e ".[dev,sftp]"
 ```
 
 ## Test & lint

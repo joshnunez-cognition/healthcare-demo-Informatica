@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import argparse
 import sys
-from typing import Sequence
+from collections.abc import Sequence
 
 from healthcare_etl.operations.archive import archive_files
 from healthcare_etl.operations.config import DestinationKey, load_config_from_file

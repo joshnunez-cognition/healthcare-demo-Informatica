@@ -23,7 +23,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import date
-from typing import List, Optional, Protocol, Tuple, runtime_checkable
+from typing import Protocol, runtime_checkable
 
 from .write_plan import WritePlan
 
@@ -60,11 +60,15 @@ class StoredProcedureAdapter(Protocol):
     def check_wip_status(self) -> None:
         """``chk_ehrp2biis_wip_status_p`` - reconcile WIP status using P_STARTDT."""
 
-    def gather_run_counts(self, load_date: Optional[date]) -> None:
+    def gather_run_counts(self, load_date: date | None) -> None:
         """``HISTDBA.GATHER_EHRP2BIIS_RUNCOUNTS_P`` - record run counts.
 
         The legacy call passes ``NULL``; ``load_date=None`` preserves that.
         """
+
+    @property
+    def call_names(self) -> list[str]:
+        """Return procedure names in invocation order for run metadata."""
 
 
 @runtime_checkable
@@ -84,7 +88,7 @@ class TableWriter(Protocol):
 class RecordingStoredProcedureAdapter:
     """Records the order of stored-procedure invocations for assertions in tests."""
 
-    calls: List[Tuple[str, object]] = field(default_factory=list)
+    calls: list[tuple[str, object]] = field(default_factory=list)
 
     def _record(self, name: str, arg: object = None) -> None:
         self.calls.append((name, arg))
@@ -110,11 +114,11 @@ class RecordingStoredProcedureAdapter:
     def check_wip_status(self) -> None:
         self._record("check_wip_status")
 
-    def gather_run_counts(self, load_date: Optional[date]) -> None:
+    def gather_run_counts(self, load_date: date | None) -> None:
         self._record("gather_run_counts", load_date)
 
     @property
-    def call_names(self) -> List[str]:
+    def call_names(self) -> list[str]:
         return [name for name, _ in self.calls]
 
 
@@ -122,10 +126,10 @@ class RecordingStoredProcedureAdapter:
 class RecordingTableWriter:
     """Collects applied :class:`WritePlan` objects instead of touching a database."""
 
-    applied: List[WritePlan] = field(default_factory=list)
+    applied: list[WritePlan] = field(default_factory=list)
 
     def apply(self, plan: WritePlan) -> None:
         self.applied.append(plan)
 
-    def plans_for(self, target: str) -> List[WritePlan]:
+    def plans_for(self, target: str) -> list[WritePlan]:
         return [p for p in self.applied if p.target == target]

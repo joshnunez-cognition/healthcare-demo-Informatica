@@ -20,7 +20,6 @@ The resolved period is emitted as ``o_CPM_PAY_PERIOD`` =
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional
 
 from pyspark.sql import DataFrame, Row
 from pyspark.sql import functions as F
@@ -49,7 +48,7 @@ class PayPeriodSelection:
         return f"{self.pp_end_year}{self.pp_num:02d}"
 
 
-def _blank(value: Optional[str]) -> bool:
+def _blank(value: str | None) -> bool:
     return value is None or str(value).strip() == ""
 
 
@@ -63,8 +62,8 @@ def _is_number(value: str) -> bool:
 
 def resolve_pay_period(
     pay_period: DataFrame,
-    param_pp_end_year: Optional[str] = None,
-    param_pp_num: Optional[str] = None,
+    param_pp_end_year: str | None = None,
+    param_pp_num: str | None = None,
 ) -> PayPeriodSelection:
     """Resolve the pay period to process.
 

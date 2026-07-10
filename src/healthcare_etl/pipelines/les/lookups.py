@@ -12,7 +12,7 @@ broadcast left joins after de-duplicating the lookup source to one row per key.
 """
 from __future__ import annotations
 
-from typing import Optional, Sequence
+from collections.abc import Sequence
 
 from pyspark.sql import DataFrame, Window
 from pyspark.sql import functions as F
@@ -38,7 +38,7 @@ def lookup_join(
     lookup_df: DataFrame,
     on_left: str,
     on_right: str,
-    select_cols: Optional[Sequence[str]] = None,
+    select_cols: Sequence[str] | None = None,
     prefix: str = "",
 ) -> DataFrame:
     """Left-join ``df`` to a de-duplicated ``lookup_df`` on a single key.

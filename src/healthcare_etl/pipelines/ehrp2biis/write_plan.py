@@ -11,7 +11,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Optional, Tuple
 
 from pyspark.sql import DataFrame
 
@@ -49,9 +48,9 @@ class WritePlan:
 
     target: str
     mode: WriteMode
-    data: Optional[DataFrame] = None
-    keys: Optional[DataFrame] = None
-    key_columns: Tuple[str, ...] = ()
+    data: DataFrame | None = None
+    keys: DataFrame | None = None
+    key_columns: tuple[str, ...] = ()
     description: str = ""
 
     def __post_init__(self) -> None:

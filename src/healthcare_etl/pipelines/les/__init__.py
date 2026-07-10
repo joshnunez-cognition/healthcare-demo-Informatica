@@ -21,6 +21,8 @@ from healthcare_etl.pipelines.les.schema import (
     RecordLayout,
     get_layout,
     layout_for_marker,
+)
+from healthcare_etl.pipelines.les.schema import (
     record_layouts as record_layout_map,
 )
 from healthcare_etl.pipelines.les.write_plan import WritePlan

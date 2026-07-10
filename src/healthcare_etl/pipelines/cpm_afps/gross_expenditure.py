@@ -20,7 +20,7 @@ crossfoot discrepancy.  Identity columns are also emitted:
 
 from __future__ import annotations
 
-from typing import Sequence
+from collections.abc import Sequence
 
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as F

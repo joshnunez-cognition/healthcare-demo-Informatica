@@ -8,7 +8,7 @@ fans the record-type tables back together keyed on ``LES_NUMBER``.
 """
 from __future__ import annotations
 
-from typing import Optional, Sequence
+from collections.abc import Sequence
 
 from pyspark.sql import Column, DataFrame, Window
 from pyspark.sql import functions as F
@@ -36,7 +36,7 @@ def forward_fill(
     df: DataFrame,
     value_col: str,
     seq_col: str = SEQ_COL,
-    out_col: Optional[str] = None,
+    out_col: str | None = None,
 ) -> DataFrame:
     """Forward-fill ``value_col`` over file order (last non-null wins).
 

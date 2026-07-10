@@ -36,7 +36,7 @@ class FakeSFTPClient:
     entered: bool = False
     closed: bool = False
 
-    def __enter__(self) -> "FakeSFTPClient":
+    def __enter__(self) -> FakeSFTPClient:
         if self.fail_on_connect:
             raise SFTPDeliveryError("fake connect failure")
         self.entered = True

@@ -15,7 +15,7 @@ left-justified and space-filled, matching the DFAS feeder record convention.
 
 from __future__ import annotations
 
-from typing import List, Sequence, Tuple
+from collections.abc import Sequence
 
 from pyspark.sql import Column, DataFrame
 from pyspark.sql import functions as F
@@ -36,7 +36,7 @@ def _fixed_width(df: DataFrame, name: str, width: int) -> Column:
 
 def debridge_to_flat(
     feeder: DataFrame,
-    layout: Sequence[Tuple[str, int]] = FEEDER_FLAT_LAYOUT,
+    layout: Sequence[tuple[str, int]] = FEEDER_FLAT_LAYOUT,
     order_by: str = "FFEEDER_SORT",
 ) -> DataFrame:
     """Serialise ``feeder`` rows into positional ``FEEDER_RECORD`` strings.
@@ -44,13 +44,13 @@ def debridge_to_flat(
     Returns a DataFrame with a single ``FEEDER_RECORD`` column, preserving the
     upstream payment-type ordering when ``order_by`` is present.
     """
-    slots: List[Column] = [_fixed_width(feeder, name, width) for name, width in layout]
+    slots: list[Column] = [_fixed_width(feeder, name, width) for name, width in layout]
     record = feeder.withColumn("FEEDER_RECORD", F.concat(*slots))
     if order_by in feeder.columns:
         record = record.orderBy(F.col(order_by).asc_nulls_last())
     return record.select("FEEDER_RECORD")
 
 
-def feeder_record_length(layout: Sequence[Tuple[str, int]] = FEEDER_FLAT_LAYOUT) -> int:
+def feeder_record_length(layout: Sequence[tuple[str, int]] = FEEDER_FLAT_LAYOUT) -> int:
     """Total positional width of the (representative) feeder record."""
     return sum(width for _, width in layout)

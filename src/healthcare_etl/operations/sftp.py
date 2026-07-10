@@ -10,8 +10,9 @@ Here delivery is expressed through the :class:`SFTPClient` protocol so that:
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable, Protocol, runtime_checkable
+from typing import Protocol, runtime_checkable
 
 from healthcare_etl.operations.config import SFTPSettings
 
@@ -28,7 +29,7 @@ class SFTPClient(Protocol):
     explicit and connections are always closed.
     """
 
-    def __enter__(self) -> "SFTPClient":
+    def __enter__(self) -> SFTPClient:
         ...
 
     def __exit__(self, exc_type: object, exc: object, tb: object) -> None:
@@ -54,7 +55,7 @@ class ParamikoSFTPClient:
         self._transport = None
         self._sftp = None
 
-    def __enter__(self) -> "ParamikoSFTPClient":
+    def __enter__(self) -> ParamikoSFTPClient:
         try:
             import paramiko  # type: ignore[import-untyped]  # lazy, optional dep
         except ImportError as exc:  # pragma: no cover - environment dependent

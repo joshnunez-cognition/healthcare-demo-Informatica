@@ -3,7 +3,6 @@ from typing import Literal
 
 from pyspark.sql import DataFrame
 
-
 WriteOperation = Literal["append", "overwrite", "update"]
 TargetKind = Literal["file", "table"]
 

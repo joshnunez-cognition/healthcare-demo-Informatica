@@ -1,9 +1,9 @@
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from functools import reduce
 from operator import and_
-from typing import Mapping, Sequence
 
 from pyspark.sql import Column, DataFrame, Window
 from pyspark.sql import functions as F
@@ -16,7 +16,6 @@ from .rules import (
     TYPE3_FDR_GROUP_BY,
     TYPE3_GROUP_BY,
 )
-
 
 STATE_TAX_CODES = {
     "AL": 1,

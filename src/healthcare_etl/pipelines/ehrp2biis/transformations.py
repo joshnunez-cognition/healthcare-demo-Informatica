@@ -15,12 +15,11 @@ Opaque stored-procedure steps interleaved in the script
 from __future__ import annotations
 
 from datetime import date, timedelta
-from typing import List
 
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
 
-from .config import Ehrp2BiisConfig
+from .config import DEFAULT_CONFIG, Ehrp2BiisConfig
 from .write_plan import WriteMode, WritePlan
 
 
@@ -28,7 +27,7 @@ def nullify_retained_steps(
     action_secondary: DataFrame,
     action_primary: DataFrame,
     run_date: date,
-    config: Ehrp2BiisConfig = Ehrp2BiisConfig(),
+    config: Ehrp2BiisConfig = DEFAULT_CONFIG,
 ) -> DataFrame:
     """Step 04 - null out sentinel ``retnd1_step_cd`` for today's non-900 events.
 
@@ -73,7 +72,7 @@ def compute_wip_start_date(
     ehrp_recs_tracking: DataFrame,
     ps_gvt_job: DataFrame,
     run_date: date,
-    config: Ehrp2BiisConfig = Ehrp2BiisConfig(),
+    config: Ehrp2BiisConfig = DEFAULT_CONFIG,
 ) -> date:
     """Select ``PROCESS_TABLE.P_STARTDT`` from the earliest un-actioned WIP change.
 
@@ -125,8 +124,8 @@ def promote_daily_history(
     nwk_action_secondary: DataFrame,
     nwk_action_remarks: DataFrame,
     run_date: date,
-    config: Ehrp2BiisConfig = Ehrp2BiisConfig(),
-) -> List[WritePlan]:
+    config: Ehrp2BiisConfig = DEFAULT_CONFIG,
+) -> list[WritePlan]:
     """Append today's freshly loaded records into the ``*_ALL`` history tables.
 
     Legacy::
@@ -188,8 +187,8 @@ def replace_cancelled_actions(
     nwk_action_secondary: DataFrame,
     nwk_action_remarks: DataFrame,
     run_date: date,
-    config: Ehrp2BiisConfig = Ehrp2BiisConfig(),
-) -> List[WritePlan]:
+    config: Ehrp2BiisConfig = DEFAULT_CONFIG,
+) -> list[WritePlan]:
     """Delete-then-reinsert history rows for actions cancelled/changed today.
 
     Legacy (for each of secondary_all, remarks_all, primary_all)::
@@ -256,7 +255,7 @@ def replace_cancelled_actions(
 
 
 def truncate_new_actions_plan(
-    config: Ehrp2BiisConfig = Ehrp2BiisConfig(),
+    config: Ehrp2BiisConfig = DEFAULT_CONFIG,
 ) -> WritePlan:
     """Final step - ``TRUNCATE TABLE nknight.nwk_new_ehrp_actions_tbl``.
 

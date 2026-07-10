@@ -16,9 +16,9 @@ from .transformations import (
     stage_mer_records,
     stage_pad_records,
     stage_pmr_records,
-    stage_type12_records,
     stage_type3_fdr_records,
     stage_type3_records,
+    stage_type12_records,
     stage_ytd_records,
 )
 

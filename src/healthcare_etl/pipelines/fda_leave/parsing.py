@@ -31,7 +31,7 @@ def serialize_fixed_width(df: DataFrame, layout: FixedWidthLayout, out_col: str 
     return df.select(F.concat(*parts).alias(out_col))
 
 
-def verify_header(df: DataFrame, layout: FixedWidthLayout) -> "HeaderCheck":
+def verify_header(df: DataFrame, layout: FixedWidthLayout) -> HeaderCheck:
     """Validate presence/consistency of the ``01`` header and ``99`` trailer.
 
     ITAS TATRAN files carry a single ``01`` header record and a single ``99``

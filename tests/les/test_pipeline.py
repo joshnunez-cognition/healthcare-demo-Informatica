@@ -1,8 +1,6 @@
 """Workflow ordering, write-plan adapter seam, and counter aggregation."""
 from __future__ import annotations
 
-from typing import List
-
 from healthcare_etl.pipelines.les import counters, pipeline
 from healthcare_etl.pipelines.les.write_plan import WritePlan, WritePlanSet
 
@@ -21,7 +19,7 @@ def test_execute_write_plans_uses_adapter(spark):
     df = spark.createDataFrame([(1,)], ["x"])
     plan_set = WritePlanSet().add(WritePlan("T1", df)).add(WritePlan("T2", df))
 
-    written: List[str] = []
+    written: list[str] = []
 
     class RecordingAdapter:
         def write(self, plan: WritePlan) -> None:

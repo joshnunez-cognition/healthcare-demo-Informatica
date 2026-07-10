@@ -9,7 +9,6 @@ bytes).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, List, Optional
 
 from healthcare_etl.pipelines.les.record_layouts import (
     RECORD_LAYOUTS,
@@ -32,9 +31,9 @@ class FieldSpec:
     length: int
     kind: str
     scale: int = 0
-    picture: Optional[str] = None
+    picture: str | None = None
     signed: bool = False
-    redefines: Optional[str] = None
+    redefines: str | None = None
 
     @property
     def end(self) -> int:
@@ -53,7 +52,7 @@ class RecordLayout:
     marker: str
     source: str
     reclen: int
-    fields: List[FieldSpec]
+    fields: list[FieldSpec]
 
     def field(self, name: str) -> FieldSpec:
         for f in self.fields:
@@ -62,7 +61,7 @@ class RecordLayout:
         raise KeyError(f"{name!r} not in layout {self.name!r}")
 
     @property
-    def primary_fields(self) -> List[FieldSpec]:
+    def primary_fields(self) -> list[FieldSpec]:
         """Fields that occupy distinct bytes (drops COBOL ``REDEFINES`` aliases).
 
         The first field with a given offset is kept; redefine aliases (e.g. the
@@ -70,7 +69,7 @@ class RecordLayout:
         :attr:`redefine_fields`.
         """
         seen: set[int] = set()
-        primary: List[FieldSpec] = []
+        primary: list[FieldSpec] = []
         for f in self.fields:
             if f.offset in seen and f.redefines:
                 continue
@@ -79,14 +78,14 @@ class RecordLayout:
         return primary
 
     @property
-    def redefine_fields(self) -> List[FieldSpec]:
+    def redefine_fields(self) -> list[FieldSpec]:
         primary_names = {f.name for f in self.primary_fields}
         return [f for f in self.fields if f.name not in primary_names]
 
 
-def _build() -> Dict[str, RecordLayout]:
+def _build() -> dict[str, RecordLayout]:
     marker_by_layout = dict(RECORD_TYPE_MARKERS)
-    layouts: Dict[str, RecordLayout] = {}
+    layouts: dict[str, RecordLayout] = {}
     for name, raw in RECORD_LAYOUTS.items():
         fields = [
             FieldSpec(
@@ -111,13 +110,13 @@ def _build() -> Dict[str, RecordLayout]:
     return layouts
 
 
-_LAYOUTS: Dict[str, RecordLayout] = _build()
-_BY_MARKER: Dict[str, RecordLayout] = {
+_LAYOUTS: dict[str, RecordLayout] = _build()
+_BY_MARKER: dict[str, RecordLayout] = {
     lay.marker: lay for lay in _LAYOUTS.values() if lay.marker
 }
 
 
-def record_layouts() -> Dict[str, RecordLayout]:
+def record_layouts() -> dict[str, RecordLayout]:
     """All record layouts keyed by copybook name (e.g. ``EMP_REC_TYPE_C``)."""
     return dict(_LAYOUTS)
 
@@ -126,7 +125,7 @@ def get_layout(name: str) -> RecordLayout:
     return _LAYOUTS[name]
 
 
-def layout_for_marker(marker: str) -> Optional[RecordLayout]:
+def layout_for_marker(marker: str) -> RecordLayout | None:
     """Return the layout whose record-type marker matches ``marker``.
 
     Header (``0``) and trailer/count (``2``) records are matched on their first

@@ -20,7 +20,7 @@ from pyspark.sql.types import (
     TimestampType,
 )
 
-from .layouts import FileKind, PRIMARY_KEY
+from .layouts import PRIMARY_KEY, FileKind
 from .models import (
     FileMovePlan,
     PseudossnPipelinePlan,
@@ -34,8 +34,8 @@ from .transformations import (
     build_error_rows,
     build_message,
     compute_counters,
-    detect_errors,
     detail_record_count,
+    detect_errors,
     match_timekeeper_updates,
     normalize_records,
     route_good_bad,

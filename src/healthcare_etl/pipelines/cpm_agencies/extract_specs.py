@@ -5,7 +5,6 @@ import pprint
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-
 WORKFLOWS = {
     "CDC": {
         "xml": "CPM_CDC",

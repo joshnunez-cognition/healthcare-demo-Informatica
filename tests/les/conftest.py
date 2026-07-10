@@ -7,8 +7,6 @@ fixture, this local one is simply overridden by pytest's nearest-conftest rule.)
 """
 from __future__ import annotations
 
-from typing import Dict
-
 import pytest
 
 from healthcare_etl.pipelines.les.record_layouts import RECORD_LENGTH
@@ -45,7 +43,7 @@ def _encode_field(layout: RecordLayout, name: str, value) -> str:
     return str(value).ljust(field.length)[: field.length]
 
 
-def build_record(layout_name: str, values: Dict[str, object]) -> str:
+def build_record(layout_name: str, values: dict[str, object]) -> str:
     """Assemble a 115-byte fixed-width record for ``layout_name``.
 
     ``values`` maps field names to python values; unset fields are blank

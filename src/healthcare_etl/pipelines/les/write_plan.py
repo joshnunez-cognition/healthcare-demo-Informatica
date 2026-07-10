@@ -9,7 +9,6 @@ transformation code so it stays unit-testable.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, Optional
 
 from pyspark.sql import DataFrame
 
@@ -31,9 +30,9 @@ class WritePlan:
     dataframe: DataFrame
     mode: str = "insert"
     kind: str = "table"
-    options: Dict[str, str] = field(default_factory=dict)
+    options: dict[str, str] = field(default_factory=dict)
 
-    def with_dataframe(self, dataframe: DataFrame) -> "WritePlan":
+    def with_dataframe(self, dataframe: DataFrame) -> WritePlan:
         return WritePlan(
             target=self.target,
             dataframe=dataframe,
@@ -47,9 +46,9 @@ class WritePlan:
 class WritePlanSet:
     """An ordered collection of write plans produced by one mapping."""
 
-    plans: Dict[str, WritePlan] = field(default_factory=dict)
+    plans: dict[str, WritePlan] = field(default_factory=dict)
 
-    def add(self, plan: WritePlan) -> "WritePlanSet":
+    def add(self, plan: WritePlan) -> WritePlanSet:
         merged = dict(self.plans)
         merged[plan.target] = plan
         return WritePlanSet(merged)
@@ -57,7 +56,7 @@ class WritePlanSet:
     def targets(self) -> list:
         return list(self.plans)
 
-    def get(self, target: str) -> Optional[WritePlan]:
+    def get(self, target: str) -> WritePlan | None:
         return self.plans.get(target)
 
 

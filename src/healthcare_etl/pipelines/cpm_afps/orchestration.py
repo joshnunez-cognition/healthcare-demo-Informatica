@@ -31,7 +31,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import List, Optional
 
 from pyspark.sql import DataFrame, SparkSession
 
@@ -76,10 +75,10 @@ class CpmAfpsSources:
 class CpmAfpsConfig:
     """Run configuration (mapping variables + environment)."""
 
-    param_pp_end_year: Optional[str] = None
-    param_pp_num: Optional[str] = None
+    param_pp_end_year: str | None = None
+    param_pp_num: str | None = None
     environment: str = "Test: "
-    recipients: List[str] = field(default_factory=list)
+    recipients: list[str] = field(default_factory=list)
     run_date_time: datetime = field(default_factory=datetime.utcnow)
 
 
@@ -96,7 +95,7 @@ class CpmAfpsResult:
     crossfoot_report: Artifact
     counts: counts_mod.SummaryCounts
     counts_report: Artifact
-    gross_expend_total: Optional[float]
+    gross_expend_total: float | None
     delivery: ReportDeliveryMetadata
     artifacts: dict = field(default_factory=dict)
 
@@ -105,9 +104,9 @@ def run_pipeline(
     spark: SparkSession,
     sources: CpmAfpsSources,
     config: CpmAfpsConfig,
-    writer: Optional[WriteAdapter] = None,
-    concatenator: Optional[ConcatAdapter] = None,
-    delivery: Optional[DeliveryAdapter] = None,
+    writer: WriteAdapter | None = None,
+    concatenator: ConcatAdapter | None = None,
+    delivery: DeliveryAdapter | None = None,
 ) -> CpmAfpsResult:
     """Execute the linear CPM_AFPS workflow, routing side effects to adapters."""
     if writer is None:
@@ -183,7 +182,6 @@ def run_pipeline(
     )
     delivery.deliver(metadata)
 
-    artifacts = getattr(writer, "artifacts", {})
     return CpmAfpsResult(
         selection=selection,
         cycle_id=cycle_id,
@@ -196,5 +194,5 @@ def run_pipeline(
         counts_report=counts_report,
         gross_expend_total=total,
         delivery=metadata,
-        artifacts=dict(artifacts),
+        artifacts=dict(writer.artifacts),
     )

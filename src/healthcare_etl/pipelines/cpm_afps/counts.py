@@ -18,7 +18,6 @@ and government-contribution columns).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional
 
 from pyspark.sql import DataFrame, Row, SparkSession
 from pyspark.sql import functions as F
@@ -72,7 +71,7 @@ def build_counts_report(spark: SparkSession, counts: SummaryCounts) -> DataFrame
 
 def gross_expend_total(
     feeder: DataFrame, columns=GROSS_EXPEND_TOTAL_COLUMNS
-) -> Optional[float]:
+) -> float | None:
     """``o_TOTAL_GROSS_EXPEND`` = ``SUM(col1) + SUM(col2) + ...``."""
     present = [c for c in columns if c in feeder.columns]
     if not present:
@@ -81,7 +80,7 @@ def gross_expend_total(
     return None if not result else float(result[0]["total"])
 
 
-def build_gross_expend_report(spark: SparkSession, total: Optional[float]) -> DataFrame:
+def build_gross_expend_report(spark: SparkSession, total: float | None) -> DataFrame:
     """0720 output row: ``('GROSS-EXPEND TOTAL', total)``."""
     return spark.createDataFrame(
         [Row(COUNT_DESCRIPTION=GROSS_EXPEND_TOTAL, COUNT_VALUE=total)]

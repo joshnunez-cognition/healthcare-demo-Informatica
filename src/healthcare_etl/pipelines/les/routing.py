@@ -12,7 +12,6 @@ error appears in *both* streams (all rows are "good", errored rows are also
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional
 
 from pyspark.sql import Column, DataFrame
 from pyspark.sql import functions as F
@@ -30,7 +29,7 @@ class RouterOutput:
 
 def route_good_bad(
     df: DataFrame,
-    error_condition: Optional[Column] = None,
+    error_condition: Column | None = None,
     error_flag_col: str = ERROR_FLAG_COL,
 ) -> RouterOutput:
     """Split ``df`` into ``GOOD_RECORDS`` (all rows) and ``BAD_RECORDS``.

@@ -14,14 +14,14 @@ assert exact key values).
 """
 from __future__ import annotations
 
-from typing import List, Sequence
+from collections.abc import Sequence
 
 from pyspark.sql import Column, DataFrame, Window
 from pyspark.sql import functions as F
 
 
-def _order(order_cols: Sequence) -> List[Column]:
-    cols: List[Column] = []
+def _order(order_cols: Sequence) -> list[Column]:
+    cols: list[Column] = []
     for c in order_cols:
         cols.append(F.col(c) if isinstance(c, str) else c)
     return cols

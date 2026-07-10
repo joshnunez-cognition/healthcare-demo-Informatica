@@ -4,9 +4,9 @@ from healthcare_etl.pipelines.cpm import (
     consolidate_pmr,
     stage_allotments,
     stage_detail_records,
-    stage_type12_records,
     stage_type3_fdr_records,
     stage_type3_records,
+    stage_type12_records,
 )
 
 

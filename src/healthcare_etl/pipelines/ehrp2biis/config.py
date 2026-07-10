@@ -7,7 +7,6 @@ the meaning of each magic number stays traceable to its origin.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Tuple
 
 # ---------------------------------------------------------------------------
 # Business constants recovered from the legacy sources.
@@ -32,7 +31,7 @@ RETAINED_STEP_SENTINEL: str = "0.0000000000000"
 DEFAULT_STARTDT_OFFSET_DAYS: int = 10_000
 
 #: Natural key shared by the EHRP job feed, the new-actions feed and the lookups.
-JOB_KEY_COLUMNS: Tuple[str, ...] = ("emplid", "empl_rcd", "effdt", "effseq")
+JOB_KEY_COLUMNS: tuple[str, ...] = ("emplid", "empl_rcd", "effdt", "effseq")
 
 
 @dataclass(frozen=True)
@@ -46,7 +45,7 @@ class Ehrp2BiisConfig:
     non_900_threshold: int = NON_900_THRESHOLD
     retained_step_sentinel: str = RETAINED_STEP_SENTINEL
     default_startdt_offset_days: int = DEFAULT_STARTDT_OFFSET_DAYS
-    job_key_columns: Tuple[str, ...] = field(default=JOB_KEY_COLUMNS)
+    job_key_columns: tuple[str, ...] = field(default=JOB_KEY_COLUMNS)
 
     # Fully-qualified BIIS target tables. Kept as configuration so the transform
     # layer never hard-codes a physical schema.
@@ -55,3 +54,6 @@ class Ehrp2BiisConfig:
     action_remarks_all_table: str = "action_remarks_all"
     process_table: str = "process_table"
     new_actions_table: str = "nknight.nwk_new_ehrp_actions_tbl"
+
+
+DEFAULT_CONFIG = Ehrp2BiisConfig()

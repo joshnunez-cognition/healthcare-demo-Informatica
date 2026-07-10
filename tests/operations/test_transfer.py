@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -10,7 +10,7 @@ from healthcare_etl.operations.transfer import TransferService
 
 
 def _FIXED_CLOCK() -> datetime:
-    return datetime(2024, 1, 2, 3, 4, 5, tzinfo=timezone.utc)
+    return datetime(2024, 1, 2, 3, 4, 5, tzinfo=UTC)
 
 
 _SUBDIR = {

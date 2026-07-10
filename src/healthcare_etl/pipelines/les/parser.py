@@ -13,7 +13,7 @@ from python strings for tests.
 """
 from __future__ import annotations
 
-from typing import Iterable, Optional, Sequence
+from collections.abc import Iterable, Sequence
 
 from pyspark.sql import Column, DataFrame, SparkSession
 from pyspark.sql import functions as F
@@ -90,7 +90,7 @@ def parse_record(
     df: DataFrame,
     layout: RecordLayout,
     line_col: str = LINE_COL,
-    keep: Optional[Iterable[str]] = None,
+    keep: Iterable[str] | None = None,
     include_redefines: bool = False,
 ) -> DataFrame:
     """Parse ``line_col`` into typed columns for ``layout``'s fields.

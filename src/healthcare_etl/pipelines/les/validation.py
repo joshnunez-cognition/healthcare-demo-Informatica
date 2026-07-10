@@ -14,7 +14,6 @@ outside the pure transformation code.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List
 
 from pyspark.sql import Column, DataFrame, Window
 from pyspark.sql import functions as F
@@ -159,7 +158,7 @@ def verify_header(
 class ValidationError(Exception):
     """Raised (as the ``ABORT`` equivalent) when validation fails."""
 
-    messages: List[str]
+    messages: list[str]
 
     def __str__(self) -> str:  # pragma: no cover - trivial
         return "; ".join(self.messages)
@@ -167,12 +166,12 @@ class ValidationError(Exception):
 
 def collect_validation_errors(
     header_check: DataFrame, count_check: DataFrame
-) -> List[str]:
+) -> list[str]:
     """Return the list of ``ABORT`` messages implied by the validation frames.
 
     Pure: it only reads the pre-computed frames and formats messages.
     """
-    messages: List[str] = []
+    messages: list[str] = []
     for row in header_check.collect():
         if not row["date_valid"]:
             messages.append(

@@ -13,7 +13,6 @@ from pyspark.sql.types import (
 from .pay_calendar import current_pay_period, select_pay_period
 from .write_plan import DataFrameWritePlan
 
-
 COMPTIME_SOURCE_SCHEMA = StructType(
     [
         StructField("SSN", StringType(), True),

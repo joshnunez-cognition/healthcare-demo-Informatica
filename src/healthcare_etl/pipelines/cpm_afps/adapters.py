@@ -12,8 +12,9 @@ No adapter in this module performs real network or SMTP/SFTP I/O.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass, field
-from typing import Dict, List, Protocol, Sequence
+from typing import Protocol
 
 from pyspark.sql import DataFrame
 
@@ -23,7 +24,7 @@ class Artifact:
     """A materialised output artifact (a target flat file)."""
 
     name: str
-    rows: List[dict]
+    rows: list[dict]
     record_count: int
     path: str | None = None
 
@@ -34,8 +35,8 @@ class ReportDeliveryMetadata:
 
     subject: str
     message: str
-    attachments: List[str] = field(default_factory=list)
-    recipients: List[str] = field(default_factory=list)
+    attachments: list[str] = field(default_factory=list)
+    recipients: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -49,6 +50,10 @@ class DeliveryReceipt:
 
 class WriteAdapter(Protocol):
     """Writes a DataFrame to a named target artifact."""
+
+    @property
+    def artifacts(self) -> dict[str, Artifact]:
+        """Return artifacts materialised during the run."""
 
     def write(self, name: str, df: DataFrame, path: str | None = ...) -> Artifact: ...
 
@@ -69,12 +74,16 @@ class InMemoryFileWriter:
     """Collects written artifacts in memory (no filesystem I/O)."""
 
     def __init__(self) -> None:
-        self.artifacts: Dict[str, Artifact] = {}
+        self._artifacts: dict[str, Artifact] = {}
+
+    @property
+    def artifacts(self) -> dict[str, Artifact]:
+        return self._artifacts
 
     def write(self, name: str, df: DataFrame, path: str | None = None) -> Artifact:
         rows = [row.asDict(recursive=True) for row in df.collect()]
         artifact = Artifact(name=name, rows=rows, record_count=len(rows), path=path)
-        self.artifacts[name] = artifact
+        self._artifacts[name] = artifact
         return artifact
 
 
@@ -85,7 +94,7 @@ class InMemoryFileConcatenator:
         self._writer = writer
 
     def concatenate(self, name: str, sources: Sequence[str]) -> Artifact:
-        rows: List[dict] = []
+        rows: list[dict] = []
         for source in sources:
             if source not in self._writer.artifacts:
                 raise KeyError(f"Cannot concatenate unknown artifact: {source}")
@@ -99,7 +108,7 @@ class CollectingDeliveryAdapter:
     """Records delivery metadata instead of sending anything."""
 
     def __init__(self) -> None:
-        self.deliveries: List[ReportDeliveryMetadata] = []
+        self.deliveries: list[ReportDeliveryMetadata] = []
 
     def deliver(self, metadata: ReportDeliveryMetadata) -> DeliveryReceipt:
         self.deliveries.append(metadata)

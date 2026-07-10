@@ -53,7 +53,7 @@ def run_job(
     here so a caller can run several jobs against one session; use
     :func:`build_spark_session` to create it and ``spark.stop()`` when done.
     """
-    name = job_name or getattr(job, "__name__", "job")
+    name = job_name or job.__class__.__name__
     logger.info("Starting job %s", name)
     try:
         result = job(spark)

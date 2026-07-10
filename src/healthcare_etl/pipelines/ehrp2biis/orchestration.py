@@ -16,13 +16,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date
-from typing import List, Optional
 
 from pyspark.sql import DataFrame, SparkSession
 
 from . import transformations as T
 from .adapters import StoredProcedureAdapter, TableWriter
-from .config import Ehrp2BiisConfig
+from .config import DEFAULT_CONFIG, Ehrp2BiisConfig
 from .write_plan import WriteMode, WritePlan
 
 
@@ -42,14 +41,14 @@ class AfterloadResult:
     """What the afterload produced, for inspection/assertions."""
 
     wip_start_date: date
-    plans: List[WritePlan]
-    procedure_calls: List[str]
+    plans: list[WritePlan]
+    procedure_calls: list[str]
 
 
 def build_startdt_plan(
     spark: SparkSession,
     start_date: date,
-    config: Ehrp2BiisConfig = Ehrp2BiisConfig(),
+    config: Ehrp2BiisConfig = DEFAULT_CONFIG,
 ) -> WritePlan:
     """Build the single-row ``PROCESS_TABLE.p_startdt`` overwrite plan."""
     df = spark.createDataFrame([(start_date,)], schema="p_startdt date")
@@ -63,7 +62,7 @@ def build_startdt_plan(
 
 def build_retained_step_plan(
     updated_secondary: DataFrame,
-    config: Ehrp2BiisConfig = Ehrp2BiisConfig(),
+    config: Ehrp2BiisConfig = DEFAULT_CONFIG,
 ) -> WritePlan:
     """Wrap the nullified secondary DataFrame as an overwrite of the nwk table."""
     return WritePlan(
@@ -79,8 +78,8 @@ def run_afterload(
     run_date: date,
     procedures: StoredProcedureAdapter,
     writer: TableWriter,
-    spark: Optional[SparkSession] = None,
-    config: Ehrp2BiisConfig = Ehrp2BiisConfig(),
+    spark: SparkSession | None = None,
+    config: Ehrp2BiisConfig = DEFAULT_CONFIG,
 ) -> AfterloadResult:
     """Execute the afterload in legacy order, returning the plans that were applied.
 
@@ -98,7 +97,7 @@ def run_afterload(
     10. Truncate the new-actions staging table.
     """
     spark = spark or inputs.nwk_action_primary.sparkSession
-    plans: List[WritePlan] = []
+    plans: list[WritePlan] = []
 
     # (1) Step 04 - retained-step cleanup.
     updated_secondary = T.nullify_retained_steps(
@@ -162,9 +161,8 @@ def run_afterload(
     writer.apply(truncate_plan)
     plans.append(truncate_plan)
 
-    procedure_calls = getattr(procedures, "call_names", [])
     return AfterloadResult(
         wip_start_date=wip_start,
         plans=plans,
-        procedure_calls=list(procedure_calls),
+        procedure_calls=list(procedures.call_names),
     )

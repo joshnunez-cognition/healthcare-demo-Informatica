@@ -9,7 +9,7 @@ migrated transforms read closely to the original expressions extracted from the
 
 from __future__ import annotations
 
-from typing import Mapping, Sequence
+from collections.abc import Mapping, Sequence
 
 from pyspark.sql import Column
 from pyspark.sql import functions as F

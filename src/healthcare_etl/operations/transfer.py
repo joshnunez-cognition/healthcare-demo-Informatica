@@ -12,10 +12,10 @@ NIH CPM, NIH LES, OIG) into a single, testable service.  The service:
 
 from __future__ import annotations
 
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Callable, Mapping
 
 from healthcare_etl.operations.config import (
     DestinationKey,
@@ -74,7 +74,7 @@ class TransferService:
         self._config = config
         self._sftp_factory = sftp_factory
         self._notifier = notifier or LoggingNotifier()
-        self._clock = clock or (lambda: datetime.now(timezone.utc))
+        self._clock = clock or (lambda: datetime.now(UTC))
 
     def transfer(self, destination: DestinationKey, filename: str) -> TransferResult:
         """Transfer ``filename`` to ``destination``.

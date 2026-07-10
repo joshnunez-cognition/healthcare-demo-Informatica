@@ -11,7 +11,7 @@ occurrence order is preserved and the generated key is deterministic.
 """
 from __future__ import annotations
 
-from typing import Dict, List, Optional, Sequence
+from collections.abc import Sequence
 
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
@@ -24,10 +24,10 @@ OCC_INDEX_COL = "_occ_index"
 def normalize_repeating_groups(
     df: DataFrame,
     id_cols: Sequence[str],
-    occurrences: Sequence[Dict[str, str]],
-    key_col: Optional[str] = None,
-    drop_blank_field: Optional[str] = None,
-    key_order: Optional[Sequence[str]] = None,
+    occurrences: Sequence[dict[str, str]],
+    key_col: str | None = None,
+    drop_blank_field: str | None = None,
+    key_order: Sequence[str] | None = None,
 ) -> DataFrame:
     """Unpivot ``occurrences`` into one row per populated occurrence.
 
@@ -41,7 +41,7 @@ def normalize_repeating_groups(
     """
     if not occurrences:
         raise ValueError("occurrences must be non-empty")
-    out_names: List[str] = list(occurrences[0].keys())
+    out_names: list[str] = list(occurrences[0].keys())
     for occ in occurrences:
         if list(occ.keys()) != out_names:
             raise ValueError("all occurrences must share the same output fields")
@@ -72,14 +72,14 @@ def normalize_repeating_groups(
 
 
 def occurrence_groups(
-    prefix_map: Dict[str, str], count: int, suffix_template: str = "{i}"
-) -> List[Dict[str, str]]:
+    prefix_map: dict[str, str], count: int, suffix_template: str = "{i}"
+) -> list[dict[str, str]]:
     """Build ``occurrences`` maps for regularly-named repeating columns.
 
     ``prefix_map`` maps each output field to its input column *prefix*; occurrence
     ``i`` (1-based) uses ``prefix + suffix_template.format(i=i)``.
     """
-    groups: List[Dict[str, str]] = []
+    groups: list[dict[str, str]] = []
     for i in range(1, count + 1):
         suffix = suffix_template.format(i=i)
         groups.append({out: f"{prefix}{suffix}" for out, prefix in prefix_map.items()})

@@ -6,7 +6,6 @@ from pyspark.sql import functions as F
 
 from .write_plan import DataFrameWritePlan
 
-
 PAY_PERIOD_KEYS = ("PP_NUM", "PP_END_YEAR")
 CURRENT_FLAG = "Y"
 

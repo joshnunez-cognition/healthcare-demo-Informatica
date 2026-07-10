@@ -22,10 +22,10 @@ from . import parsing
 from .errors import HeaderDateError, RecordCountMismatchError
 from .layouts import (
     COLUMN_MAP,
+    PRIMARY_KEY,
     ColumnMap,
     Conv,
     FileKind,
-    PRIMARY_KEY,
 )
 
 _AMOUNT_TYPE = DecimalType(12, 2)

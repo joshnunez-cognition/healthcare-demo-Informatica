@@ -8,7 +8,7 @@ deterministic generated key (``GK_*``) — see :mod:`normalize`.
 """
 from __future__ import annotations
 
-from typing import Sequence
+from collections.abc import Sequence
 
 from pyspark.sql import DataFrame
 

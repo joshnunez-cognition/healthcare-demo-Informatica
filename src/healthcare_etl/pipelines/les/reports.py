@@ -8,7 +8,7 @@ a per-master ``SEQ`` number (resets when ``LES_NUMBER`` changes), stamps
 """
 from __future__ import annotations
 
-from typing import Mapping, Optional, Sequence
+from collections.abc import Mapping, Sequence
 
 from pyspark.sql import Column, DataFrame
 from pyspark.sql import functions as F
@@ -22,11 +22,11 @@ def build_report_load(
     target: str,
     key_col: str,
     master_col: str = "LES_NUMBER",
-    order_cols: Optional[Sequence[str]] = None,
+    order_cols: Sequence[str] | None = None,
     max_existing_key: int = 0,
-    projection: Optional[Mapping[str, str]] = None,
+    projection: Mapping[str, str] | None = None,
     load_nbr: int = 1,
-    create_ts: Optional[Column] = None,
+    create_ts: Column | None = None,
 ) -> WritePlanSet:
     """Assign report keys and project ``source_df`` into a report table.
 
@@ -58,7 +58,7 @@ def build_report_load(
     return WritePlanSet().add(WritePlan(target, keyed))
 
 
-def max_key(report_df: Optional[DataFrame], key_col: str) -> int:
+def max_key(report_df: DataFrame | None, key_col: str) -> int:
     """Return ``MAX(key_col)`` from an existing report frame (0 when empty)."""
     if report_df is None:
         return 0

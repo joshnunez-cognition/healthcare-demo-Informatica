@@ -27,7 +27,7 @@ from datetime import date
 from pyspark.sql import Column, DataFrame, Window
 from pyspark.sql import functions as F
 
-from .config import Ehrp2BiisConfig
+from .config import DEFAULT_CONFIG, Ehrp2BiisConfig
 
 
 def join_new_actions_to_job(new_actions: DataFrame, job: DataFrame) -> DataFrame:
@@ -50,7 +50,7 @@ def with_effdt_year(df: DataFrame) -> DataFrame:
 def assign_event_ids(
     df: DataFrame,
     sequence_seed: DataFrame,
-    config: Ehrp2BiisConfig = Ehrp2BiisConfig(),
+    config: Ehrp2BiisConfig = DEFAULT_CONFIG,
 ) -> DataFrame:
     """Assign ``event_id`` per the mapping's stateful sequence logic.
 
@@ -96,7 +96,7 @@ def assign_event_ids(
 
 
 def with_series_flag(
-    df: DataFrame, config: Ehrp2BiisConfig = Ehrp2BiisConfig()
+    df: DataFrame, config: Ehrp2BiisConfig = DEFAULT_CONFIG
 ) -> DataFrame:
     """Add boolean ``is_900_series`` (``event_id >= NON_900_THRESHOLD``)."""
     return df.withColumn(
@@ -105,7 +105,7 @@ def with_series_flag(
 
 
 def split_by_series(
-    df: DataFrame, config: Ehrp2BiisConfig = Ehrp2BiisConfig()
+    df: DataFrame, config: Ehrp2BiisConfig = DEFAULT_CONFIG
 ) -> tuple[DataFrame, DataFrame]:
     """Split into ``(non_900, series_900)`` DataFrames.
 
@@ -173,7 +173,7 @@ def build_staged_actions(
     job: DataFrame,
     sequence_seed: DataFrame,
     run_date: date,
-    config: Ehrp2BiisConfig = Ehrp2BiisConfig(),
+    config: Ehrp2BiisConfig = DEFAULT_CONFIG,
 ) -> DataFrame:
     """End-to-end representative staging transform (join -> ids -> derivations).
 
