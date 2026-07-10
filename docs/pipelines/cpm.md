@@ -93,8 +93,8 @@ Rows are filtered to `CURR_PP_FLAG = 'Y'`. `PAY_PERIOD` is
 - PMR: blank record number plus a valid `yyyyMMdd` header date is header;
   otherwise record numbers `1`, `2`, and `3` route to their staging tables.
 - PAD: a valid header requires `PAD_RECORD_TYPE='H'` and
-  `PAD_FILE_ID='P6331X01'`; blank records are details and trailer records are
-  rejected from detail staging.
+  `PAD_FILE_ID='P6331X01'`; nonblank non-header/trailer records are details,
+  while blanks route to `N` and are rejected with trailers from detail staging.
 - Header dates use the formats present in the XML (`yyyyMMdd` for YTD/PMR and
   `yyMMdd` for MER/PAD).
 
