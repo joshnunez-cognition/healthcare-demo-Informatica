@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from decimal import Decimal
 
 from pyspark.sql import Column, DataFrame, Window
 from pyspark.sql import functions as F
@@ -102,9 +103,49 @@ def _concat_columns(dataframe: DataFrame, names: tuple[str, ...]) -> Column:
     )
 
 
-def _oig_expression(dataframe: DataFrame, field: TargetField) -> Column:
+def _constant_expression(expression: str) -> Column | None:
+    numeric_match = re.fullmatch(r"\s*(-?\d+(?:\.\d+)?)\s*", expression)
+    if numeric_match:
+        return F.lit(Decimal(numeric_match.group(1)))
+    quoted_match = re.fullmatch(r"\s*'([^']*)'\s*", expression)
+    if quoted_match:
+        return F.lit(quoted_match.group(1))
+    return None
+
+
+def _target_default(field: TargetField) -> Column:
+    return F.lit(" " if field.datatype.upper() == "CHAR" else 0)
+
+
+def _oig_expression(
+    dataframe: DataFrame, spec: AgencySpec, field: TargetField
+) -> Column:
     name = field.name
     source_name = name[2:]
+    binding = spec.target_binding_by_field.get(name, {})
+    if not binding:
+        return _target_default(field)
+    expression = binding.get("expression", "")
+    constant = _constant_expression(expression)
+    if constant is not None:
+        return constant
+    if source_name == "ORG_CDE":
+        return _concat_columns(
+            dataframe,
+            (
+                "ORG_P01",
+                "ORG_P2",
+                "ORG_P3",
+                "ORG_P4",
+                "ORG_P5",
+                "ORG_P6",
+                "ORG_P7",
+                "ORG_P8",
+                "ORG_P9",
+                "ORG_PX",
+                "ORG_P11",
+            ),
+        )
     suffix_match = re.fullmatch(r"(.+)_(INT|PT|DEC|SIGN)", source_name)
     if suffix_match:
         source_name, part = suffix_match.groups()
@@ -118,14 +159,22 @@ def _oig_expression(dataframe: DataFrame, field: TargetField) -> Column:
         if part == "DEC":
             return (absolute - integer).cast("decimal(20,10)")
         return F.when(source < 0, "-").otherwise("+")
-    return _column_or_default(dataframe, source_name, None)
+    abs_match = re.search(r"ABS\((?:TRUNC\()?([A-Z0-9_]+)", expression)
+    if abs_match:
+        value = F.abs(_column_or_default(dataframe, abs_match.group(1), 0))
+        return F.floor(value) if "TRUNC" in expression else value
+    bound_source = binding.get("source_field", source_name)
+    return _column_or_default(dataframe, bound_source, None)
 
 
 def _standard_expression(
     dataframe: DataFrame, spec: AgencySpec, field: TargetField
 ) -> Column:
     name = field.name
-    expression = spec.expression_by_field.get(name, "")
+    binding = spec.target_binding_by_field.get(name, {})
+    if not binding:
+        return _target_default(field)
+    expression = binding.get("expression", spec.expression_by_field.get(name, ""))
 
     concatenations = {
         "JOB_LOC_CDE": ("ST_CONT_LOC", "CITY_LOC", "CTY_CTRY_LOC"),
@@ -173,6 +222,28 @@ def _standard_expression(
         return F.substring(_column_or_default(dataframe, "FED_RETIRE_CDE", ""), 1, 1)
     if name == "FED_RETIRE_2":
         return F.substring(_column_or_default(dataframe, "FED_RETIRE_CDE", ""), 2, 1)
+
+    if name in {"CPP_LUMPSUM_LVPY", "YTD_LSL_PAY", "CPP_ST_TAX_GROSS"}:
+        source = _column_or_default(dataframe, name, 0).cast("decimal(38,2)")
+        absolute = F.abs(source)
+        wrapped = F.when(
+            absolute > F.lit(Decimal("99999.99")),
+            F.pmod(absolute, F.lit(100000)),
+        ).otherwise(absolute)
+        if spec.agency == "NIH":
+            return F.when(source < 0, -wrapped).otherwise(wrapped)
+        return wrapped
+
+    if name == "ALT_1_INST_AC_NO":
+        return F.concat(
+            F.lpad(_column_or_default(dataframe, "ALT_1_ROUTE_ID", 0).cast("string"), 8, "0"),
+            F.lpad(_column_or_default(dataframe, "ALT_1_ROUTE_DIGIT", 0).cast("string"), 1, "0"),
+        )
+    if name == "ALT_2_INST_ACCT_NO":
+        return F.concat(
+            F.lpad(_column_or_default(dataframe, "ALT_2_ROUTE_ID", 0).cast("string"), 8, "0"),
+            F.lpad(_column_or_default(dataframe, "ALT_2_ROUTE_DIGIT", 0).cast("string"), 1, "0"),
+        )
 
     if spec.agency == "NIH" and name == "FED_TAX_MAR_STAT":
         return F.coalesce(
@@ -231,7 +302,7 @@ def _field_expression(
     dataframe: DataFrame, spec: AgencySpec, field: TargetField
 ) -> Column:
     if spec.agency == "OIG":
-        return _oig_expression(dataframe, field)
+        return _oig_expression(dataframe, spec, field)
     return _standard_expression(dataframe, spec, field)
 
 

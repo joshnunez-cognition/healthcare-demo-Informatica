@@ -90,6 +90,52 @@ def _mapping_expressions(
     return tuple(expressions)
 
 
+def _target_bindings(
+    root: ET.Element, mapping_name: str, target_name: str
+) -> dict[str, dict[str, str]]:
+    mapping = next(item for item in root.iter("MAPPING") if item.get("NAME") == mapping_name)
+    transformations = {
+        item.get("NAME", ""): {
+            field.get("NAME", ""): field for field in item.findall("TRANSFORMFIELD")
+        }
+        for item in mapping.findall("TRANSFORMATION")
+    }
+    inbound = {
+        (item.get("TOINSTANCE", ""), item.get("TOFIELD", "")): (
+            item.get("FROMINSTANCE", ""),
+            item.get("FROMFIELD", ""),
+        )
+        for item in mapping.findall("CONNECTOR")
+    }
+
+    def resolve(
+        instance: str, field_name: str, visited: frozenset[tuple[str, str]]
+    ) -> dict[str, str]:
+        node = (instance, field_name)
+        if node in visited:
+            return {"source_field": field_name, "expression": field_name}
+        field = transformations.get(instance, {}).get(field_name)
+        expression = field.get("EXPRESSION", "") if field is not None else ""
+        if expression and expression != field_name:
+            variable = transformations.get(instance, {}).get(expression)
+            if variable is not None and variable.get("EXPRESSION"):
+                expression = variable.get("EXPRESSION", expression)
+            return {
+                "source_field": field_name.removeprefix("o_"),
+                "expression": expression,
+            }
+        upstream = inbound.get(node)
+        if upstream:
+            return resolve(*upstream, visited | {node})
+        return {"source_field": field_name.removeprefix("o_"), "expression": field_name}
+
+    return {
+        target_field: resolve(from_instance, from_field, frozenset())
+        for (to_instance, target_field), (from_instance, from_field) in inbound.items()
+        if to_instance == target_name
+    }
+
+
 def extract(xml_dir: Path) -> dict[str, dict[str, object]]:
     result: dict[str, dict[str, object]] = {}
     common_source: tuple[dict[str, object], ...] | None = None
@@ -108,6 +154,9 @@ def extract(xml_dir: Path) -> dict[str, dict[str, object]]:
                 else ()
             ),
             "expressions": _mapping_expressions(root, workflow["mapping"]),
+            "target_bindings": _target_bindings(
+                root, workflow["mapping"], workflow["target"]
+            ),
         }
     return {"CPM_SOURCE_LAYOUT": common_source or (), "AGENCY_XML_SPECS": result}
 

@@ -24,6 +24,7 @@ class AgencySpec:
     header_layout: tuple[TargetField, ...]
     header_values: Mapping[str, str | int]
     expression_by_field: Mapping[str, str]
+    target_binding_by_field: Mapping[str, Mapping[str, str]]
     include_header_in_count: bool
     sort_keys: tuple[str, ...] = ("DFAS_PSEUDO_SSN", "LINE_TYPE")
 
@@ -39,6 +40,10 @@ def _expressions(agency: str) -> dict[str, str]:
         if field.startswith("o_"):
             result[field[2:]] = item["expression"]
     return result
+
+
+def _target_bindings(agency: str) -> dict[str, Mapping[str, str]]:
+    return dict(AGENCY_XML_SPECS[agency]["target_bindings"])
 
 
 CDC = AgencySpec(
@@ -62,6 +67,7 @@ CDC = AgencySpec(
         "TAPE_NUMBER": "1",
     },
     expression_by_field=_expressions("CDC"),
+    target_binding_by_field=_target_bindings("CDC"),
     include_header_in_count=True,
 )
 
@@ -90,6 +96,7 @@ NIH = AgencySpec(
         "TAPE_NUMBER": 1,
     },
     expression_by_field=_expressions("NIH"),
+    target_binding_by_field=_target_bindings("NIH"),
     include_header_in_count=True,
 )
 
@@ -101,6 +108,7 @@ OIG = AgencySpec(
     header_layout=(),
     header_values={},
     expression_by_field=_expressions("OIG"),
+    target_binding_by_field=_target_bindings("OIG"),
     include_header_in_count=False,
 )
 

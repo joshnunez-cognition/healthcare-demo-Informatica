@@ -3,6 +3,7 @@ from __future__ import annotations
 from decimal import Decimal
 
 import pytest
+from pyspark.sql import functions as F
 
 from healthcare_etl.pipelines.cpm_agencies import (
     AGENCY_SPECS,
@@ -94,6 +95,8 @@ def test_oig_uses_absolute_components_and_separate_sign(spark):
         {
             "CPP_OT_PAY": employees.unused.cast("decimal(10,2)"),
             "HRLY_RATE": employees.unused.cast("decimal(10,2)"),
+            "CPP_MP_CASH_AWARD": F.lit(Decimal("-9.87")),
+            "AWOL_CPP": F.lit(Decimal("-4.50")),
         }
     )
     export = build_agency_export(employees, _pay_periods(spark), "OIG")
@@ -104,12 +107,22 @@ def test_oig_uses_absolute_components_and_separate_sign(spark):
         "SKCPP_OT_PAY_SIGN",
         "SKHRLY_RATE_INT",
         "SKHRLY_RATE_DEC",
+        "SKCPP_MP_CASH_AWARD_INT",
+        "SKCPP_MP_CASH_AWARD_DEC",
+        "SKCPP_MP_CASH_AWARD_SIGN",
+        "SKAWOL_CPP_INT",
+        "SKAWOL_CPP_SIGN",
     ).first()
     assert row.SKCPP_OT_PAY_INT == 56
     assert row.SKCPP_OT_PAY_DEC == Decimal("0.7800000000")
     assert row.SKCPP_OT_PAY_SIGN == "-"
     assert row.SKHRLY_RATE_INT == 56
     assert row.SKHRLY_RATE_DEC == Decimal("0.7800000000")
+    assert row.SKCPP_MP_CASH_AWARD_INT == 0
+    assert row.SKCPP_MP_CASH_AWARD_DEC == 0
+    assert row.SKCPP_MP_CASH_AWARD_SIGN == "+"
+    assert row.SKAWOL_CPP_INT == 0
+    assert row.SKAWOL_CPP_SIGN == "+"
 
 
 def test_header_data_concatenation_is_deterministic_and_counters_match(spark):
