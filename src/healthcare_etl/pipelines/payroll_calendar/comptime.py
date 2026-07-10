@@ -74,7 +74,7 @@ def parse_comptime_lines(
     return lines.select(
         F.from_csv(
             F.col(value_column),
-            COMPTIME_SOURCE_SCHEMA,
+            COMPTIME_SOURCE_SCHEMA.simpleString(),
             options,
         ).alias("record")
     ).select("record.*")
